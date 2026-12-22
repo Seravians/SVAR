@@ -1,0 +1,13 @@
+# 20.00 menagih valuasi PHEI hari itu. 07.00 esoknya adalah cadangan: halaman masih memuat valuasi kemarin, dan baru
+# ditimpa sore hari. Persistent=true menjalankan slot yang terlewat saat laptop bangun atau sesi berikutnya dimulai.
+[Unit]
+Description=Laut-Bercerita: jadwal arsip pasar (Sen-Jum 20.00, cadangan Sel-Sab 07.00 WIB)
+
+[Timer]
+OnCalendar=Mon..Fri 20:00 Asia/Jakarta
+OnCalendar=Tue..Sat 07:00 Asia/Jakarta
+Persistent=true
+Unit=laut-markets.service
+
+[Install]
+WantedBy=timers.target

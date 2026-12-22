@@ -1,0 +1,5 @@
+model,varian,loglik,lr,df,p,titik_awal_sepakat
+tabel46-ML,rupiah,-502.648,99.4731,15,1.64188e-14,False
+baseline-ML,rupiah,-505.087,104.351,22,1.1103e-12,True
+tabel46-ML,volume,-462.43,56.1671,15,1.13549e-06,False
+baseline-ML,volume,-478.466,88.2391,22,6.82078e-10,True

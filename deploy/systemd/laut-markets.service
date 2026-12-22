@@ -1,0 +1,25 @@
+# Arsip pasar harian. laut.markets keluar 1 bila ada sumber gagal atau PHEI basi; systemd lalu mencoba ulang.
+#
+# Empat percobaan berselang 30 menit. Start kelima ditolak StartLimit, unit masuk failed, dan baru saat itu OnFailure=
+# berjalan, jadi peringatan muncul ±2 jam setelah percobaan pertama (22.00 atau 09.00 WIB).
+# RestartMode=direct wajib: dengan mode bawaan (normal), OnFailure= berjalan pada SETIAP percobaan gagal (teruji di
+# systemd 262: 5 peringatan untuk 4 percobaan). StartLimitIntervalSec cukup panjang untuk empat percobaan yang mentok
+# di TimeoutStartSec.
+[Unit]
+Description=Laut-Bercerita: arsip pasar harian (Yahoo, JISDOR, PHEI)
+StartLimitIntervalSec=6h
+StartLimitBurst=4
+OnFailure=laut-markets-alert.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Documents/Publications/Laut-Bercerita
+Environment=PYTHONPATH=src PYTHONUNBUFFERED=1
+# Slot yang menyusul saat laptop bangun jalan sebelum Wi-Fi tersambung (6/11: ConnectionError, baru pulih 30 menit kemudian).
+# Awalan "-": bila jaringan tetap tidak ada, laut.markets tetap jalan dan melaporkan kegagalannya sendiri.
+ExecStartPre=-/usr/bin/nm-online -q --timeout=120
+ExecStart=%h/Documents/Publications/Laut-Bercerita/.venv/bin/python -m laut.markets
+Restart=on-failure
+RestartMode=direct
+RestartSec=30min
+TimeoutStartSec=45min

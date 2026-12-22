@@ -1,0 +1,71 @@
+identifikasi,varian,shock,respons,horizon,nilai,tanda_disertasi,tanda_sama
+baseline,rupiah,WRGDPSA,REXPORT,puncak h≤8,2.13659,1,True
+baseline,rupiah,COMM,TT,0,0.518174,1,True
+baseline,rupiah,COMM,REXPORT,puncak h≤8,1.36408,1,True
+baseline,rupiah,IRATE,RGNESA,puncak h≤8,0.409108,-1,False
+baseline,rupiah,IRATE,RGDPSA,puncak h≤8,0.201326,1,True
+baseline,rupiah,IRATE,CPIPI,puncak h≤8,0.305183,1,True
+baseline,rupiah,IRATE,EXRATE,puncak h≤8,-0.369655,1,False
+eksklusi,rupiah,WRGDPSA,REXPORT,puncak h≤8,0.822499,-1,False
+eksklusi,rupiah,COMM,TT,0,0.174079,1,True
+eksklusi,rupiah,COMM,REXPORT,puncak h≤8,1.94883,1,True
+eksklusi,rupiah,IRATE,RGNESA,puncak h≤8,-0.0041275,1,False
+eksklusi,rupiah,IRATE,RGDPSA,puncak h≤8,0.00324932,-1,False
+eksklusi,rupiah,IRATE,CPIPI,puncak h≤8,-0.0911734,1,False
+eksklusi,rupiah,IRATE,EXRATE,puncak h≤8,0.128726,,
+rekursif,rupiah,WRGDPSA,REXPORT,puncak h≤8,1.54465,,
+rekursif,rupiah,COMM,TT,0,0.143655,,
+rekursif,rupiah,COMM,REXPORT,puncak h≤8,1.6556,,
+rekursif,rupiah,IRATE,RGNESA,puncak h≤8,-0.123485,,
+rekursif,rupiah,IRATE,RGDPSA,puncak h≤8,0.121928,,
+rekursif,rupiah,IRATE,CPIPI,puncak h≤8,0.405371,,
+rekursif,rupiah,IRATE,EXRATE,puncak h≤8,0.789098,,
+tabel46-ML,rupiah,WRGDPSA,REXPORT,puncak h≤8,1.36126,,
+tabel46-ML,rupiah,COMM,TT,0,-0.154776,,
+tabel46-ML,rupiah,COMM,REXPORT,puncak h≤8,0.925806,,
+tabel46-ML,rupiah,IRATE,RGNESA,puncak h≤8,-0.109084,,
+tabel46-ML,rupiah,IRATE,RGDPSA,puncak h≤8,0.055236,,
+tabel46-ML,rupiah,IRATE,CPIPI,puncak h≤8,0.179332,,
+tabel46-ML,rupiah,IRATE,EXRATE,puncak h≤8,0.464815,,
+baseline-ML,rupiah,WRGDPSA,REXPORT,puncak h≤8,1.0753,,
+baseline-ML,rupiah,COMM,TT,0,0.114644,,
+baseline-ML,rupiah,COMM,REXPORT,puncak h≤8,0.69693,,
+baseline-ML,rupiah,IRATE,RGNESA,puncak h≤8,-0.125663,,
+baseline-ML,rupiah,IRATE,RGDPSA,puncak h≤8,0.0644316,,
+baseline-ML,rupiah,IRATE,CPIPI,puncak h≤8,0.208216,,
+baseline-ML,rupiah,IRATE,EXRATE,puncak h≤8,0.536603,,
+baseline,volume,WRGDPSA,REXPORT,puncak h≤8,1.78809,1,True
+baseline,volume,COMM,TT,0,0.209755,1,True
+baseline,volume,COMM,REXPORT,puncak h≤8,-1.21431,1,False
+baseline,volume,IRATE,RGNESA,puncak h≤8,0.368436,-1,False
+baseline,volume,IRATE,RGDPSA,puncak h≤8,-0.125685,1,False
+baseline,volume,IRATE,CPIPI,puncak h≤8,0.507006,1,True
+baseline,volume,IRATE,EXRATE,puncak h≤8,-1.50028,1,False
+eksklusi,volume,WRGDPSA,REXPORT,puncak h≤8,2.0054,-1,False
+eksklusi,volume,COMM,TT,0,0.148213,1,True
+eksklusi,volume,COMM,REXPORT,puncak h≤8,1.12829,1,True
+eksklusi,volume,IRATE,RGNESA,puncak h≤8,-0.0127862,1,False
+eksklusi,volume,IRATE,RGDPSA,puncak h≤8,0.00139637,-1,False
+eksklusi,volume,IRATE,CPIPI,puncak h≤8,-0.0613169,1,False
+eksklusi,volume,IRATE,EXRATE,puncak h≤8,0.251922,,
+rekursif,volume,WRGDPSA,REXPORT,puncak h≤8,-1.02337,,
+rekursif,volume,COMM,TT,0,-0.0745565,,
+rekursif,volume,COMM,REXPORT,puncak h≤8,1.52298,,
+rekursif,volume,IRATE,RGNESA,puncak h≤8,0.260057,,
+rekursif,volume,IRATE,RGDPSA,puncak h≤8,0.106019,,
+rekursif,volume,IRATE,CPIPI,puncak h≤8,1.27045,,
+rekursif,volume,IRATE,EXRATE,puncak h≤8,-1.30819,,
+tabel46-ML,volume,WRGDPSA,REXPORT,puncak h≤8,-0.537507,,
+tabel46-ML,volume,COMM,TT,0,-0.17936,,
+tabel46-ML,volume,COMM,REXPORT,puncak h≤8,0.959256,,
+tabel46-ML,volume,IRATE,RGNESA,puncak h≤8,0.170958,,
+tabel46-ML,volume,IRATE,RGDPSA,puncak h≤8,0.0715273,,
+tabel46-ML,volume,IRATE,CPIPI,puncak h≤8,0.502306,,
+tabel46-ML,volume,IRATE,EXRATE,puncak h≤8,-0.750135,,
+baseline-ML,volume,WRGDPSA,REXPORT,puncak h≤8,-0.597201,,
+baseline-ML,volume,COMM,TT,0,-0.110014,,
+baseline-ML,volume,COMM,REXPORT,puncak h≤8,-0.854436,,
+baseline-ML,volume,IRATE,RGNESA,puncak h≤8,0.303578,,
+baseline-ML,volume,IRATE,RGDPSA,puncak h≤8,0.0835974,,
+baseline-ML,volume,IRATE,CPIPI,puncak h≤8,0.847556,,
+baseline-ML,volume,IRATE,EXRATE,puncak h≤8,-1.12451,,

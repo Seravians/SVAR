@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+# FIRMS: arsip tahunan & SP bisa diunduh ulang (sha256 di data/raw/firms/manifest.json); NRT tetap di-commit
+data/raw/firms/yearly/
+data/raw/firms/api/*_SP/

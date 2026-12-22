@@ -1,0 +1,548 @@
+{
+  "idn_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "IDN.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil SA, Rp",
+    "fetched_utc": "2026-10-19T13:30:44+00:00",
+    "first": "2000Q1",
+    "last": "2026Q2",
+    "n": 106
+  },
+  "idn_exp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "IDN.P6.Q.SA.XDC.Q"
+    ],
+    "desc": "Ekspor barang & jasa riil SA",
+    "fetched_utc": "2026-10-19T13:30:47+00:00",
+    "first": "2000Q1",
+    "last": "2026Q2",
+    "n": 106
+  },
+  "idn_exp_nom_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "IDN.P6.V.SA.XDC.Q"
+    ],
+    "desc": "Ekspor nominal SA",
+    "fetched_utc": "2026-10-19T13:30:49+00:00",
+    "first": "1999Q1",
+    "last": "2026Q2",
+    "n": 110
+  },
+  "idn_imp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "IDN.P7.Q.SA.XDC.Q"
+    ],
+    "desc": "Impor riil SA",
+    "fetched_utc": "2026-10-19T13:30:52+00:00",
+    "first": "2000Q1",
+    "last": "2026Q2",
+    "n": 106
+  },
+  "idn_imp_nom_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "IDN.P7.V.SA.XDC.Q"
+    ],
+    "desc": "Impor nominal SA",
+    "fetched_utc": "2026-10-19T13:30:54+00:00",
+    "first": "1999Q1",
+    "last": "2026Q2",
+    "n": 110
+  },
+  "idn_cpi": {
+    "source": "imf",
+    "args": [
+      "CPI",
+      "IDN.CPI._T.IX.Q"
+    ],
+    "desc": "IHK Indonesia, indeks",
+    "fetched_utc": "2026-10-19T13:30:57+00:00",
+    "first": "1999Q1",
+    "last": "2026Q3",
+    "n": 111
+  },
+  "jpn_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "JPN.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil Jepang SA",
+    "fetched_utc": "2026-10-19T13:30:59+00:00",
+    "first": "1999Q1",
+    "last": "2026Q2",
+    "n": 110
+  },
+  "sgp_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "SGP.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil Singapura SA",
+    "fetched_utc": "2026-10-19T13:31:02+00:00",
+    "first": "1999Q1",
+    "last": "2025Q4",
+    "n": 108
+  },
+  "ea_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "G163.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil Euro Area SA",
+    "fetched_utc": "2026-10-19T13:31:04+00:00",
+    "first": "1999Q1",
+    "last": "2026Q2",
+    "n": 110
+  },
+  "usa_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "USA.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil AS SA",
+    "fetched_utc": "2026-10-19T13:31:06+00:00",
+    "first": "1999Q1",
+    "last": "2026Q2",
+    "n": 110
+  },
+  "tha_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "THA.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil Thailand SA (mulai 2003)",
+    "fetched_utc": "2026-10-19T13:31:09+00:00",
+    "first": "2003Q1",
+    "last": "2026Q2",
+    "n": 94
+  },
+  "kor_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "KOR.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil Korea SA",
+    "fetched_utc": "2026-10-19T13:31:11+00:00",
+    "first": "1999Q1",
+    "last": "2026Q2",
+    "n": 110
+  },
+  "mys_gdp_real_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "MYS.B1GQ.Q.SA.XDC.Q"
+    ],
+    "desc": "PDB riil Malaysia SA (mulai 2021)",
+    "fetched_utc": "2026-10-19T13:31:13+00:00",
+    "first": "2021Q1",
+    "last": "2026Q1",
+    "n": 21
+  },
+  "chn_gdp_qoq_sa": {
+    "source": "oecd",
+    "args": [
+      "DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD",
+      "Q.Y.CHN.S1.S1.B1GQ._Z._Z._Z....",
+      "G1"
+    ],
+    "desc": "Pertumbuhan PDB riil China q/q SA, % (mulai 2011)",
+    "fetched_utc": "2026-10-19T13:31:15+00:00",
+    "first": "2011Q1",
+    "last": "2026Q2",
+    "n": 62
+  },
+  "chn_gdp_yoy": {
+    "source": "oecd",
+    "args": [
+      "DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD",
+      "Q.Y.CHN.S1.S1.B1GQ._Z._Z._Z....",
+      "GY"
+    ],
+    "desc": "Pertumbuhan PDB riil China y/y, %",
+    "fetched_utc": "2026-10-30T12:42:48+00:00",
+    "first": "1999Q1",
+    "last": "2026Q3",
+    "n": 111
+  },
+  "commodity_all": {
+    "source": "imf",
+    "args": [
+      "PCPS",
+      "G001.PALLFNF.INDEX.Q",
+      "1990",
+      "IMF.RES"
+    ],
+    "desc": "IMF PCPS all-commodity price index, 2016=100 (kuartalan)",
+    "fetched_utc": "2026-10-19T13:48:49+00:00",
+    "first": "1992Q1",
+    "last": "2026Q3",
+    "n": 139
+  },
+  "fedfunds": {
+    "source": "fred",
+    "args": [
+      "FEDFUNDS"
+    ],
+    "desc": "Effective Federal Funds Rate, % (bulanan)",
+    "fetched_utc": "2026-10-19T14:04:37+00:00",
+    "first": "1954-07",
+    "last": "2026-09",
+    "n": 867
+  },
+  "idn_policy_rate": {
+    "source": "bis",
+    "args": [
+      "WS_CBPOL",
+      "M.ID"
+    ],
+    "desc": "Suku bunga kebijakan BI, akhir bulan (BI rate s.d. Agu 2016, lalu BI-7DRR)",
+    "fetched_utc": "2026-10-19T13:36:50+00:00",
+    "first": "2005-07",
+    "last": "2026-09",
+    "n": 255
+  },
+  "idn_reer": {
+    "source": "bis",
+    "args": [
+      "WS_EER",
+      "M.R.B.ID"
+    ],
+    "desc": "REER broad Indonesia (bulanan)",
+    "fetched_utc": "2026-10-19T13:36:50+00:00",
+    "first": "1994-01",
+    "last": "2026-08",
+    "n": 392
+  },
+  "idn_credit_bank": {
+    "source": "bis",
+    "args": [
+      "WS_TC",
+      "Q.ID.P.B.M.770.A"
+    ],
+    "desc": "Kredit bank ke sektor swasta non-keuangan, % PDB (untuk Bab 5)",
+    "fetched_utc": "2026-10-19T13:36:52+00:00",
+    "first": "1976Q1",
+    "last": "2026Q1",
+    "n": 201
+  },
+  "us_policy_rate": {
+    "source": "bis",
+    "args": [
+      "WS_CBPOL",
+      "M.US"
+    ],
+    "desc": "Fed funds target (BIS), akhir bulan — cadangan bila FRED gagal",
+    "fetched_utc": "2026-10-19T13:48:50+00:00",
+    "first": "1954-07",
+    "last": "2026-09",
+    "n": 867
+  },
+  "idn_policy_rate_ifs": {
+    "source": "dbnomics",
+    "args": [
+      "IMF",
+      "IFS",
+      "Q.ID.FPOLM_PA"
+    ],
+    "desc": "IMF IFS monetary policy-related rate (SBI/BI rate), % — arsip, berhenti 2025Q1",
+    "fetched_utc": "2026-10-19T13:48:52+00:00",
+    "first": "1990Q1",
+    "last": "2025Q1",
+    "n": 126
+  },
+  "idn_sbi_rate": {
+    "source": "fred",
+    "args": [
+      "INTDSRIDM193N"
+    ],
+    "desc": "IMF IFS discount rate Indonesia (SBI), % bulanan, 1990–2013",
+    "fetched_utc": "2026-10-19T14:04:43+00:00",
+    "first": "1990-01",
+    "last": "2013-04",
+    "n": 280
+  },
+  "idn_extdebt_qeds": {
+    "source": "worldbank",
+    "args": [
+      "DT.DOD.DECT.CD.AR.US",
+      22
+    ],
+    "desc": "WB QEDS: posisi ULN bruto semua sektor, US$, akhir kuartal (mulai 2005Q1)",
+    "fetched_utc": "2026-10-19T14:20:07+00:00",
+    "first": "2005Q1",
+    "last": "2026Q2",
+    "n": 86
+  },
+  "idn_extdebt_ids": {
+    "source": "worldbank",
+    "args": [
+      "DT.DOD.DECT.CD",
+      2
+    ],
+    "desc": "WB IDS/WDI: stok ULN total, US$, akhir tahun (untuk 2000–2004)",
+    "fetched_utc": "2026-10-19T14:20:09+00:00",
+    "first": "1970",
+    "last": "2024",
+    "n": 55
+  },
+  "idn_gdp_nom_sa": {
+    "source": "imf",
+    "args": [
+      "QNEA",
+      "IDN.B1GQ.V.SA.XDC.Q"
+    ],
+    "desc": "PDB nominal SA, Rp",
+    "fetched_utc": "2026-10-19T14:20:12+00:00",
+    "first": "1999Q1",
+    "last": "2026Q2",
+    "n": 110
+  },
+  "idn_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.ID.IDR.A"
+    ],
+    "desc": "Kurs Rp/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-19T14:20:13+00:00",
+    "first": "1967-01",
+    "last": "2026-09",
+    "n": 717
+  },
+  "us_tbill_3m": {
+    "source": "fred",
+    "args": [
+      "TB3MS"
+    ],
+    "desc": "US 3-month Treasury bill, % (proksi r* Bab 5)",
+    "fetched_utc": "2026-10-19T14:20:14+00:00",
+    "first": "1934-01",
+    "last": "2026-09",
+    "n": 1113
+  },
+  "chn_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.CN.CNY.A"
+    ],
+    "desc": "Kurs CNY/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-23T01:05:15+00:00",
+    "first": "1957-01",
+    "last": "2026-09",
+    "n": 837
+  },
+  "jpn_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.JP.JPY.A"
+    ],
+    "desc": "Kurs JPY/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-23T01:05:16+00:00",
+    "first": "1957-01",
+    "last": "2026-09",
+    "n": 837
+  },
+  "sgp_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.SG.SGD.A"
+    ],
+    "desc": "Kurs SGD/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-23T01:05:17+00:00",
+    "first": "1957-01",
+    "last": "2026-09",
+    "n": 837
+  },
+  "ea_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.XM.EUR.A"
+    ],
+    "desc": "Kurs EUR/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-23T01:05:18+00:00",
+    "first": "1974-06",
+    "last": "2026-09",
+    "n": 628
+  },
+  "tha_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.TH.THB.A"
+    ],
+    "desc": "Kurs THB/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-23T01:05:18+00:00",
+    "first": "1957-01",
+    "last": "2026-09",
+    "n": 837
+  },
+  "kor_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.KR.KRW.A"
+    ],
+    "desc": "Kurs KRW/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-23T01:05:19+00:00",
+    "first": "1957-01",
+    "last": "2026-09",
+    "n": 837
+  },
+  "mys_usd_rate": {
+    "source": "bis",
+    "args": [
+      "WS_XRU",
+      "M.MY.MYR.A"
+    ],
+    "desc": "Kurs MYR/US$, rata-rata bulanan (BIS)",
+    "fetched_utc": "2026-10-23T01:05:20+00:00",
+    "first": "1957-01",
+    "last": "2026-09",
+    "n": 837
+  },
+  "idn_interbank_on": {
+    "source": "fred",
+    "args": [
+      "IRSTCI01IDM156N"
+    ],
+    "desc": "OECD MEI call money/interbank rate Indonesia (PUAB O/N), % bulanan — seri pasar konsisten 1990–",
+    "fetched_utc": "2026-10-23T14:09:13+00:00",
+    "first": "1990-01",
+    "last": "2026-08",
+    "n": 440
+  },
+  "idn_inflation_target": {
+    "source": "bi_inflation_target",
+    "args": [],
+    "desc": "Sasaran inflasi IHK akhir tahun (titik, % yoy), tabel BI; ditetapkan Pemerintah (PMK)",
+    "fetched_utc": "2026-10-26T13:02:26+00:00",
+    "first": "2001",
+    "last": "2026",
+    "n": 26
+  },
+  "us_vix": {
+    "source": "fred",
+    "args": [
+      "VIXCLS",
+      true
+    ],
+    "desc": "CBOE VIX, indeks (rata-rata bulanan dari penutupan harian)",
+    "fetched_utc": "2026-10-27T12:39:40+00:00",
+    "first": "1990-01",
+    "last": "2026-09",
+    "n": 441
+  },
+  "us_baa10y": {
+    "source": "fred",
+    "args": [
+      "BAA10Y",
+      true
+    ],
+    "desc": "Spread Moody's Baa − UST 10 th, pp (rata-rata bulanan dari harian)",
+    "fetched_utc": "2026-10-27T12:39:40+00:00",
+    "first": "1986-01",
+    "last": "2026-09",
+    "n": 489
+  },
+  "commodity_oil": {
+    "source": "imf",
+    "args": [
+      "PCPS",
+      "G001.POILAPSP.USD.Q",
+      "1990",
+      "IMF.RES"
+    ],
+    "desc": "IMF PCPS crude oil APSP (rata-rata Brent/Dubai/WTI), US$/bbl (kuartalan)",
+    "fetched_utc": "2026-10-27T23:26:42+00:00",
+    "first": "1992Q1",
+    "last": "2026Q3",
+    "n": 139
+  },
+  "commodity_nonfuel": {
+    "source": "imf",
+    "args": [
+      "PCPS",
+      "G001.PNFUEL.INDEX.Q",
+      "1990",
+      "IMF.RES"
+    ],
+    "desc": "IMF PCPS non-fuel price index (pangan, bahan baku pertanian, logam), 2016=100 (kuartalan)",
+    "fetched_utc": "2026-10-27T23:26:44+00:00",
+    "first": "1992Q1",
+    "last": "2026Q3",
+    "n": 139
+  },
+  "commodity_coal": {
+    "source": "imf",
+    "args": [
+      "PCPS",
+      "G001.PCOALAU.USD.Q",
+      "1990",
+      "IMF.RES"
+    ],
+    "desc": "IMF PCPS batu bara Australia, US$/t (kuartalan)",
+    "fetched_utc": "2026-10-27T23:26:46+00:00",
+    "first": "1992Q1",
+    "last": "2026Q3",
+    "n": 139
+  },
+  "idn_bond10y": {
+    "source": "oecd",
+    "args": [
+      "DSD_STES@DF_FINMARK",
+      "IDN.M.IRLT.PA.....",
+      "_Z",
+      "1990",
+      "OECD.SDD.STES",
+      "4.0"
+    ],
+    "desc": "Yield obligasi pemerintah Indonesia 10 th, % (OECD STES/MEI, bulanan; 2012-01 s.d. 2024-12)",
+    "fetched_utc": "2026-10-30T12:42:47+00:00",
+    "first": "2012-01",
+    "last": "2024-12",
+    "n": 156
+  },
+  "us_gs10": {
+    "source": "fred",
+    "args": [
+      "GS10"
+    ],
+    "desc": "UST 10 th constant maturity, % (FRED GS10, rata-rata bulanan)",
+    "fetched_utc": "2026-10-30T12:42:47+00:00",
+    "first": "1953-04",
+    "last": "2026-09",
+    "n": 882
+  },
+  "us_cpi": {
+    "source": "fred",
+    "args": [
+      "CPIAUCSL"
+    ],
+    "desc": "IHK AS semua item, SA, indeks 1982–84 = 100 (FRED CPIAUCSL, bulanan)",
+    "fetched_utc": "2026-11-02T13:20:30+00:00",
+    "first": "1947-01",
+    "last": "2026-09",
+    "n": 956
+  }
+}

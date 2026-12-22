@@ -1,0 +1,4 @@
+aset,model,awal,akhir,n_hari,AR_kumulatif,AR_hari_peristiwa,n_hari_peristiwa,AR_lainnya
+EIDO,pasar EEM,2026-01-01,2026-10-27,206,-39.7965,-33.7986,10,-5.99791
+EIDO,disesuaikan EEM,2026-01-01,2026-10-27,206,-71.2479,-36.1321,10,-35.1158
+IHSG,Dimson EEM,2026-01-01,2026-10-26,194,-46.7849,-24.6181,10,-22.1668

@@ -1,0 +1,109 @@
+"""Event study MSCI (`laut.event`): data sintetis, tanpa jaringan."""
+import numpy as np
+import pandas as pd
+
+from laut import event
+
+
+def synthetic(seed: int = 0, shock: float = -12.0, end: str = "2026-10-30") -> dict[str, pd.Series]:
+    """EEM/ACWI acak; EIDO = 0,1 + 0,8·EEM + galat; AR `shock` di hari 0 peristiwa 15/10/2026 (hari bursa 16/10)."""
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2024-06-03", end)
+    eem = pd.Series(rng.normal(0, 1.0, len(idx)), idx)
+    eido = 0.1 + 0.8 * eem + pd.Series(rng.normal(0, 1.2, len(idx)), idx)
+    eido.loc["2026-10-16"] += shock
+    jkt = idx[idx.dayofweek < 4]                       # kalender Jakarta berbeda (tanpa Jumat)
+    ihsg = pd.Series(rng.normal(0, 1.0, len(jkt)), jkt)
+    return {"EIDO": eido, "EEM": eem, "ACWI": eem + rng.normal(0, 0.2, len(idx)), "IHSG": ihsg}
+
+
+def test_event_day_is_first_session_after_gmt_announcement_date():
+    idx = pd.DatetimeIndex(["2026-10-15", "2026-10-16", "2026-10-19"])
+    assert idx[event.event_day(idx, "2026-10-15")] == pd.Timestamp("2026-10-16")
+    assert idx[event.event_day(idx, "2026-10-17")] == pd.Timestamp("2026-10-19")   # akhir pekan
+
+
+def test_jakarta_factors_use_previous_and_same_us_session():
+    us = pd.Series([1.0, 2.0, 3.0], pd.DatetimeIndex(["2026-10-14", "2026-10-15", "2026-10-19"]), name="EEM")
+    f = event.jakarta_factors(us, pd.DatetimeIndex(["2026-10-15", "2026-10-16", "2026-10-19"]))
+    assert f["EEM_prev"].tolist() == [1.0, 2.0, 2.0]   # 16/10: sesi AS 15/10; 19/10: AS libur 16/10 → tetap 15/10
+    assert f["EEM_same"].tolist() == [2.0, 0.0, 3.0]
+
+
+def test_market_model_recovers_beta_and_injected_abnormal_return():
+    tab = event.event_table(synthetic()).set_index(["aset", "model", "peristiwa", "jendela"])
+    r = tab.loc[("EIDO", "pasar EEM", "2026-10-15", "[+0,+0]")]
+    assert abs(r["b_EEM"] - 0.8) < 0.1 and abs(r["sigma"] - 1.2) < 0.15
+    assert abs(r["CAR"] + 12) < 4 and r["t_BW"] < -6 and r["p_empiris"] < 0.01
+    quiet = tab.loc[("EIDO", "pasar EEM", "2026-04-20", "[+0,+0]")]
+    assert abs(quiet["t_BW"]) < 3.5
+    assert r["L"] == 1 and tab.loc[("EIDO", "pasar EEM", "2026-10-15", "[+0,+20]"), "L"] == 11   # dipotong di 30/10
+
+
+def test_crossed_breaks_counts_return_on_break_day():
+    idx = pd.DatetimeIndex(["2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03"])
+    br = {"2026-11-02": "HSC"}
+    assert event.crossed_breaks(idx, 0, 1, br) == ""            # s.d. 30/10: komposisi lama
+    assert event.crossed_breaks(idx, 1, 2, br) == "2026-11-02"  # return 30/10 → 2/11 melintasi patahan
+    assert event.crossed_breaks(idx, 3, 3, br) == ""            # sesudah patahan: komposisi baru saja
+
+
+def test_ihsg_windows_across_composition_break_are_flagged_not_dropped():
+    tab = (event.event_table(synthetic(end="2026-11-30")).set_index(["aset", "model", "peristiwa", "jendela"])
+           .sort_index())
+    ihsg = tab.loc[("IHSG", "Dimson EEM", "2026-10-15")]
+    assert ihsg.loc["[+0,+20]", "patahan"] == "2026-11-02" and ihsg.loc["[+0,+20]", "L"] == 21
+    assert ihsg.loc["[+0,+5]", "patahan"] == ""                # 19/10–27/10 (kalender sintetis Sen–Kam)
+    assert (tab.loc[("EIDO", "pasar EEM", "2026-10-15"), "patahan"] == "").all()   # patahan hanya milik IHSG
+    nov = tab.loc[("EIDO", "pasar EEM", "2026-11-11", "[+0,+0]")]
+    assert nov["hari0"] == pd.Timestamp("2026-11-12").date()   # 11/11 setelah close AS → hari 0 = 12/11
+    assert tab.loc[("IHSG", "Dimson EEM", "2026-11-11", "[-5,-1]"), "patahan"] == ""   # 4/11–11/11: sudah komposisi baru
+    assert tab.loc[("IHSG", "Dimson EEM", "2026-11-11", "[-20,-1]"), "patahan"] == "2026-11-02"
+    assert event.ytd_share(synthetic(end="2026-11-30"), "IHSG", "Dimson EEM")["patahan"] == "2026-11-02"
+
+
+def test_empirical_p_ranks_against_rolling_sums():
+    resid = pd.Series(np.arange(10, dtype=float))
+    assert event.empirical_p(resid, -1.0, 1) == 1 / 11
+    assert event.empirical_p(resid, 100.0, 2) == 1.0
+
+
+def test_ytd_share_splits_cumulative_abnormal_return():
+    s = event.ytd_share(synthetic())
+    assert np.isclose(s["AR_hari_peristiwa"] + s["AR_lainnya"], s["AR_kumulatif"])
+    # peristiwa 2025 tidak ikut; peristiwa sesudah data terakhir (30/10: November Index Review) belum punya hari 0
+    n2026 = sum("2026-01-01" <= ev < "2026-10-30" for ev in event.EVENTS)
+    assert n2026 < len(event.EVENTS) and s["n_hari_peristiwa"] == 2 * n2026 and s["AR_hari_peristiwa"] < -5
+    assert s["patahan"] == ""                                   # EIDO tidak punya patahan komposisi
+
+
+def synthetic_fx(seed: int = 1, shock: float = -1.5) -> dict[str, pd.Series]:
+    """Enam kurs H.10 acak; rupiah (kalender Jakarta) = 0,6·keranjang sesi sebelumnya + 0,2·sesi sama + galat;
+    AR `shock` (rupiah melemah) di hari 0 peristiwa 15/10/2026."""
+    rng = np.random.default_rng(seed)
+    us = pd.bdate_range("2024-06-03", "2026-10-30")
+    ret = {c: pd.Series(rng.normal(0, 1.0, len(us)), us) for c in event.FX_BASKET}
+    f = event.jakarta_factors(pd.concat(ret.values(), axis=1).mean(axis=1).rename("ASIAFX"),
+                              us[us.dayofweek != 2])   # kalender Jakarta berbeda (tanpa Rabu)
+    rup = 0.6 * f["ASIAFX_prev"] + 0.2 * f["ASIAFX_same"] + pd.Series(rng.normal(0, 0.3, len(f)), f.index)
+    rup.loc["2026-10-16"] += shock
+    return {**ret, "RUPIAH": rup}
+
+
+def test_fx_basket_leave_one_out_excludes_the_placebo_currency():
+    ret = synthetic_fx()
+    others = [c for c in event.FX_BASKET if c != "MYR"]
+    assert np.allclose(event.fx_basket(ret, exclude="MYR"), pd.concat([ret[c] for c in others], axis=1).mean(axis=1))
+    assert np.allclose(event.fx_basket(ret), pd.concat([ret[c] for c in event.FX_BASKET], axis=1).mean(axis=1))
+
+
+def test_rupiah_dimson_recovers_betas_and_injected_depreciation():
+    tab = event.event_table(synthetic_fx()).set_index(["aset", "model", "peristiwa", "jendela"])
+    r = tab.loc[("RUPIAH", "Dimson FX Asia", "2026-10-15", "[+0,+0]")]
+    assert abs(r["b_ASIAFX_prev"] - 0.6) < 0.15 and abs(r["b_ASIAFX_same"] - 0.2) < 0.15   # ±3 SE, n ≈ 209
+    assert abs(r["CAR"] + 1.5) < 0.8 and r["t_BW"] < -3 and r["p_empiris"] < 0.02
+    assert r["hari0"] == pd.Timestamp("2026-10-16").date()
+    for model in ("rata-rata konstan", "disesuaikan FX Asia"):          # model pembanding ikut dihitung
+        assert tab.loc[("RUPIAH", model, "2026-10-15", "[+0,+0]"), "CAR"] < 0
+    plc = tab.loc[("MYR", "plasebo, Dimson FX Asia", "2026-10-15", "[+0,+0]")]
+    assert abs(plc["t_BW"]) < 3.5

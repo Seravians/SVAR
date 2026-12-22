@@ -1,0 +1,728 @@
+# Tinjauan Metode untuk Fase 3–4 (Ekstensi Krisis 2026)
+*Dibuat: 2026-10-19 | Direvisi: 2026-10-21 setelah disertasi dibaca penuh (bagian "Landasan dari disertasi penuh",
+"Rekomendasi desain", dan "Yang belum dikerjakan").*
+*Keyakinan per bagian: landasan dari disertasi = tinggi (teks penuh + lampiran). Opsi #1–#8 dari literatur luar =
+sedang; sebagian besar baru dari abstrak/ringkasan, makalah penuhnya belum dibaca.*
+*Teori yang mendasari: `docs/kerangka-teori.md`. Spesifikasi disertasi: `docs/spesifikasi-disertasi.md`.*
+
+## Masalah desain
+Model disertasi (SVAR kuartalan, 2000–2011) dibuat untuk periode ketika pasar saham kecil perannya. Krisis 2026
+berbeda di tiga hal: (1) **guncangannya berupa pengumuman** (MSCI, 15/16 Okt), terjadi dalam hitungan hari;
+(2) **salurannya portofolio asing dan pasar saham**, yang sengaja dikeluarkan dari model disertasi (hlm. 79);
+(3) **sampelnya pendek**. Data kuartalan 2000Q1–2026Q2 hanya 106 observasi, sementara krisisnya baru beberapa minggu.
+Karena itu tidak ada satu metode yang cukup. Yang dibutuhkan adalah kombinasi alat berfrekuensi tinggi dan model makro.
+
+## Landasan dari disertasi penuh (revisi 2026-10-21)
+
+### A. Prinsip desain yang diwarisi
+1. **Restriksi berasal dari teori**, bukan dari urutan rekursif saja. Bab 4 mengikuti struktur NK ekonomi terbuka
+   D&P; Bab 5 menurunkan eksklusi dari model kerangka C&P. Setiap persamaan baru di blok keuangan dan fiskal harus
+   punya justifikasi per persamaan seperti §4.3.1.
+2. **Selalu ≥2 identifikasi.** Disertasi menunjukkan IRF berubah tanda antar-identifikasi (§4.4.5): shock bunga
+   menurunkan absorpsi di baseline tetapi menaikkannya di versi uji eksklusi. Hasil 2026 yang dilaporkan harus tahan
+   terhadap minimal identifikasi baseline + satu alternatif.
+3. **Dua model yang saling melengkapi:** SVAR level de-tren (Bab 4) untuk shock eksternal dan HD; structured VAR gap
+   (Bab 5) untuk saluran kredit, premi risiko, dan utang. Ekstensi 2026 mempertahankan pembagian kerja ini.
+4. **Dummy per persamaan, bukan global.** Disertasi hanya memasang DUMCOMM di persamaan komoditas dan DUMCPIPI di
+   persamaan inflasi. Dummy baru (pandemi, kenaikan BBM, 2026) mengikuti pola yang sama.
+
+### B. Agenda yang diusulkan disertasi sendiri → tugas konkret
+
+| Saran (§6.3 dan penguji) | Tugas di proyek | Data |
+|--------------------------|-----------------|------|
+| #1 Sensitivitas output gap | BN (AR(4)), HP, Hamilton, dan fungsi produksi; bandingkan IRF Bab 5 | QNEA (ada) |
+| #2 Kointegrasi jangka panjang | VECM untuk sampel 2000–2026 (n≈106) sebagai robustness, bukan model utama | ada |
+| #3 Variabel fiskal di SVAR moneter | Blok fiskal: bunga/penerimaan, defisit primer, utang/PDB; generalisasi pers. 5.13 ke utang pemerintah | APBN KiTa/DJPPR (perlu pipeline kuartalan) |
+| #4 Interaksi moneter–fiskal | Skenario bersama BI Rate × defisit (Fase 4); model mikrofondasi di luar cakupan | — |
+| Penguji: kelebihan likuiditas eksplisit | Rasio SBN bank (DJPPR, harian sejak 2014) + instrumen BI ÷ DPK/aset bank; masuk persamaan kredit (5.14) | DJPPR (ada); DPK/aset bank (SPI OJK, belum) |
+
+### C. Koreksi atas rencana sebelumnya
+1. **Target replikasi Fase 2 adalah Lampiran 4.1** (123 koefisien + statistik; `docs/target-replikasi/`), bukan
+   hanya Tabel 4.3 (yang juga memuat salah ketik t-ratio). Sampel estimasi 2000Q4–2011Q3, n = 44.
+2. **Isu "PDB terlalu halus" gugur.** Statistik data kita cocok dengan Lampiran 4.1 kecuali WRGDPSA
+   (`output/2026-10-21/`).
+3. **WRGDPSA dalam dua varian:** replikasi (dikonversi ke rupiah dengan kurs berjalan) dan bersih (indeks volume).
+   Varian bersih menjadi baseline ekstensi karena memenuhi block exogeneity (`kerangka-teori.md` §6.1).
+4. **Variabel harga aset bukan tambahan ad hoc**, melainkan pemulihan variabel ke-11 D&P yang dikeluarkan disertasi
+   dengan alasan khusus periode itu. Langkah pertama: uji ulang alasan-alasan itu dengan data 2026 dan catat di ledger.
+5. **ζ (premi risiko) di Bab 5 dikonstruksi dari UIP** dengan ekspektasi VAR(2). Untuk 2026, validasi ζ dengan
+   proksi pasar (CDS 5 th, EMBI, spread SBN 10 th − UST 10 th) sebelum dipakai sebagai saluran utama skenario MSCI.
+6. **HD dilaporkan sebagai pangsa kontribusi**, bukan korelasi seperti di disertasi. Korelasi dihitung juga agar bisa
+   dibandingkan dengan 0,735/0,584/0,313.
+7. **Identifikasi alternatif disertasi sebagai suite robustness:** (a) rekursif; (b) Tabel 4.4/4.5; (c) Tabel 4.6.
+   Versi (c) non-rekursif (IRATE↔EXRATE), jadi perlu FIML/IV, bukan OLS per persamaan.
+8. **Patahan struktural yang perlu diuji** (selain 2020 dan 2026 di CLAUDE.md): peralihan instrumen 2005Q3 (BI rate)
+   dan 2016Q3 (BI-7DRR). Disertasi tidak memakai dummy ITF (Bab 5, catatan kaki 5); untuk sampel diperpanjang,
+   stabilitasnya harus diuji, bukan diasumsikan.
+
+## Opsi metode (diurutkan menurut manfaat ÷ biaya)
+
+### 1. Event study pengumuman MSCI (harian) ⭐ prioritas pertama
+- **Apa:** cumulative abnormal return (CAR) IHSG/MSCI Indonesia dengan market model (benchmark MSCI EM ex-Indonesia
+  atau MSCI World), di jendela [−5, +20] dan [−20, +60] hari, dengan uji Brown–Warner.
+- **Pembanding yang sudah ada:**
+  - Burnham, Gakidis & Wurgler, 17 reklasifikasi MSCI 2000–2015: harga *overshoot* antara tanggal pengumuman dan
+    tanggal efektif, lalu sebagian besar berbalik dalam setahun. Upgrade +23%, lalu −12,4% setahun kemudian
+    ([CFA FAJ 2018](https://rpc.cfainstitute.org/research/financial-analysts-journal/2018/ip-v3-n1-4-effect-of-market-reclassifications-on-share-prices);
+    [NBER w23557](https://nber.org/system/files/working_papers/w23557/w23557.pdf)).
+  - Fakhri, Lestari & Dhiyashavana (2026), downgrade EM→FM: Yordania CAR −54,4% [−20,+60]; Maroko dampak harga kecil
+    tapi arus asing neto −US$1,55 mlr; Argentina 2009 terdistorsi pemulihan GFC
+    ([Al-Kharaj](https://journal-laaroiba.com/ojs/index.php/alkharaj/article/view/11882)). Metodenya sama persis
+    (market model + Brown–Warner + Wilcoxon untuk arus BoP), jadi bisa direplikasi untuk Indonesia.
+  - **Argentina → Standalone (Jun 2021)** adalah satu-satunya preseden langsung loncat ke Standalone. Penyebabnya
+    kontrol modal, bukan tata kelola pasar ([dokumen konsultasi MSCI](https://www.msci.com/documents/1296102/1330218/Consultation_on_a_Market_Reclassification_Proposal_for_the_MSCI_Argentina_Index.pdf/6fed9880-0380-eb65-18f6-e67797780e86)).
+    Data kuantitatif arus keluarnya **belum ditemukan**.
+- **Mengapa pertama:** murah (cukup data harian), langsung menjawab "seberapa besar guncangan 16 Oktober", dan
+  menghasilkan **ukuran guncangan** untuk metode 2.
+- **Celah literatur:** belum ada event study untuk penurunan EM → *Standalone* karena alasan tata kelola.
+  Indonesia 2026 adalah kasus pertama, sehingga bisa menjadi kontribusi paper.
+
+### 2. Guncangan MSCI sebagai instrumen eksternal: local projections (LP-IV) atau proxy-SVAR
+- **Apa:** return abnormal di hari pengumuman (Jan 2026, Okt 2026) dipakai sebagai *proxy* guncangan premi risiko.
+  Lalu dampaknya ke rupiah, yield SBN, arus portofolio, kredit, dan PDB diestimasi dengan local projections
+  (Jordà 2005; LP-IV setara dengan proxy-SVAR menurut Plagborg-Møller & Wolf 2021).
+- **Kaitan dengan disertasi:** premi risiko ζ_t di persamaan (5.19) disertasi bergantung pada ULN/PDB dan suku bunga.
+  Guncangan MSCI adalah guncangan ζ_t yang teridentifikasi dari luar model, sehingga Bab 5 bisa diperluas tanpa
+  merombak identifikasinya.
+- **Peringatan:** proxy berfrekuensi tinggi bisa berkorelasi dengan guncangan lain
+  ([Beyond Validity: Proxy Zoo, 2026](https://arxiv.org/pdf/2601.11195)). Hanya ada dua event, jadi
+  **kekuatan instrumennya lemah**. Lebih jujur memperlakukannya sebagai **analisis skenario/naratif** ketimbang
+  estimasi kausal penuh. Templat EM: proxy-SVAR + LP untuk 17 negara berkembang
+  ([Banco de la República, LP pada CDS/EMBI](https://www.banrep.gov.co/en/tags/local-projections)).
+
+### 3. Stochastic debt sustainability analysis (fan chart)
+- **Apa:** simulasi Monte Carlo jalur utang/PDB dan **bunga/penerimaan**, dengan guncangan PDB, suku bunga, dan
+  kurs diambil dari kovarians residual SVAR (Celasun, Debrun & Ostry 2006, IMF WP 06/67;
+  [IMF](https://www.imf.org/external/pubs/cat/longres.aspx?sk=18930)). Versi terbaru menangkap risiko asimetris
+  ([ESM Brief 5, 2025](https://www.esm.europa.eu/system/files/document/2025-11/ESM%20Brief%205%20-%20Debt%20sustainability%20under%20uncertainty.pdf)).
+- **Mengapa penting:** fakta F007–F011 menunjukkan **rasio utang/PDB rendah (41%), tapi bunga sudah menyerap 28% pajak**.
+  Fan chart bisa menjawab pertanyaan yang benar: berapa probabilitas bunga/penerimaan melewati ambang tertentu jika
+  yield SBN naik X bp setelah downgrade MSCI.
+- **Celah:** spesifikasi guncangan r − g stokastik versi IMF terbaru (MAC DSA 2021) belum dibaca.
+
+### 4. Capital flows at risk (regresi kuantil)
+- **Apa:** distribusi arus portofolio ke depan, bersyarat pada kondisi keuangan global dan variabel domestik.
+  CaR = kuantil ke-5 arus (Gelos, Gornicka, Koepke, Sahay & Sgherri, IMF WP 19/279;
+  [IMF](https://www.imf.org/en/publications/wp/issues/2019/12/20/capital-flows-at-risk-taming-the-ebbs-and-flows-48878/index.md)).
+- **Temuan relevan:** intervensi valas dan makroprudensial mengurangi risiko ekor portofolio. Kebijakan moneter
+  hampir tidak melindungi dari guncangan global. Ini **konsisten dengan disertasi** (kebijakan moneter BI terbatas).
+- **Preseden Indonesia:** Growth-at-Risk dengan MIDAS-quantile regression, 2001–2025
+  ([Barekeng](https://ojs3.unpatti.ac.id/index.php/barekeng/article/view/18793)).
+
+### 5. Nowcasting frekuensi campuran (jembatan harian ↔ kuartalan)
+- **Apa:** dynamic factor model frekuensi campuran atau MIDAS, untuk memperkirakan PDB 2026Q3–Q4 sebelum BPS rilis.
+- **Preseden Indonesia:** Luciani, Pundit, Ramayandi & Veronese, "Nowcasting Indonesia" (2018)
+  ([ADB](https://www.adb.org/publications/nowcasting-indonesia)).
+- **Kapan:** Fase 4. Ini memungkinkan skenario dijalankan dari kondisi Oktober 2026, bukan dari 2026Q2.
+
+### 6. Model dengan parameter berubah: TVP-VAR-SV atau Markov-switching
+- **Apa:** koefisien atau varians berubah antar-rezim (normal vs krisis).
+- **Preseden Indonesia:** TVP-VAR-SV untuk spillover moneter AS, 2000–2020 (Danladi & Sanusi 2024,
+  [AJEER](https://asianonlinejournals.com/index.php/AJEER/article/view/5797)). **Tidak ditemukan MS-SVAR untuk Indonesia.**
+- **Penilaian:** secara akademis menarik (celah literatur), tapi data krisis 2026 baru 1–2 kuartal, sehingga rezim krisis
+  belum bisa diestimasi. Simpan untuk paper lanjutan. Sebagai alternatif murah: **LP bergantung kondisi**
+  (state-dependent LP).
+
+### 7. Guncangan lingkungan (karhutla)
+- **Kalibrasi:** World Bank, *The Cost of Fire* (2016): kerugian 2015 sekitar **US$16,1 mlr ≈ 1,9–2% PDB** dari 8 provinsi,
+  belum termasuk biaya regional dan kesehatan jangka panjang
+  ([World Bank OKR](https://openknowledge.worldbank.org/entities/publication/391e19f4-18f7-56c2-8c28-bb89cc9e7d6f/full);
+  [Knowledge Note](https://documents1.worldbank.org/curated/pt/776101467990969768/pdf/103668-BRI-Cost-of-Fires-Knowledge-Note-PUBLIC-ADD-NEW-SERIES-Indonesia-Sustainable-Landscapes-Knowledge-Note.pdf)).
+  Metode valuasinya belum dibaca.
+- **Cara masuk model:** jumlah hotspot kuartalan (NASA FIRMS) sebagai variabel eksogen di blok domestik, atau
+  skenario guncangan PDB terkalibrasi ke kasus 2015.
+
+### 8. Indeks sentimen berita (GDELT)
+- **Apa:** tone dan emosi berita sebagai prediktor makro. Emosi dari berita GDELT memperbaiki ramalan produksi
+  industri dan inflasi dibanding benchmark AR ([LSE](https://researchonline.lse.ac.uk/id/eprint/122984);
+  [arXiv 2009.14281](https://arxiv.org/pdf/2009.14281.pdf)).
+- **Kegunaan di proyek ini:** proksi harian "sentimen Indonesia", dan juga **alat pelacak** (lihat bawah).
+
+## Rekomendasi desain (direvisi 2026-10-21)
+**Fase 2 (replikasi):**
+1. `svar.py`: OLS per persamaan dengan restriksi Tabel 4.1/4.2, konstanta, dan dummy per persamaan. Sampel
+   2000Q4–2011Q3. Bandingkan dengan Lampiran 4.1 koefisien demi koefisien; target toleransi diputuskan setelah run
+   pertama.
+2. Dua varian WRGDPSA (rupiah vs volume), lalu IRF dan HD keduanya. Laporkan apakah P1 ("PDB didominasi shock
+   eksternal") bertahan.
+3. Suite identifikasi alternatif (rekursif; Tabel 4.4/4.5; Tabel 4.6 dengan FIML/IV).
+
+> **Status 2026-10-23:** ketiganya selesai di `src/laut/svar.py` (hasil di `spesifikasi-disertasi.md`, bagian "Hasil
+> replikasi Fase 2"). Tabel 4.6 diestimasi sebagai model-A ML (lag tak terestriksi), bukan FIML dengan restriksi lag.
+
+**Pelajaran dari perpanjangan sampel awal (2026-10-23, `svar_perpanjangan.csv`), wajib ditangani di Fase 3:**
+- **De-tren linear 2000–2026 tidak layak untuk dekomposisi historis.** Pertumbuhan Indonesia dan mitra (China)
+  melambat, sehingga gap de-tren PDB menetap ±−3% dan REER ±−17% di 2026Q2. Model lalu mengatribusikannya ke shock
+  PDB dunia ("97% eksternal" untuk PDB). Angka itu **artefak tren, bukan temuan**. Pilihan: tren tersegmentasi (patahan
+  2012/2014), filter Hamilton atau HP, atau model dalam laju pertumbuhan/VECM (saran #2 disertasi). HD untuk krisis
+  2026 sebaiknya memakai periode basis dekat (mis. 2023Q4), bukan awal sampel.
+- **Seri suku bunga:** IRATE disambung SBI → BI rate (2005Q3) → BI-7DRR (2016Q3). Peralihan Agustus 2016 menurunkan
+  level ±125 bp tanpa perubahan sikap kebijakan, dan tidak terlihat sebagai pencilan karena tercampur pemotongan
+  2016. Ganti dengan seri pasar yang konsisten (PUAB O/N/IndONIA) atau sesuaikan level sebelum 2016Q3.
+- **Dummy:** pencilan residu |z| > 3 di sampel 2000Q4–2026Q2 hanya 2020Q1–Q3 (COVID; WRGDP, RGNESA, RGDPSA, FFR) dan
+  2013Q3 (CPIPI, kenaikan BBM Juni 2013). `extended_spec()` memakai dummy impuls 2020Q2–Q3 di semua persamaan dan
+  2013Q3 di CPIPI. Alternatif yang lebih baik untuk COVID: skala volatilitas (Lenza & Primiceri 2022).
+- Semua sampel stabil (modulus akar maksimum 0,89–0,97). Price puzzle dan respons absorpsi positif terhadap kenaikan
+  suku bunga muncul di semua sampel baseline OLS.
+
+**Jembatan diselesaikan (2026-10-23 malam; `bridge_runs`, `output/2026-10-23/svar_jembatan*.csv`,
+`svar_baseline2026_indikator.csv`).** Empat metode de-tren (linear, tren patah satu kali, filter Hamilton h = 8/p = 4,
+HP λ = 1600) × dua seri suku bunga (sambungan `policy` vs `adj` setara BI-7DRR, `IRATE_ADJ`: bulan s.d. Jul 2016
+dikurangi 1,25 pp karena BI rate 6,50% = BI-7DRR 5,25%). WRGDP volume, sampel s.d. 2026Q2, `extended_spec`.
+- **"97% eksternal" terkonfirmasi sebagai artefak tren linear.** Pangsa kovarians HD shock eksternal untuk PDB: linear
+  0,97; tren patah 0,39–0,41; Hamilton 0,56; HP 0,38–0,39. Siklus PDB 2026Q2: linear −3,2%, metode lain +0,7 s.d.
+  +2,7%. Siklus REER 2026Q2: linear −16,3%, lainnya −5,7 s.d. −11,9%. Patahan tren terpilih (SSR minimum): WRGDP
+  2012Q2, COMM 2008Q1, TT 2013Q4, REXPORT 2011Q1, RGNESA 2016Q1, RGDPSA 2016Q2, EXRATE 2007Q2.
+- **Patahan level suku bunga Agu 2016 membalik transmisi ke kurs.** Respons puncak REER terhadap kenaikan suku bunga:
+  dengan seri sambungan −0,57 s.d. −0,70 (depresiasi, *exchange-rate puzzle*) untuk de-tren linear/patah/HP; dengan
+  `IRATE_ADJ` +0,60 s.d. +0,63 (apresiasi, sesuai teori). Dengan Hamilton keduanya positif (0,89; 1,10).
+  **Catatan sumber:** seri OECD MEI "interbank" (FRED `IRSTCI01IDM156N`) ternyata identik dengan SBI/BI rate s.d. Des 2016
+  (termasuk patahan Agu 2016) dan baru berupa PUAB O/N sejak Jan 2017, jadi **bukan** seri pasar yang konsisten. Seri
+  itu tetap diarsip (`idn_interbank_on`) untuk selisih PUAB − BI-Rate sejak 2017 (indikator stance likuiditas; mis.
+  2026Q1 −0,80 pp).
+- **Baseline Fase 3 dipilih: WRGDP volume + filter Hamilton + `IRATE_ADJ`** (`BASELINE_2026`, `baseline_2026()`).
+  Alasannya: (1) satu-satunya kombinasi dengan tanda transmisi moneter sesuai teori untuk keempat indikator (absorpsi
+  −0,12 [68%: −0,19; −0,01], PDB −0,03 [−0,09; 0,03], inflasi −0,06 [−0,09; −0,01], REER +1,10 [90%: 0,34; 1,43]);
+  (2) tren Hamilton = prakiraan 8 kuartal dari data masa lalu, sehingga tidak ada bias ujung sampel seperti HP dan
+  tidak perlu memilih tanggal patahan; (3) stabil (modulus 0,91). Biaya: sampel mulai 2003Q2 (n = 93). Price puzzle
+  hilang. Signifikansi: REER pada 90%, absorpsi dan inflasi hanya pada 68%, PDB tidak signifikan. Kekokohan wajib
+  dilaporkan dengan tren patah dan HP.
+- **P1 diuji ulang dengan WRGDP volume:** pangsa eksternal PDB 0,38–0,56 dan korelasi HD PDB←WRGDP 0,48–0,61 (non-linear).
+  Shock eksternal penting, tetapi tidak "dominan" seperti 0,735 disertasi yang memuat kurs rupiah.
+- **HD basis 2023Q4 (shock 2024Q1–2026Q2), baseline:** depresiasi riil (galat REER −7,26%) berasal dari shock REER
+  sendiri (−7,17) dan shock absorpsi (−4,65), sedangkan blok eksternal justru menahan (PDB dunia +2,82, komoditas
+  +1,25, FFR −0,64). Tanda "domestik/residual vs eksternal" konsisten di 6 dari 8 kombinasi (kecuali tren linear).
+  **Hati-hati menafsirkan:** shock REER sendiri adalah residu yang tidak dijelaskan blok eksternal model (PDB dunia,
+  komoditas, FFR, TT, ekspor). Shock itu bisa memuat premi risiko global (VIX/DXY) yang tidak ada di model, jadi
+  bukan bukti "penyebab domestik". Ini menjadi alasan menambah blok keuangan/premi risiko di Fase 3. Sampel berakhir
+  2026Q2, sebelum guncangan MSCI (Okt 2026).
+
+**Uji stabilitas baseline 2026 (2026-10-24; `stability_tests`, `output/2026-10-24/svar_stabilitas*.csv`).** Per
+persamaan: Chow patahan penuh (interaksi semua regresor dengan indikator rezim, hanya bila kedua subsampel menyisakan
+≥ 5 df) dan Chow prediktif versi dummy Salkever (berlaku untuk subsampel pendek: 9 kuartal pra-2005Q3, 2 kuartal 2026).
+Sistem: LR = Σ df2·log(SSR_r/SSR_u) (struktur rekursif dengan shock ortogonal; koreksi df Sims) per blok. Blok
+eksternal berfungsi sebagai **plasebo** untuk patahan kebijakan domestik. OLS-CUSUM (Ploberger–Krämer) per persamaan
+untuk patahan dengan tanggal tak diketahui. Tiga de-tren (Hamilton = baseline, HP, tren patah) × dua sampel (penuh
+2003Q2–2026Q2; pra-COVID s.d. 2019Q4 tanpa dummy COVID). Nilai p per persamaan juga dilaporkan dengan koreksi Holm.
+- **2005Q3 (SBI → BI rate): tidak ada patahan sistem** (p sistem 0,30–0,50). Persamaan IRATE stabil di semua varian.
+  Dayanya rendah karena hanya 9 kuartal pra-patahan.
+- **2016Q3 (BI-7DRR): bukan patahan kebijakan.** Di sampel penuh LR sistem menolak (p 0,002–0,027), tetapi (a) blok
+  plasebo eksternal ikut menolak (p 0,007–0,094), terutama FFR (p 0,003–0,014, rezim *zero lower bound*); (b) di
+  sampel pra-COVID tidak ada penolakan sama sekali (p prediktif ≥ 0,058 per persamaan, sistem ≥ 0,98); (c) persamaan
+  IRATE dengan `IRATE_ADJ` stabil (p 0,10), sedangkan dengan seri sambungan `policy` menolak (p 0,016). Butir (c)
+  sekaligus memvalidasi `IRATE_ADJ` dan menunjukkan uji punya daya. Penolakan sampel penuh berasal dari rezim pasca
+  yang memuat COVID (rasio SD residu PDB pasca/pra 1,46).
+- **2020Q1: penolakan berasal dari penanganan COVID, bukan rezim baru.** Blok domestik menolak hanya dengan Hamilton
+  (p 0,002; HP 0,68; tren patah 0,51). **Filter Hamilton (h = 8) menggemakan kejatuhan 2020Q2 ke 2022Q2:** residu
+  baku PDB 2022Q2 z = 5,2, dan PDB dunia +2,4 (2022Q2) / −3,1 (2022Q3). Dummy gema 2022Q2–Q3 tidak cukup (PDB dunia
+  dan PDB tetap menolak, p 0,001 dan 0,009) dan membalik tanda IRATE→PDB (+0,06). Jadi perlu penanganan COVID yang
+  lebih baik: filter Hamilton dihitung dengan kuartal COVID diinterpolasi atau dikeluarkan dari regresi tren, atau
+  skala volatilitas (Lenza & Primiceri 2022).
+- **2026Q1: semester I-2026 masih cocok dengan model** (p sistem 0,37–0,86; tidak ada persamaan yang menolak).
+  Tekanan semester I (outlook negatif Moody's/Fitch, rupiah) belum tampak sebagai patahan di 10 variabel makro
+  kuartalan. Patahan kandidat 2026Q3 (Gubernur BI, Menkeu, MSCI) baru bisa diuji setelah data 2026Q3 tersedia.
+- **Inflasi: patahan rezim ±2015** (OLS-CUSUM p 0,013–0,017 di ketiga de-tren, |CUSUM| maksimum 2015Q3). Rata-rata
+  residu persamaan CPIPI +0,89 pp sebelum 2015Q3 dan −0,99 pp sesudahnya, dan SD residu pasca-2016 turun 42%. Ini
+  konsisten dengan berakhirnya episode kenaikan BBM besar (2005, 2008, 2013, 2014) dan target inflasi yang terus
+  diturunkan (4 → 3,5 → 3 → 2,5%). Kandidat perbaikan: target inflasi BI sebagai regresor eksogen di persamaan
+  Phillips (konstanta = jangkar ekspektasi), atau dummy level sejak 2015Q4. **Ditangani 2026-10-26** (lihat bagian
+  persamaan inflasi di bawah): pergeseran level 2015Q4 masuk baseline.
+- **Persamaan PDB (k = 26, n = 93) tidak stabil di semua tanggal** (2005Q3 pra-COVID p ≤ 0,004; 2016Q3 Chow
+  p ≤ 0,009; 2020Q1 prediktif p ≤ 0,03, ketiga de-tren). Pola ini menunjukkan misspesifikasi/over-parameterisasi,
+  bukan patahan rezim tertentu. Kandidat: restriksi eksklusi (Tabel 4.4/4.5) atau BVAR Minnesota.
+- **FFR tidak stabil** di 2016Q3 dan 2020Q1 (ZLB). Kandidat: *shadow rate* Wu–Xia untuk periode ZLB.
+
+**Penanganan COVID di de-tren (2026-10-25; `detrend(gap=...)`, `covid_runs`, `output/2026-10-25/svar_covid.csv`).**
+Kuartal gap tidak ikut menaksir tren: barisnya dibuang dari regresi tren, dan sebagai input tren (lag Hamilton yₜ₋₈…yₜ₋₁₁,
+filter HP) nilainya diganti interpolasi linear antar-ujung gap. Siklus di kuartal gap tetap dihitung, jadi guncangan
+COVID sendiri tetap ada di data dan ditangani dummy impuls D_2020Q2–Q3 di semua persamaan. Dummy impuls itu setara
+dengan skala volatilitas Lenza–Primiceri (2022) pada batas skala tak hingga untuk dua kuartal tersebut. Jadi masalah
+yang tersisa memang gema di de-tren, bukan bobot observasi COVID di VAR.
+- **Gap ditetapkan a priori = 2020Q1–Q4** (`COVID_GAP`; tahun pandemi: China jatuh 2020Q1, mitra lain dan Indonesia
+  2020Q2–Q4), bukan dipilih dari hasil. Gap 2020Q2–Q4 dan 2020Q1–2021Q1 dilaporkan sebagai uji kepekaan.
+- **Gema hilang.** Residu baku PDB 2022Q2 z 5,17 → 1,33. PDB dunia 2022Q2/Q3 +2,43/−3,10 → −0,22/+0,96. |z| maksimum di
+  jendela gema 2022Q1–2023Q1 5,17 → 3,01. Dengan gap 2020Q2–Q4 PDB dunia 2022Q2 masih −2,0, karena kejatuhan China 2020Q1
+  tidak ikut di-gap. Ini mendukung pilihan a priori yang memasukkan 2020Q1. Pencilan terbesar yang tersisa adalah FFR
+  2008Q4 (−5,1; Lehman), komoditas 2010Q4 (+3,9), dan PDB dunia 2020Q1 (−3,6). Ketiganya guncangan nyata, bukan artefak.
+- **Penolakan 2020Q1 adalah artefak gema.** LR prediktif sistem sampel penuh, blok domestik: p 0,002 → 0,47; semua
+  0,009 → 0,94; plasebo eksternal 0,33 → 0,99. Hamilton kini sejalan dengan HP (0,71) dan tren patah (0,54).
+  Persamaan PDB sendiri masih menolak 2020Q1 (p 0,003), sesuai temuan misspesifikasi persamaan PDB di atas.
+- **2016Q3 ikut bersih.** Chow penuh sampel penuh: domestik p 0,030 → 0,32, semua 0,002 → 0,071. Plasebo eksternal
+  masih 0,025 (FFR/ZLB). Kesimpulan "tidak ada patahan kebijakan 2016Q3" menjadi lebih kuat. CUSUM CPIPI tetap
+  menolak (p 0,035): rezim inflasi ±2015 tidak terkait COVID.
+- **Transmisi moneter tetap sesuai teori** di semua jendela gap (absorpsi −0,12 s.d. −0,14; PDB −0,04 s.d. −0,05;
+  inflasi −0,07; REER +0,86 s.d. +0,88, sebelumnya +1,10). Modulus 0,88 (sebelumnya 0,91). Pita bootstrap baseline
+  baru (`svar_baseline2026_indikator.csv`): absorpsi −0,14 [68%: −0,20; −0,03], PDB −0,05 [−0,07; +0,02], inflasi
+  −0,07 [−0,10; −0,01], REER +0,86 [90%: +0,01; +1,31]. Signifikansinya sama dengan sebelumnya (absorpsi & inflasi pada
+  68%, REER pada 90%, PDB tidak), tetapi REER kini **nyaris** di batas 90% (p05 +0,007; sebelumnya +0,34).
+- **HD bergeser, kesimpulan utamanya tidak.** Pangsa kovarians eksternal PDB 0,56 → 0,48 (kepekaan 0,42–0,54). HD basis
+  2023Q4: depresiasi riil (galat REER −7,84) tetap terutama shock REER sendiri (−7,11). Kontribusi eksternal ke REER
+  turun +3,86 → +1,32. Galat PDB 2026Q2 +1,89 kini terutama shock PDB sendiri (+1,52), sedangkan tanpa gap ±0. Siklus
+  PDB 2026Q2 +2,03 → +1,48%.
+- **Baseline diperbarui:** `BASELINE_2026` = WRGDP volume + Hamilton + `IRATE_ADJ` + `trend_gap=COVID_GAP`. Uji
+  stabilitas (`stability_tests`) memakai gap yang sama untuk ketiga de-tren. `bridge_runs` tetap tanpa gap sebagai
+  arsip pemilihan baseline 23/10.
+
+**Persamaan inflasi: sasaran BI vs pergeseran level (2026-10-26; `inflation_runs`, `level_shift_qlr`,
+`longrun_unit_test`; `output/2026-10-26/svar_inflasi.csv`).** Lima varian persamaan CPIPI × tiga de-tren (Hamilton, HP,
+tren patah), sampel 2003Q2–2026Q2, sistem lain sama dengan baseline. Sasaran inflasi = titik sasaran IHK akhir tahun
+dari tabel BI/PMK (`CPI_TARGET`, 9% pada 2003 → 2,5% sejak 2024), berlaku untuk keempat kuartal tahunnya. Karena
+ditetapkan sebelum tahunnya, sasaran diperlakukan sebagai eksogen.
+- **Tanggal patahan diestimasi, bukan diambil dari CUSUM.** QLR (sup-F pergeseran level, trimming 15%) persamaan CPIPI
+  lama: **14,9 / 17,3 / 18,0**, di atas nilai kritis 1% (12,16). Ketiga de-tren menempatkan maksimumnya di **2015Q4**.
+  Karena itu dipakai dummy level `S_2015Q4`. p koefisien dummy dari OLS biasa tidak sahih (tanggal dari data), jadi
+  inferensinya memakai QLR.
+- **Sasaran BI menjelaskan sebagian rezim, tetapi tidak semuanya.** Sendirian, koefisien sasaran 0,55 / 0,83 / 0,84
+  (p 0,04 / 0,001 / 0,001). Efek jangka panjangnya b/(1 − Σρ) 0,58 / 0,92 / 0,91, dan H0 "diteruskan penuh" (= 1) tidak
+  ditolak (p 0,085 / 0,73 / 0,69). CUSUM bersih (p 0,41–0,66). Namun di Hamilton masih tersisa pergeseran 2015Q4 (QLR
+  10,1 > 8,68, nilai kritis 5%), dan residu rata-rata pra/pasca hanya turun ke +0,47/−0,52 pp. Di HP/tren patah sisa QLR
+  6,1–6,5 (tidak signifikan).
+- **Pergeseran level mendominasi di ketiga de-tren.** AIC CPIPI 216,6 → 202,1 (level) vs 213,4 (sasaran) di Hamilton,
+  dengan urutan sama di HP/tren patah. BIC juga sama. Bila keduanya masuk, sasaran tidak signifikan (p 0,31–0,61),
+  sedangkan level tetap −2,3 s.d. −3,1 pp. Dengan level saja: CUSUM p 0,93 / 0,53 / 0,60, residu rata-rata pra/pasca
+  ±0,01, dan sisa QLR 3,6 / 7,2 / 6,5 (HP marginal di 10%, di 2008Q4). Pergeseran −2,7 pp (inflasi kuartalan disetahunkan)
+  jauh lebih besar dari penurunan sasaran 2014→2016 (4,5 → 4%). Ini konsisten dengan berakhirnya kenaikan BBM bersubsidi
+  besar setelah reformasi subsidi Jan 2015, bukan hanya penurunan sasaran.
+- **Sasaran di aturan suku bunga tidak signifikan** (koefisien −0,01, p 0,76–0,86). Persamaan IRATE tetap stabil
+  (CUSUM p 0,31–0,67).
+- **Baseline diperbarui:** `baseline_spec_2026()` = `extended_spec()` + `S_2015Q4` di CPIPI (`BASELINE_EXOG`), dipakai
+  `baseline_2026`, `stability_tests`, dan `covid_runs`. `bridge_runs` dan `extension_runs` tetap memakai `extended_spec`
+  (arsip). Dampak:
+  - IRATE→CPIPI −0,071 → −0,077 [68%: −0,101; −0,018], tiga indikator moneter lain tidak berubah.
+  - REER +0,862 kini lebih jelas di 90% (p05 +0,007 → **+0,057**), sehingga masalah terbuka 25/10 tertutup.
+  - Chow 2016Q3 sistem domestik makin bersih (p 0,32 → 0,53 Hamilton; HP 0,20 → 0,48; tren patah 0,09 → 0,28).
+    Sebelumnya rezim inflasi ikut mencemari uji patahan kebijakan 2016Q3.
+  - 18 keluaran lain identik byte-per-byte dengan 25/10.
+- **Implikasi Fase 4:** konstanta CPIPI pasca-2015 menjadi jangkar inflasi skenario 2026–2027. Sasaran BI 2024–2027
+  konstan 2,5%, jadi pilihan level vs sasaran tidak mengubah proyeksi, hanya penafsiran historis.
+
+**Premi risiko global di blok luar negeri (2026-10-27; `with_risk`, `risk_2026`, `risk_runs`, `risk_block_test`;
+`output/2026-10-27/svar_premi_risiko*.csv`).** Pertanyaannya: apakah depresiasi riil 2024Q1–2026Q2, yang di baseline
+jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko global yang tidak dimodelkan?
+- **Desain (ditetapkan sebelum melihat hasil).**
+  - Proksi utama VIX (100·log rata-rata kuartal); pembanding spread Baa − UST 10 th (pp). DXY dan EMBI tidak gratis,
+    sedangkan CDS adalah premi Indonesia sendiri (`data.md`).
+  - Variabel risiko ditaruh pertama di blok luar negeri (paling eksogen). Persamaannya AR(2) + dummy COVID, dan persamaan
+    luar negeri disertasi tidak diubah.
+  - Kanal utama: hanya persamaan REER (kontemporer + lag 1–2), sesuai UIP dengan premi risiko (Catão–Pagan; ζ
+    pers. 5.19). Kepekaan: + aturan BI, lalu semua persamaan domestik.
+  - Tiga de-tren, sampel 2003Q2–2026Q2 (n = 93). Persamaan di luar kanal identik dengan baseline (OLS per persamaan;
+    diuji).
+- **VIX: risk-off menekan rupiah riil secara cepat dan sementara.**
+  - Shock 1 SD (21 poin log, ≈ VIX +24%) menurunkan REER **−0,84%** di h = 1 [68%: −1,22; −0,22; 90%: −1,61; +0,09]
+    (HP −0,81, tren patah −0,90), lalu berbalik menguat sesudah h ≈ 4. Signifikan pada 68%, tidak pada 90%.
+  - Validasi episode (HD penuh): shock VIX menjelaskan **−3,3 dari galat REER −6,1 di 2008Q4** (HP −2,4/−8,1; tren
+    patah −3,6/−8,8) dan −1,2 di 2020Q1.
+- **Namun lemah secara statistik dan kecil sebagai sumber variasi.** F VIX di persamaan REER p = 0,40 (HP 0,08; tren
+  patah 0,11), dan SEE REER Hamilton tidak turun (2,583). Pangsa kovarians HD REER 7% (HP 8%, tren patah 12%).
+- **HD 2024Q1–2026Q2 praktis tidak berubah.**
+  - Kontribusi VIX **−0,2 dari galat −9,0** (Hamilton); HP +0,1 dari −3,2; tren patah −0,1 dari −5,5. Shock REER
+    sendiri tetap −7,3 (HP −3,7; tren patah −5,4).
+  - VIX rata-rata kuartalan 2024Q1–2026Q2 hanya 13,7–23,6 (puncak 2025Q2), tanpa episode risk-off besar. Jadi depresiasi riil 2024–2026
+    **bukan** premi risiko global versi VIX.
+  - Penjelasan lain tetap terbuka: premi Indonesia sendiri (CDS, fiskal), harga energi yang tidak terpisah dari indeks
+    komoditas agregat, atau defisit transaksi berjalan (F168).
+  - Catatan: galat REER berubah (−7,2 → −9,0) karena jalur deterministik kini ikut memproyeksikan VIX.
+- **BAA10Y tidak dipakai.** Dampak awalnya kecil (−0,14; h = 1 −0,72), tetapi respons dominannya **apresiasi** (+2,0
+  di h = 7), dan kontribusinya di 2008Q4 berganti tanda antar de-tren. Ia memang mengecilkan shock REER sendiri
+  2024–2026 (baseline −7,1 → −5,9), tetapi lewat respons yang tidak sesuai teori. F di persamaan REER p = 0,09 / 0,29 / 0,46.
+- **Cek ulang IRATE→REER (tanda puncak h ≤ 8).**
+  - Hamilton menguat: baseline +0,86 → +0,95 (VIX di REER) → +1,01 (VIX di semua persamaan domestik).
+  - HP dan tren patah (baseline −0,70/−0,66): VIX di REER saja membalik HP (+0,62) tetapi tidak tren patah (−0,59).
+    Dengan VIX atau BAA di **semua** persamaan domestik, tanda menjadi positif di ketiga de-tren (+0,67 s.d. +1,01),
+    begitu pula IRATE→CPIPI (−0,07 s.d. −0,09).
+  - Menambah aturan BI saja ("REER + BI rate") tidak mengubah apa pun (VIX di persamaan IRATE p 0,70–0,81). Jadi yang
+    berperan adalah risiko global di persamaan permintaan dan inflasi, bukan reaksi BI.
+  - Tafsiran (hipotesis): puzzle kurs di HP/tren patah sebagian berasal dari variabel global yang terlewat (Sims 1992;
+    Kim & Roubini 2000). Indikator tanda-puncak rapuh, jadi bobotnya ada pada pita bootstrap.
+  - **Pita bootstrap Hamilton** (500 ulangan, `svar_premi_risiko_indikator.csv`): IRATE→REER baseline +0,86 [90%:
+    +0,06; +1,37] → VIX di REER +0,95 [+0,05; +1,48] → VIX di semua persamaan domestik **+1,01 [+0,10; +1,44]**.
+    Absorpsi −0,16 [68%: −0,22; −0,04] (p95 +0,008, nyaris 90%); inflasi −0,09 [68%: −0,13; −0,02]; PDB tetap tidak
+    signifikan. Jadi tanda moneter Hamilton kokoh, dan sedikit lebih tajam dengan risiko global di persamaan domestik.
+- **Keputusan:** baseline 2026 **tidak diubah**. Kanal utama VIX tidak signifikan dan tidak mengubah HD 2024–2026.
+  Varian "VIX di semua persamaan domestik" dicatat sebagai spesifikasi kekokohan untuk tanda transmisi moneter, dan
+  dipertimbangkan sebagai baseline bila blok keuangan ditambahkan (BVAR, karena parameter bertambah 15). 24 keluaran
+  lain identik byte-per-byte dengan 26/10.
+
+**Kanal energi: COMM dipecah menjadi minyak dan non-minyak (desain a priori 2026-10-28, ditulis sebelum estimasi;
+`split_comm`, `energy_runs`).**
+- **Motivasi.** HD REER 2024Q1–2026Q2 di baseline: shock REER sendiri −7,3 dari galat −9,0, VIX hanya −0,2 (27/10).
+  Indonesia importir neto minyak, tetapi eksportir batu bara, gas, CPO, dan logam. Indeks komoditas agregat (PALLFNF)
+  mencampur dua efek terms of trade yang berlawanan arah, sehingga kanal energi bisa tersembunyi di dalamnya. Harga
+  minyak naik di 2026Q2 (IMF APSP 78,6 → 96,0 US$/bbl).
+- **Data** (IMF PCPS kuartalan, 100·log, de-tren sama dengan COMM): `POILAPSP` (rata-rata Brent/Dubai/WTI) → `OIL`;
+  `PNFUEL` (non-BBM: pangan, minuman, bahan baku pertanian termasuk CPO dan karet, logam) → `NONFUEL`; `PCOALAU`
+  (batu bara Australia) → `COAL`, hanya untuk uji kepekaan.
+- **Spesifikasi.** COMM diganti (`OIL`, `NONFUEL`) di posisi yang sama dalam urutan. Setiap kemunculan COMM sebagai
+  regresor (Tabel 4.1/4.2, kontemporer maupun lag) diganti kedua bagiannya. Dengan begitu tidak ada restriksi nol baru
+  selain pemecahan itu sendiri. Persamaan `OIL` = persamaan COMM (PDB dunia kontemporer + lag, lag sendiri, dummy
+  D_2008Q4 + COVID). Persamaan `NONFUEL` sama, ditambah `OIL` kontemporer dan lag. Minyak ditempatkan lebih dulu karena
+  energi masuk ke biaya pupuk dan angkutan serta ke harga CPO lewat biodiesel. Kepekaan: (`OIL`, `COAL`, `NONFUEL`).
+- **Tanda a priori.** OIL → TT negatif (importir neto). NONFUEL → TT dan COAL → TT positif. OIL → REER ambigu: TT
+  turun menekan kurs riil, tetapi harga BBM yang diatur menahan pass-through ke IHK.
+- **Ukuran.** (1) HD REER 2024Q1–2026Q2: kontribusi OIL, NONFUEL, (COAL) dibandingkan dengan shock REER sendiri;
+  (2) apakah pemecahan mengecilkan shock REER sendiri; (3) uji F `OIL` (kontemporer + lag) di persamaan REER dan TT;
+  (4) episode deskriptif: 2008Q4, 2015Q1 (minyak jatuh), 2022Q2 (minyak melonjak).
+- **Aturan keputusan (ditetapkan sebelum hasil).** Kanal energi dianggap menjelaskan depresiasi riil 2024–2026 bila
+  kontribusi OIL (ditambah COAL di varian kepekaan) ke galat REER ≥ ¼ galat, dengan tanda sama, di ketiga de-tren.
+  Kalau tidak, kesimpulan "shock REER sendiri" bertahan, dan kandidat berikutnya adalah premi Indonesia (CDS/spread
+  SBN − UST) di blok keuangan. **Baseline tidak diubah di langkah ini.** Kalau kanal energi lolos, pengguna yang
+  memutuskan apakah pemecahan masuk baseline.
+- **Hasil (2026-10-28; `output/2026-10-28/svar_energi*.csv`). Aturan a priori tidak terpenuhi.** Kontribusi OIL ke
+  galat REER 2024Q1–2026Q2: Hamilton −2,40 dari −10,57 (23%), HP −1,26 dari −2,88 (44%), tren patah −1,02 dari −5,91
+  (17%). Dengan batu bara (OIL + COAL): 29%, 44%, dan 13%. Tandanya selalu sama dengan galat (depresiasi) di keenam
+  run. Galat HD ikut berubah dengan spesifikasi (jalur deterministik dari 2023Q4), jadi yang dibandingkan adalah
+  pangsanya. Galat baseline adalah −7,24; angka −9,0 di PROGRESS 27/10 adalah galat varian VIX (−9,05).
+  - Shock REER sendiri mengecil di Hamilton (−7,11 → −5,14; −4,16 dengan batu bara) dan tren patah (−5,61 → −4,02),
+    tetapi tidak di HP (−3,52 → −4,08).
+  - **OIL → TT tidak sesuai tanda a priori di Hamilton:** +0,13 [90%: −0,49; +0,58]; di HP dan tren patah −0,33/−0,26.
+    Uji F OIL di persamaan TT p 0,03–0,06 (tren patah, varian dua bagian: 0,24). NONFUEL → TT +0,71 [90%: +0,14;
+    +1,10] dan COAL → TT +0,60 s.d. +0,82 sesuai a priori.
+  - **OIL → REER positif di semua run** (+0,39 s.d. +2,05; Hamilton +1,38 [90%: +0,16; +2,24]). Jadi minyak naik →
+    apresiasi riil, bukan depresiasi seperti yang diduga untuk importir neto. Efeknya tidak lewat persamaan REER
+    langsung (F p 0,28–0,81), melainkan lewat TT, ekspor, dan PDB. Tafsiran (hipotesis): bagi rupiah, minyak berperan
+    sebagai faktor siklus komoditas (gas/LNG terindeks minyak, batu bara berkorelasi). Penurunan harga minyak 2024–2025
+    ikut menjelaskan depresiasi riil, tetapi tidak cukup besar.
+  - Efek samping: IRATE → REER melemah di Hamilton (+0,86 → +0,51 [90%: −0,19; +0,91]). Di HP varian batu bara, tanda
+    puzzle berbalik (+0,54).
+  - **Keputusan:** baseline tidak diubah. Energi adalah kontributor parsial (13–44% galat; VIX hanya ±3%), tetapi shock
+    REER sendiri tetap dominan. Kandidat berikutnya sesuai aturan: premi Indonesia (CDS/spread SBN − UST).
+
+**Event study pengumuman MSCI (2026-10-28; `laut.event`, `output/2026-10-28/event_msci*.csv`; opsi #1).**
+- **Data.** Return total harian (Yahoo `adjclose`) EIDO, EEM, ACWI, IHSG, dan plasebo THD/EPHE/EWM/INDA, Okt 2021 s.d.
+  27/10/2026. Empat pengumuman MSCI tentang Indonesia (dokumen MSCI primer): 27/1 21:24 GMT, 20/4 20:04 GMT, 23/6
+  ±21:40 GMT, dan 15/10 20:40 GMT. Semuanya keluar setelah NYSE dan BEI tutup, jadi hari 0 = hari bursa berikutnya.
+  Ditambah dua peristiwa lain (F205, F206): konsultasi free float KSEI (dokumen bertanggal Sep 2025, pasar Jakarta baru
+  bereaksi 27/10/2025) dan May 2026 Index Review (12/5; 6 saham Standard + 13 Small Cap Indonesia dihapus).
+- **Model.** Model pasar ditaksir di jendela bersih 2024-10-01 s.d. 2025-09-30: EIDO β_EEM 0,65, α −0,13%/hari,
+  σ 1,34%. IHSG memakai Dimson (EEM sesi sebelumnya 0,45 + sesi tanggal yang sama 0,14). Pembanding: disesuaikan pasar
+  (α = 0, β = 1). Uji: t Brown–Warner dan p empiris (peringkat di antara ±250 jumlah residu bergulir; minimum 0,004).
+- **Hasil EIDO (model pasar EEM; log × 100):**
+
+  | Peristiwa (hari 0) | CAR[0] | t | CAR[0,+1] | CAR[0,+5] | Jendela terpanjang |
+  |---|---|---|---|---|---|
+  | 27/10/2025 konsultasi free float tersiar | −1,7 | −1,3 | −1,8 | +1,0 | [0,+20] +7,0 |
+  | 28/1 pembekuan + ancaman FM | −10,9 | −8,1 | −8,6 | −5,1 | [0,+20] −6,8 (p 0,07) |
+  | 21/4 pembaruan | −0,1 | −0,1 | −1,1 | −6,8 | [0,+20] −17,7 (t −2,9) |
+  | 13/5 May Index Review | −2,9 | −2,2 | −2,9 | −6,4 | [0,+20] −17,1 (t −2,8) |
+  | 24/6 MCR 2026 | −3,8 | −2,8 | −2,7 | −6,4 | [0,+20] +6,9 |
+  | 16/10 konsultasi Standalone | −14,9 | −11,1 | −18,6 | −6,9 | [0,+7] −9,7 (p 0,004) |
+
+  IHSG (Dimson): 27/10/2025 −2,3 (t −2,0); 28/1 −8,6 (t −7,4); 13/5 −0,9, tetapi [−5,−1] −5,3 (t −2,1, antisipasi
+  penghapusan HSC yang sudah diumumkan 20/4); 16/10 −11,7 (t −10,1), [0,+1] −14,7, [0,+5] −5,0. ACWI dan disesuaikan
+  pasar memberi hasil yang sama untuk hari 0.
+- **Plasebo.** THD, EPHE, EWM, dan INDA: |t| ≤ 2,4 pada hari 0 dan [0,+1] di keenam tanggal. Guncangan Januari dan
+  Oktober spesifik Indonesia. Guncangan Juni (t −2,8) dan Mei (t −2,2) hanya sedikit di luar rentang plasebo.
+- **Pembalikan.** Oktober: dua pertiga CAR[0,+1] berbalik dalam sepekan. Ini konsisten dengan *overshoot* (Burnham
+  dkk.) atau respons kebijakan (sanksi OJK 16/10, langkah BEI 19/10); keduanya belum bisa dipisahkan. Juni berbalik
+  penuh dalam 20 hari.
+- **April:** reaksi hari 0 nol. Drift [0,+20] −17,7 sebagian berasal dari May Index Review 13/5 (yang sudah
+  diumumkan arahnya 20/4) dan jendela pasca-13/5. Jendela itu juga memuat peristiwa non-MSCI, jadi drift tidak bisa
+  diatribusikan ke MSCI saja. **BI-Rate terverifikasi 2026-10-30 (F256):** +50 bp pada 20/5 (RDG bulanan) dan +25 bp
+  pada 9/6 (RDG Mingguan, di luar jadwal; disertai paket SRBI/hedging swap untuk menarik portofolio asing). Keduanya
+  jatuh di jendela [0,+20] peristiwa 13/5. Kenaikan +25 bp pada 18/6 jatuh di jendela [−5,−1] peristiwa MCR 24/6.
+  Regulasi ekspor komoditas Mei 2026 belum diverifikasi.
+- **Porsi 2026.** Sepuluh hari peristiwa [0,+1] (lima pengumuman 2026) menyumbang −33,8 log-poin AR EIDO (disesuaikan
+  pasar −36,1). AR kumulatif 2026 adalah −39,8 (model pasar) atau −71,3 (disesuaikan). Sisanya bergantung pada α
+  (−0,13%/hari × 206 hari ≈ −27), jadi yang kokoh adalah besaran hari peristiwa (≈ −34), bukan porsinya. IHSG Dimson:
+  −24,6 dari −46,8.
+- **SBN non-residen** (DJPPR, Δ posisi Rp T, model rata-rata konstan +0,16 T/hari): tidak ada perubahan abnormal yang
+  signifikan (|t| ≤ 1,4). Januari hari 0 −3,5 T (p 0,07); 27/10/2025 hari 0 −4,0 T (t −1,4, p empiris 0,04); Oktober
+  2026 [0,+7] −7,4 T (t −1,0). Pada hari pengumuman, asing keluar dari saham, bukan dari SBN.
+- **Untuk metode #2 (LP-IV):** AR hari 0/[0,+1] EIDO per peristiwa adalah kandidat seri instrumen guncangan MSCI.
+- **Belum:** (1) rupiah (riwayat JISDOR belum diarsip; Yahoo `IDR=X` bisa basi) dan yield SBN (PHEI baru sejak
+  20/10/2026); (2) waktu GMT persis dokumen konsultasi Sep 2025; (3) arus asing harian BEI; (4) jendela [0,+20]
+  Oktober baru lengkap ±13/11; (5) MSCI November 2026 Index Review sebagai peristiwa berikutnya.
+
+**Event study tahap 2: rupiah (desain a priori 2026-10-29, ditulis sebelum estimasi).**
+- **Data.** Riwayat penuh JISDOR BI (sejak 20/5/2013) lewat tombol ekspor di halaman JISDOR (`laut.markets
+  jisdor-history`). Excel mentah diarsip di `data/raw/markets/bi_jisdor_export/`. Return rupiah =
+  **−100·Δlog(JISDOR)**, jadi negatif = rupiah melemah, searah dengan saham. Dengan begitu p empiris satu sisi (bawah)
+  dan tanda CAR bisa langsung dibandingkan dengan EIDO/IHSG.
+- **Faktor pasar = keranjang FX Asia** dari FRED H.10 (kurs *noon buying* New York): KRW, MYR, THB, INR, SGD, TWD
+  (`DEXKOUS`, `DEXMAUS`, `DEXTHUS`, `DEXINUS`, `DEXSIUS`, `DEXTAUS`), rata-rata sederhana −100·Δlog. PHP tidak
+  tersedia di FRED. DXY tidak dipakai karena tidak gratis (ICE) dan karena dolar broad index (`DTWEXBGS`) memuat IDR
+  sendiri.
+- **Waktu.** JISDOR ditetapkan pagi hari Jakarta. H.10 adalah kurs siang New York (±00.00 WIB hari berikutnya). Jadi
+  JISDOR tanggal t baru memuat informasi H.10 tanggal AS t−1. Untuk itu dipakai **Dimson** dengan struktur yang sama
+  seperti IHSG: `ASIAFX_prev` (sesi H.10 terakhir sebelum t) + `ASIAFX_same` (H.10 tanggal t). Keenam pengumuman
+  keluar setelah NYSE tutup (≥ ±03.00 WIB), sebelum JISDOR hari 0 ditetapkan, jadi hari 0 sama dengan IHSG.
+- **Model.** (a) Dimson keranjang Asia (utama); (b) rata-rata konstan (α saja); (c) disesuaikan pasar (α = 0, β = 1
+  ke `ASIAFX_prev + ASIAFX_same`). Jendela estimasi sama dengan tahap 1 (2024-10-01 s.d. 2025-09-30) agar sebanding.
+  Catatan: jendela ini memuat guncangan rupiah idiosinkratik (Maret 2025, Agustus–September 2025), sehingga σ bisa lebih
+  besar dan t lebih konservatif.
+- **Plasebo.** MYR, THB, KRW, dan INR masing-masing diuji terhadap keranjang tanpa dirinya sendiri (*leave-one-out*),
+  dengan model Dimson yang sama.
+- **Hipotesis a priori.**
+  1. Bila pengumuman MSCI adalah guncangan premi risiko Indonesia (ζ, pers. 5.19 disertasi), AR rupiah hari 0 negatif
+     (melemah) pada 28/1 dan 16/10, dua peristiwa terbesar di saham.
+  2. Besarannya jauh lebih kecil dari saham (|CAR rupiah| < 1/5 |CAR EIDO|) karena BI melakukan intervensi (F211) dan
+     karena SBN asing tidak bereaksi (tahap 1).
+  3. Bila AR rupiah tidak signifikan (|t| < 2) di kedua tanggal itu, temuan tahap 1 diperkuat: guncangan MSCI terutama
+     guncangan **pasar saham**, bukan guncangan aset rupiah secara umum. Itu *tidak* berarti tidak ada tekanan, karena
+     tekanan bisa terserap intervensi BI. Event study ini tidak bisa memisahkan keduanya tanpa data intervensi harian
+     (tidak publik).
+- **Aturan pelaporan.** Laporkan semua model dan semua peristiwa, termasuk yang tidak signifikan. Tidak ada pemilihan
+  jendela atau model setelah melihat hasil.
+- **Hasil (2026-10-29; `output/2026-10-29/event_msci.csv`, aset `RUPIAH` dan plasebo `MYR/THB/KRW/INR`).**
+  - **Data.** JISDOR 20/5/2013–29/10/2026 (3.255 hari; 16 tanggal tumpang tindih dengan arsip harian identik). FRED
+    H.10 s.d. 23/10/2026. **JISDOR 28/10/2026 (18.183) adalah yang tertinggi sejak JISDOR terbit** (sebelumnya 18.171,
+    8/6/2026; F247).
+  - **Model Dimson** di jendela estimasi: β_prev 0,29, β_same 0,49, α −0,04%/hari, σ 0,32%/hari. β_same yang lebih
+    besar konsisten dengan JISDOR ditetapkan di tengah sesi Asia, sehingga sebagian gerak FX Asia hari yang sama sudah
+    termuat.
+
+    | Peristiwa (hari 0) | CAR[0] | t | p | CAR[0,+1] | CAR[0,+5] | Rata-rata konstan [0] | Disesuaikan [0] |
+    |---|---|---|---|---|---|---|---|
+    | 27/10/2025 free float tersiar | −0,02 | −0,05 | 0,47 | −0,14 | −0,05 | +0,05 | −0,15 |
+    | 28/1 pembekuan + ancaman FM | **+0,34** | +1,07 | 0,88 | +0,11 | +0,64 | +0,51 | −0,01 |
+    | 21/4 pembaruan | +0,42 | +1,30 | 0,91 | +0,38 | +0,31 | +0,24 | +0,66 |
+    | 13/5 May Index Review | +0,27 | +0,85 | 0,81 | −0,52 | −0,52 | +0,14 | +0,59 |
+    | 24/6 MCR 2026 | −0,29 | −0,91 | 0,16 | −0,20 | −0,12 | −0,44 | −0,11 |
+    | 16/10 konsultasi Standalone | **−0,66** | **−2,06** | **0,025** | −0,62 (t −1,39) | −0,53 | −0,54 (t −1,44) | −0,83 (t −1,88) |
+
+    (Return rupiah terhadap US$, % log; negatif = melemah.)
+  - **Plasebo FX** (leave-one-out, hari 0 dan [0,+1], enam tanggal): |t| ≤ 2,44 (MYR 28/1 +2,44; INR 27/10/2025
+    −2,08). t rupiah 16/10 (−2,06) **berada di dalam rentang plasebo**.
+  - **Penilaian terhadap hipotesis a priori:**
+    1. **Sebagian.** 16/10 negatif dan signifikan marginal (p 0,025; ketiga model negatif, t −1,4 s.d. −2,1). 28/1
+       **tidak**: rupiah justru menguat relatif terhadap Asia (+0,34), padahal EIDO −10,9.
+    2. **Terpenuhi.** |CAR rupiah| / |CAR EIDO| hari 0 = 0,66/14,9 ≈ 4% (Okt); Januari bertanda berlawanan.
+    3. Januari tidak signifikan; Oktober di batas dan tidak lebih ekstrem dari plasebo. **Kesimpulan: guncangan MSCI
+       terutama guncangan pasar saham.** Rupiah bereaksi kecil, hanya pada Oktober, dan sebesar fluktuasi FX Asia biasa.
+       Bersama hasil SBN asing (tahap 1), dampak langsung ke aset rupiah lain kecil pada hari pengumuman. Ini tidak
+       menyingkirkan tekanan yang terserap intervensi BI (F211); data intervensi harian tidak publik.
+  - **Tafsiran untuk metode #2 dan skenario Fase 4.** Guncangan MSCI sebaiknya masuk sebagai guncangan premi ekuitas,
+    bukan guncangan premi risiko rupiah ζ secara langsung. Pelemahan rupiah 2026 (F210) lebih banyak terjadi di luar
+    hari pengumuman. Kanal yang perlu diuji adalah arus keluar bertahap (outflow harian BEI) dan minyak/FFR, bukan hari
+    pengumuman itu sendiri (inferensi, belum diuji).
+  - **Keterbatasan.** (1) H.10 baru s.d. 23/10. Sampel FX dipotong di tanggal H.10 terakhir (`frame`), karena setelah
+    itu `ASIAFX_same` akan diisi 0 dan `ASIAFX_prev` mengulang nilai 23/10. Jendela Oktober [0,+5] (16–23/10) lengkap;
+    [0,+20] baru 6 hari. Jalankan ulang setelah FRED memperbarui H.10 (mingguan). (2) Jendela estimasi memuat guncangan rupiah idiosinkratik 2025,
+    sehingga σ (0,32%) bisa melebihi σ "normal" dan t menjadi konservatif. (3) JISDOR adalah kurs fixing satu titik
+    waktu per hari, bukan penutupan.
+
+**Kanal premi Indonesia: data tahap 2 dan desain a priori (2026-11-01, ditulis sebelum estimasi).**
+- **Data.** `laut.sbn_benchmark` mengambil kuotasi harian Dealer Utama untuk SUN seri benchmark dari DJPPR ("Daftar
+  Kuotasi Harga SBN Seri Benchmark"). Cakupannya **2007-03-20 s.d. 2026-10-23** (diperbarui mingguan), tenor 10 th
+  4.738 hari. Sebagai cek, yield dihitung ulang dari harga bersih, kupon semesteran, dan bunga berjalan:
+  - |selisih| median 0,005 pp dan p99 0,011 pp;
+  - 6 hari 10 th tidak konsisten (2–4/1/2008, 31/12/2008, 5/1/2009, 27/3/2015), jadi dibuang dari rata-rata bulanan;
+  - lonjakan Okt–Nov 2008 (puncak 21,48% pada 28/10/2008) konsisten dengan harganya, jadi dipertahankan. Filter median
+    bergulir yang sempat dicoba membuang hari-hari itu, jadi tidak dipakai.
+
+  Sel rusak lain di file sumber dicatat di kode (`SEL_RUSAK`, `KOREKSI_TANGGAL`). Hasil bulanan:
+  `data/processed/sun10y_bulanan.csv` (rata-rata dan akhir bulan).
+- **Temuan sampingan: OECD STES untuk Indonesia adalah posisi akhir bulan, bukan rata-rata.** Akhir bulan DJPPR vs
+  OECD 2012–2024 (n = 156): korelasi 0,999, selisih rata-rata 0,001 pp, maks 0,17 pp (2022-10). Rata-rata bulanan
+  DJPPR vs OECD: korelasi 0,978, maks 0,55 pp (2013-06). BI SSKI Tabel 15 (akhir bulan 2021–2024, "rata-rata tengah
+  kuotasi Dealer Utama") berbeda ≤ ±0,06 pp dari akhir bulan DJPPR. Akibatnya spread tahap 1 (`idn_bond10y − us_gs10`)
+  mencampur posisi akhir bulan dengan rata-rata bulanan (GS10). **Mulai sekarang dipakai rata-rata bulanan DJPPR −
+  GS10**, sehingga kedua sisi berupa rata-rata bulanan.
+- **Sumber yang dicek dan tidak memadai.**
+  - ADB AsianBondsOnline: portal data hanya memuat spread 2y–10y dan volatilitas 10y (2006–), tanpa level yield.
+  - BI SSKI Tabel 15: akhir bulan hanya 2021–2024, plus akhir tahun 2016–2020.
+  - Siaran pers BI "Perkembangan Indikator Stabilitas Nilai Rupiah": dihentikan sejak Maret 2026.
+  - CDS 5 th: tetap tanpa riwayat gratis.
+- **Cakupan untuk SVAR.** Data kuartalan tersedia 2007Q2–2026Q3. 2007Q1 hanya berisi 20–30/3, jadi dibuang. Irisan
+  dengan baseline (2003Q2–2026Q2) adalah **2007Q2–2026Q2, n = 77**. Periode 2003Q2–2007Q1 tidak tercakup.
+- **Ukuran premi.**
+  - (a) Utama: spread nominal s = SUN 10 th − UST 10 th, rata-rata kuartalan (pp).
+  - (b) Kepekaan, varian riil: s − (π_ID − π_US) dengan inflasi IHK y/y. Alasannya, spread nominal memuat selisih
+    ekspektasi inflasi; spread 2013–2015 mencapai 5–6 pp ketika inflasi Indonesia 6–8%.
+  - (c) Kepekaan: dummy Januari untuk pergantian seri benchmark (jatuh tempo bertambah ±1 tahun).
+- **Spesifikasi.** Baseline 2026 ditambah s di blok domestik dengan urutan … IRATE → s → REER.
+  - Persamaan s memuat lag semua variabel, ditambah blok luar negeri dan IRATE secara kontemporer.
+  - s masuk secara kontemporer hanya di persamaan REER (UIP dengan premi, pers. 5.19) dan masuk sebagai lag di semua
+    persamaan domestik. Tidak ada restriksi nol baru di persamaan lain.
+  - Pembanding: baseline diestimasi ulang di sampel yang sama (2007Q2–2026Q2), supaya perbedaan tidak berasal dari
+    sampel. Tiga de-tren (Hamilton, HP, tren patah) seperti uji energi.
+- **Tanda a priori.** Shock s positif → REER turun (depresiasi riil) di dampak; PDB dan absorpsi turun dalam 2–4
+  kuartal; IRATE naik atau tetap (BI menahan rupiah). Pengaruh IRATE terhadap s ambigu.
+- **Ukuran hasil.** (1) HD REER 2024Q1–2026Q2: kontribusi shock s dibandingkan dengan shock REER sendiri; (2) apakah
+  shock REER sendiri mengecil; (3) uji F untuk s (kontemporer + lag) di persamaan REER; (4) episode deskriptif 2008Q4,
+  2013Q3, 2015Q3, 2018Q2–Q4, 2020Q1–Q2, 2026Q2.
+- **Aturan keputusan (ditetapkan sebelum hasil).** Dengan ukuran (a), kanal premi dianggap menjelaskan depresiasi riil
+  2024–2026 bila kontribusi shock s ke galat HD REER ≥ ¼ galat, dengan tanda sama, di ketiga de-tren. Ukuran (b) dan
+  (c) hanya dilaporkan sebagai kepekaan, bukan jalan kedua untuk lolos. Kalau aturan tidak terpenuhi, kesimpulan "shock
+  REER sendiri" bertahan. **Baseline tidak diubah di langkah ini**; pengguna yang memutuskan.
+- **Catatan transparansi.** Desain ini ditulis setelah melihat seri spread deskriptif, tetapi belum ada hasil model.
+  Spread nominal Jan–Sep 2026 sebesar 2,0–2,6 pp, dekat titik terendah sampel (2,01 pp; rata-rata 2007–2026 4,9 pp),
+  karena UST 10 th berada di sekitar 5%. Jadi secara a priori ukuran (a) kecil kemungkinannya lolos. Penjelasan lain
+  tetap terbuka: varian riil, premi ekuitas (event study tahap 1–2), dan arus keluar bertahap.
+- **Hasil (2026-11-02; `svar.premium_runs`, `output/2026-11-02/svar_premi_indonesia*.csv`).** Desain di atas tidak diubah
+  setelah melihat hasil. Ada tiga detail implementasi mekanis, ditetapkan sebelum run:
+  - Karena s masuk dengan 2 lag, awal estimasi efektif adalah **2007Q4 (n = 75)**, bukan 2007Q2 (n = 77).
+  - Dummy yang nol di seluruh sampel (D_2005Q4) dibuang (`drop_idle_dummies`), sebab kolom nol membuat X'X singular.
+  - Untuk varian riil, IHK AS Oktober 2025 tidak pernah diterbitkan BLS (penutupan pemerintah AS). Bulan itu diisi
+    interpolasi log-linear (`build.US_CPI_GAPS`). Perhitungan y/y kini memakai periode, bukan posisi (`build.yoy_pct`),
+    supaya kuartal yang hilang tidak menggeser pembanding.
+
+  HD REER 2024Q1–2026Q2 (basis 2023Q4; log poin; `lolos` = |s| ≥ ¼ |galat| dengan tanda sama):
+
+  | De-tren | Varian | Galat | Shock REER sendiri | Eksternal | **Shock s** | Lolos | p F (s di REER) | p LR blok | s→REER h0 | Modulus maks |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | Hamilton | tanpa (sampel sama) | −4,85 | −7,26 | +1,45 | – | – | – | – | – | 0,967 |
+  | Hamilton | **nominal** | −3,61 | −6,36 | +1,31 | **−0,32** | **tidak** (9%) | 0,49 | 0,18 | −0,33 | **1,015** |
+  | Hamilton | riil (b) | −4,62 | −5,66 | +1,10 | −1,42 | ya (31%) | 0,16 | 0,26 | 0,00 | 0,975 |
+  | HP | tanpa | +1,01 | −3,54 | +3,19 | – | – | – | – | – | 0,934 |
+  | HP | **nominal** | +3,55 | −3,45 | +3,31 | **+0,30** | **tidak** (8%) | 0,44 | 0,018 | −0,39 | 0,950 |
+  | HP | riil (b) | +2,41 | −2,60 | +2,78 | −1,10 | tidak (tanda) | 0,30 | 0,14 | −0,28 | 0,920 |
+  | Tren patah | tanpa | +0,67 | −3,32 | +4,33 | – | – | – | – | – | 0,969 |
+  | Tren patah | **nominal** | +3,31 | −3,40 | +3,50 | **+0,07** | **tidak** (2%) | 0,69 | 0,022 | −0,33 | 0,995 |
+  | Tren patah | riil (b) | +1,35 | −3,20 | +4,25 | −1,05 | tidak (tanda) | 0,48 | 0,15 | −0,30 | 1,006 |
+
+  Kepekaan (c), dummy kuartal I untuk pergantian seri benchmark: kontribusi s berubah ≤ 0,05 di ketiga de-tren
+  (Hamilton −0,27, HP +0,29, tren patah +0,08).
+  - **Aturan keputusan: tidak terpenuhi.** Dengan ukuran utama (spread nominal), shock s menyumbang 2–9% galat REER, jadi
+    di bawah ¼ di ketiga de-tren. **Kesimpulan "shock REER sendiri" bertahan dan baseline tidak diubah.** Varian riil
+    lolos hanya di Hamilton (31%). Di HP dan tren patah kontribusinya negatif sementara galatnya positif. Sesuai aturan,
+    varian riil hanya dilaporkan sebagai kepekaan, bukan jalan kedua untuk lolos.
+  - **Ukuran lain.** (2) Shock REER sendiri hanya sedikit mengecil, di Hamilton dari −7,26 ke −6,36 (nominal) atau −5,66
+    (riil). (3) s tidak signifikan di persamaan REER (p F 0,44–0,69). Secara gabungan, lewat lag di persamaan domestik, s
+    signifikan di HP dan tren patah (p LR 0,018–0,022) tetapi tidak di Hamilton (0,18).
+  - **Tanda a priori (nominal).** REER turun di dampak: ya di 3 dari 3 de-tren (−0,33 s.d. −0,39 per 1 SD = 0,39–0,43 pp).
+    Absorpsi turun dalam 2–4 kuartal: 3/3. PDB turun: 2/3 (HP tidak). **IRATE "naik atau tetap": tidak terpenuhi**;
+    respons di h2–h4 −0,04 s.d. −0,05 pp di 3/3. Pita bootstrap 90% Hamilton di h8: PDB −0,15 [−0,23; −0,04], absorpsi
+    −0,11 [−0,17; −0,01], IRATE −0,10 [−0,14; −0,03]. REER berbalik menguat dengan puncak di h7, +0,73 [0,21; 0,93].
+  - **Episode** (HD penuh, Hamilton nominal; kontribusi s/galat): 2008Q4 +0,12/−4,71, 2013Q3 −0,86/+0,02, 2015Q3
+    −0,73/−4,74, 2018Q2–Q4 −0,6 s.d. −0,9 terhadap galat +1,9 s.d. +2,7, 2020Q1 +1,05/+8,02, 2026Q2 −0,15/−13,29. Di
+    Hamilton riil, 2015Q3 −1,34/−5,70 dan 2013Q3 −1,25/−0,51. Spread tidak menjelaskan episode-episode itu dengan tanda
+    yang konsisten.
+  - **Temuan yang tidak diantisipasi a priori:**
+    1. **Spread nominal memuat sikap kebijakan BI.** Shock IRATE 1 SD menaikkan s +0,21 s.d. +0,24 pp di dampak, di 3/3
+       de-tren. Di Hamilton, memasukkan s membalik IRATE→REER dari +1,02 (sampel sama tanpa s) ke **−0,73** (pita 90%
+       [−1,28; −0,05]), dan modulus terbesar naik ke **1,015 (> 1, eksplosif)**. IRF dan HD jangka panjang varian ini tidak
+       bisa diandalkan. Spread SUN − UST 10 th bukan proksi premi murni, karena memuat ekspektasi selisih suku bunga
+       kebijakan dan premi jangka.
+    2. **Tanda galat REER 2024–2026 bergantung pada de-tren di sampel 2007Q4–.** Hamilton negatif (depresiasi riil di
+       bawah jalur deterministik), sedangkan HP dan tren patah positif. Di sampel penuh 2003Q2–, ketiganya negatif (uji
+       energi). Jadi "depresiasi riil 2024–2026 yang tak terjelaskan" sebagai galat model hanya kokoh di Hamilton untuk
+       sampel pendek ini.
+  - **Tafsiran (inferensi, belum diuji).** Premi yang terukur di yield SBN rendah sepanjang 2024–2026 (spread 2,0–2,4 pp),
+    sementara REER melemah. Ini sejalan dengan event study: guncangan MSCI adalah guncangan premi ekuitas, bukan premi
+    sovereign. Kandidat berikutnya adalah premi ekuitas (AR EIDO/IHSG sebagai instrumen, metode #2), arus keluar bertahap
+    (BEI harian), dan CDS bila riwayatnya tersedia. Untuk ζ yang lebih bersih, s bisa diganti residu s setelah
+    ekspektasi BI-rate (mis. spread 10 th − 1 th), tetapi itu desain baru yang harus ditulis a priori dulu.
+  - **Keterbatasan.** (1) 2003Q2–2007Q1 tidak tercakup. (2) n = 75 untuk 11 persamaan; persamaan s punya 31 regresor (df sisa 44).
+    (3) Varian Hamilton nominal eksplosif. (4) Spread kuartalan menyamarkan lonjakan intrakuartal (Okt 2008, Mar 2020).
+
+**Kanal premi ekuitas: desain a priori (2026-11-04, ditulis sebelum data q dihitung; keputusan pengguna 2026-11-02).**
+- **Pertanyaan.** Apakah guncangan valuasi saham Indonesia relatif terhadap pasar sebaya, yaitu kanal yang ditunjuk
+  event study (guncangan MSCI terutama guncangan pasar saham; tahap 1–2), menjelaskan depresiasi riil 2024Q1–2026Q2 yang
+  di baseline jatuh ke shock REER sendiri? Ini sekaligus uji pertama untuk memulihkan variabel ke-11 D&P (harga aset)
+  yang dikeluarkan disertasi (hlm. 69, 79).
+- **Data (cakupan dicek 2026-11-02; nilai belum dilihat).** Yahoo chart API `interval=1mo&range=max`, harga penutupan
+  bulanan dalam **mata uang lokal**: ^JKSE (1990–), ^KS11 (1996–), ^TWII (1997–), ^KLSE (1993–), ^BSESN (1997–). Indeks
+  harga, jadi `close` (bukan `adjclose`). ^SET.BK dan PSEI.PS hanya 1 observasi; ^STI bolong (157 bulan sejak 1987), jadi
+  tidak dipakai. Kelimanya menutup seluruh sampel baseline **2003Q2–2026Q2**, sehingga sampel tidak terpotong seperti
+  kanal spread (2007Q4–).
+  - Cek data sebelum model: rata-rata kuartalan ^JKSE bulanan dibandingkan arsip harian `yahoo_ihsg.csv` di periode
+    tumpang tindih; bulan kosong atau ganda = error, tidak diisi.
+  - Patahan komposisi IHSG 2/11/2026 (F279, `laut.event.BREAKS`) berada di luar sampel (2026Q4).
+- **Ukuran premi.**
+  - (a) Utama: q_t = rata-rata tiga bulan dalam kuartal dari [100·log IHSG − ¼ Σ_j 100·log P_j], j = KOSPI, TAIEX, KLCI,
+    Sensex, bobot sama (tanpa bobot kapitalisasi, supaya tidak ada informasi dari masa depan). q diperlakukan sebagai
+    variabel bertren dan di-de-tren dengan metode yang sama dengan variabel lain (Hamilton, HP, tren patah).
+  - Alasan mata uang lokal: ukuran USD (IHSG/IDR vs EEM) memuat kurs secara mekanis. Bila q diurutkan sebelum REER,
+    ukuran USD akan bias ke arah lolos, jadi tidak dipakai.
+  - Alasan relatif terhadap sebaya: faktor ekuitas global/EM (termasuk siklus teknologi) sebagian besar tersaring,
+    sehingga q mendekati komponen idiosinkratik Indonesia. Premi global sendiri sudah diuji di blok luar negeri (VIX/BAA,
+    2026-10-27).
+  - (b) Kepekaan: sebaya tanpa Korea dan Taiwan (q terhadap KLCI dan Sensex saja). KOSPI dan TAIEX didominasi saham
+    teknologi (contoh 3/11/2026: keduanya −3,6% karena kekhawatiran AI), sehingga siklus teknologi bisa masuk ke q.
+- **Spesifikasi.** Baseline 2026 (`baseline_2026()`) ditambah q di blok domestik dengan urutan … IRATE → q → REER, sama
+  dengan kanal spread (`with_premium` dengan variabel lain):
+  - Persamaan q memuat lag semua variabel, ditambah blok luar negeri dan IRATE secara kontemporer. Block exogeneity
+    tetap: q tidak masuk persamaan luar negeri.
+  - q masuk secara kontemporer hanya di persamaan REER (UIP dengan premi, pers. 5.19) dan sebagai lag di semua persamaan
+    domestik. Tidak ada restriksi nol baru di persamaan lain.
+  - (c) Kepekaan urutan: q terakhir (setelah REER; REER kontemporer di persamaan q, q tidak kontemporer di REER). Guncangan
+    bersama dalam kuartal yang sama akan jatuh ke q di urutan utama, jadi urutan utama condong ke arah lolos. Kepekaan ini
+    mengukur seberapa besar kecondongan itu.
+  - Pembanding: baseline di sampel yang sama, dengan tiga de-tren seperti uji energi dan spread (`STAB_TRENDS`).
+- **Tanda a priori.** Shock q positif (saham Indonesia naik relatif terhadap sebaya) → REER naik (apresiasi riil) di
+  dampak, karena arus portofolio masuk; absorpsi dan PDB naik dalam 2–4 kuartal (kekayaan dan biaya pendanaan); IRATE
+  ambigu (BI bisa menurunkan suku bunga saat rupiah menguat, atau tidak bereaksi).
+- **Ukuran hasil.** Sama dengan kanal spread, ditambah satu cek validitas:
+  1. HD REER 2024Q1–2026Q2 (basis 2023Q4): kontribusi shock q dibanding shock REER sendiri;
+  2. apakah shock REER sendiri mengecil;
+  3. uji F untuk q (kontemporer + lag) di persamaan REER, dan uji LR blok untuk q di semua persamaan domestik;
+  4. episode deskriptif 2008Q4, 2013Q2–Q3, 2015Q3, 2018Q2–Q4, 2020Q1, **2026Q1** (pembekuan MSCI 28/1), 2026Q2;
+  5. **cek validitas (bukan aturan):** inovasi q 2026Q1 harus negatif. Event study memberi CAR EIDO hari 0 28/1 = −10,9%.
+     Bila inovasi q 2026Q1 tidak negatif, q kuartalan tidak menangkap guncangan yang mau diuji, dan hasil HD dibaca
+     dengan catatan itu.
+- **Aturan keputusan (ditetapkan sebelum hasil).**
+  - Dengan ukuran (a) dan urutan utama, kanal premi ekuitas dianggap menjelaskan depresiasi riil 2024–2026 bila
+    kontribusi shock q ke galat HD REER ≥ ¼ galat, dengan tanda sama, di ketiga de-tren.
+  - Varian dengan modulus akar terbesar ≥ 1 (eksplosif, seperti Hamilton nominal di kanal spread) dihitung **tidak
+    lolos** untuk de-tren itu, karena HD jangka panjangnya tidak bisa diandalkan.
+  - (b) dan (c) hanya kepekaan, bukan jalan kedua untuk lolos. Bila (a) lolos tetapi (c) memberi kontribusi < ¼ galat,
+    kesimpulannya ditulis "lolos, bergantung urutan".
+  - Diagnostik yang dilaporkan, bukan aturan: perubahan IRATE→REER saat q dimasukkan (kanal spread membaliknya).
+  - **Baseline tidak diubah di langkah ini.** Memasukkan q ke baseline (variabel ke-11) juga perlu uji ulang alasan
+    pengecualian hlm. 79 dengan data terbaru (porsi aset bank, jumlah investor saham KSEI, porsi asing di SBN F029).
+    Pengguna yang memutuskan.
+- **Catatan transparansi.** Desain ini ditulis sebelum seri q dihitung. Yang sudah dilihat: cakupan data Yahoo (2/11),
+  hasil event study tahap 1–2 (saham bereaksi besar, rupiah dan SBN asing kecil), dan hasil kanal spread (tidak lolos;
+  spread memuat sikap BI; Hamilton nominal eksplosif). Aturan modulus dan cek validitas (5) ditambahkan karena pelajaran
+  kanal spread, bukan karena hasil q.
+- **Keterbatasan a priori.** (1) Sampel kuartalan berakhir 2026Q2, jadi guncangan MSCI Oktober 2026 (2026Q4) di luar
+  sampel; hanya peristiwa Januari dan Mei 2026 yang masuk. (2) q relatif memuat beda prospek laba dan pertumbuhan, bukan
+  premi murni, seperti spread memuat ekspektasi suku bunga. (3) Indeks mata uang lokal memuat beda inflasi
+  antarnegara; de-tren hanya menyerap bagian yang deterministik. (4) Bobot sama untuk empat sebaya bersifat arbitrer.
+  (5) n = 93 (2003Q2–2026Q2, sama dengan baseline) untuk 11 persamaan.
+- **Implementasi.** Fetcher bulanan Yahoo → arsip `data/raw/markets/yahoo_1mo_<indeks>.csv`; kolom `EQ_REL` di `ch4_levels`
+  (`laut.build`); `svar.equity_runs` (analog `premium_runs`) → `output/YYYY-MM-DD/svar_premi_ekuitas*.csv`; test untuk
+  konstruksi q dan untuk urutan (a) vs (c).
+  - **Tahap data selesai 2026-11-09.** Fetcher dibuat sebagai modul sendiri, `laut.equity`, bukan perluasan
+    `event.yahoo_adjusted` (yang harian dan memakai `adjclose`). `EQ_REL` (4 sebaya) dan `EQ_REL_XT` (kepekaan (b)) ada di
+    `ch4_levels` 2000Q1–2026Q3. Cek data dibuat lebih ketat dari rencana: close bulanan ^JKSE dibandingkan langsung dengan
+    close harian akhir bulan (61 bulan, selisih 0), bukan rata-rata kuartalan. Bulan berjalan tidak diarsip. Test:
+    `tests/test_equity.py` (10). Urutan (a) vs (c) diuji di tahap estimasi.
+  - **Yang sudah terlihat sebelum estimasi** (dicatat demi transparansi; aturan keputusan di atas tidak diubah): level q
+    menurun tajam 2026Q1 (−28,7 → −46,5) dan 2026Q2 (→ −84,1); varian tanpa Korea/Taiwan turun lebih kecil (−33,3 → −39,0 →
+    −60,0). Sebagian penurunan q utama 2026 berasal dari reli sebaya teknologi, bukan hanya pelemahan IHSG. Ini kontaminasi
+    yang sudah diantisipasi kepekaan (b). Cek validitas (5) memakai inovasi q dari model, bukan perubahan level.
+  - Contoh kontaminasi berlawanan arah: 6/11/2026 Kospi −6,0% dan Taiex −4,5% saat IHSG +0,4% (F364, F353), jadi q naik
+    tanpa kabar baik tentang Indonesia. Episode ini di 2026Q4, di luar sampel.
+
+**Fase 3 (ekstensi):**
+1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
+   level inflasi 2015Q4 di CPIPI (`baseline_2026()`), sampel 2003Q2–2026Q2, plus uji stabilitas (2005Q3,
+   2016Q3, 2020, 2026). Kalau variabel ditambah, pakai **BVAR dengan prior Minnesota** karena sampelnya pendek.
+2. **Blok keuangan = variabel ke-11 D&P** (IHSG atau arus portofolio), setelah alasan pengecualiannya diuji ulang.
+3. **Lapisan krisis:** event study MSCI (#1) → besaran guncangan → LP / skenario premi risiko (#2) yang dikaitkan ke
+   persamaan (5.19). ζ divalidasi dengan proksi pasar dulu.
+4. **Lapisan fiskal (saran #3 disertasi):** generalisasi 5.13 ke utang pemerintah + stochastic DSA (#3) dengan
+   guncangan dari residual SVAR. Keluarannya probabilitas bunga/penerimaan > ambang.
+5. **Credit channel versi 2026:** re-estimasi Bab 5 dengan variabel kelebihan likuiditas eksplisit (saran penguji) dan
+   sensitivitas output gap (saran #1).
+6. **Robustness:** CaR (#4) untuk risiko ekor arus portofolio; VECM (saran #2).
+7. **Untuk paper lanjutan:** TVP/MS (#6), nowcasting (#5), dan model mikrofondasi moneter–fiskal (saran #4).
+
+## Cara melacak informasi baru (bahan `tracker.py`)
+
+| Data | Sumber | Akses | Catatan |
+|------|--------|-------|---------|
+| Hotspot karhutla | NASA FIRMS: arsip tahunan per negara (2000–tahun lalu) + area API (tahun berjalan) | MAP_KEY ✅ (2026-10-22, 5.000 transaksi/10 menit); arsip tahunan tanpa key | **Country API tidak tersedia** ("Feature currently not available", dicek 2026-10-22), jadi dipakai bbox + poligon provinsi geoBoundaries. DAY_RANGE 1–5 (dikonfirmasi di dokumentasi FIRMS). `src/laut/firms.py`, rincian di `docs/data.md` |
+| Tone berita | GDELT DOC 2.0 `api.gdeltproject.org/api/v2/doc/doc`, mode `timelinetone`/`timelinevol` | tanpa key | **Jendela bergulir 3 bulan**, jadi harus diarsipkan harian sejak sekarang ([gdeltdoc](https://pypi.org/project/gdeltdoc/)) |
+| Kurs, suku bunga, REER, kredit | BIS (`WS_XRU`, `WS_CBPOL`, `WS_EER`, `WS_TC`) | tanpa key | sudah ada di pipeline (bulanan) |
+| ULN | WB QEDS `DT.DOD.DECT.CD.AR.US` | tanpa key | sudah ada (kuartalan) |
+| IHSG harian | Yahoo Finance chart API `^JKSE` (tidak resmi) | tanpa key, ✅ diuji 2026-10-20 | Close 16/10 = 5.185,10, cocok dengan BEI. **Close 19/10 kosong (null)**, jadi hari volatil bisa bolong; cek silang dengan berita/BEI. `src/laut/markets.py` |
+| Kurs Rp/US$ harian | **JISDOR BI** (`laut.markets` → `bi_jisdor.csv`; riwayat **sejak 2013-05-20** lewat ekspor Excel BI, `laut.markets jisdor-history`); Yahoo `IDR=X` berhenti diarsip 6/11/2026 | tanpa key, ✅ diuji | Halaman BI memuat 10 hari bursa terakhir; ekspor Excel memuat rentang mana pun (server kadang memutus koneksi pertama, jadi dicoba ulang). Yahoo bisa basi berjam-jam (F058), jangan dipakai untuk analisis. Untuk paper, pakai JISDOR atau BIS bulanan |
+| Kurs FX Asia harian | FRED H.10 `DEXKOUS`, `DEXMAUS`, `DEXTHUS`, `DEXINUS`, `DEXSIUS`, `DEXTAUS` (`laut.event` → `fred_<id>.csv`) | tanpa key, ✅ diuji | Kurs *noon buying* New York; terbit mingguan dengan jeda ±1 minggu. PHP tidak ada di FRED |
+| **Kurva yield SBN (IGSYC) & seri acuan FR/PBS** | **PHEI** `phei.co.id/Data/HPW-dan-Imbal-Hasil` (lembaga penilai harga efek berizin OJK) | tanpa key, ✅ diuji | **Hanya hari valuasi terakhir yang tampil**, jadi harus diarsip harian. HTML mentah disimpan. Riwayat panjang kemungkinan berbayar / atas permintaan |
+| **Kepemilikan SBN per investor (termasuk asing), harian** | **DJPPR**: daftar dokumen via `GET api-djppr.kemenkeu.go.id/web/api/v1/page?url=kepemilikansbndomestikyangdapatdiperdagangkan` → `PageContentLive` (`@judul/@deskripsi/@link`) | tanpa key, ✅ diuji 2026-10-20 | 33 dokumen: 2003–2013 bulanan, harian 2014–2024 (Excel) dan 2025–2026 (PDF per bulan, sekarang s.d. 16/10). Nilai nominal, jadi Δ harian ≈ arus, kecuali hari jatuh tempo/penerbitan. `src/laut/djppr.py` → `data/processed/sbn_kepemilikan_harian.csv` (2014-01-02 s.d. terakhir, 3.100 hari; patahan definisi di `docs/data.md`) |
+| Net buy/sell asing harian (saham) | BEI (statistik harian) | **belum diuji**; idx.co.id biasanya dilindungi Cloudflare | sementara dari berita (angka antar media sering berbeda, lihat F022) |
+| Yield SBN harian/bulanan (riwayat panjang) | **DJPPR "Daftar Kuotasi Harga SBN Seri Benchmark"** (`laut.sbn_benchmark`; daftar dokumen lewat API halaman `daftarkuotasihargasbnseribenchmarkmingguan`); cek silang OECD STES `DF_FINMARK` (`sources.idn_bond10y`, 2012–2024, **posisi akhir bulan**) dan BI SSKI Tabel 15 | tanpa key, ✅ diuji 2026-11-01 | **2007-03-20 s.d. terbaru** (5/10/15/20 th; 7 dan 30 th 2007–2009). Excel 2007–2024, PDF 2025–2026; diperbarui mingguan (hari kerja pertama). Seri benchmark berganti tiap Januari. Pasangan UST: FRED `GS10` (`us_gs10`, rata-rata bulanan). ~~FRED `IRLTLT01IDM156N`~~ 404. Desain kanal premi: blok 2026-11-01 di atas |
+| Kualitas udara/CO | Copernicus CAMS (ADS) | akun gratis | pengganti `Satelit.jpeg` (2015) dengan data 2026 bertanggal |
+
+## Yang belum dikerjakan
+- ~~Disertasi belum dibaca penuh~~ (selesai 2026-10-21).
+- Makalah literatur luar (opsi #1–#8) belum dibaca penuh. Angka-angkanya masih dari abstrak/ringkasan.
+- Catão & Pagan (2011) dan Dungey & Pagan (2000, 2009) belum dibaca langsung. Keduanya diperlukan untuk detail
+  replikasi Bab 5 (konstruksi ζ, instrumen IV) dan untuk versi D&P 2009 yang memadukan seri stasioner dan
+  non-stasioner.
+- Data arus keluar pasca-Standalone Argentina 2021, dan studi Greece (DM → EM, 2013) sebagai pembanding.
+- Metode valuasi World Bank *Cost of Fire*.

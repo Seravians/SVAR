@@ -1,0 +1,7 @@
+# Dipicu OnFailure= laut-markets.service, setelah semua percobaan habis.
+[Unit]
+Description=Laut-Bercerita: peringatan desktop arsip pasar gagal
+
+[Service]
+Type=oneshot
+ExecStart=%h/Documents/Publications/Laut-Bercerita/deploy/systemd/laut-markets-alert.sh
