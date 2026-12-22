@@ -4,10 +4,12 @@
 Membangun **kode, aplikasi, dan paper** untuk memodelkan kondisi ekonomi Indonesia selama krisis 2026
 (ancaman reklasifikasi MSCI, arus keluar modal, tekanan rupiah, beban bunga utang, dan karhutla).
 Fondasi metodologinya adalah disertasi **Rahadian Zulfadin (2015), *SVAR Model of the Indonesian Economy*,
-PhD, La Trobe University** (`38180_SOURCE01_3_A.pdf`, 207 hlm.). Penulisnya adalah ayah pengguna.
+PhD, La Trobe University** (`38180_SOURCE01_3_A.pdf`, 207 hlm.; DOI: https://doi.org/10.26181/21856029). Penulisnya adalah ayah pengguna.
 Proyek ini jangka panjang dan dikembangkan sedikit demi sedikit, idealnya setiap hari.
 
-## Workflow harian (jalankan berurutan di awal setiap sesi)
+## Workflow harian
+Jalankan penuh saat pengguna memintanya (mis. "run daily workflow") atau membuka sesi tanpa tugas khusus. Bila pengguna
+memberi tugas khusus, kerjakan tugas itu saja, lalu sebutkan di akhir bila tinjauan berita atau arsip PHEI tertinggal.
 
 1. **Tinjau berita terbaru.** Jalankan `/ecc:deep-research` untuk berita sejak tanggal tinjauan terakhir di `research/`.
    Topik tetap: MSCI/IHSG & arus asing, rupiah/BI Rate/cadangan devisa, APBN (utang, bunga, defisit, penerimaan),
@@ -19,7 +21,7 @@ Proyek ini jangka panjang dan dikembangkan sedikit demi sedikit, idealnya setiap
      Sen–Jum 20.00 dan Sel–Sab 07.00 WIB (hanya saat sesi pengguna aktif). Di sesi harian, cek hasilnya; jalankan manual bila
      perlu. Status keluar 1 berarti ada `[GAGAL]`/`[BASI]`.
    - `PYTHONPATH=src .venv/bin/python -m laut.djppr` berisi kepemilikan SBN per investor (termasuk asing), harian,
-     dari PDF DJPPR (diperbarui berkala, sekitar bulanan/tengah bulan). Sekaligus membangun ulang riwayat
+     dari PDF bulan berjalan DJPPR (biasanya diperbarui beberapa kali sepekan, tanpa jadwal tetap). Sekaligus membangun ulang riwayat
      2014–terakhir di `data/processed/sbn_kepemilikan_harian.csv`. Bila gagal karena format atau tanggal baru, periksa
      filenya dulu. Jangan melonggarkan validasinya.
    - `PYTHONPATH=src .venv/bin/python -m laut.gdelt` berisi indeks berita GDELT (3 hari UTC terakhir; bisa di-backfill kapan saja).
@@ -71,27 +73,29 @@ structured VAR Catão & Pagan (2011) untuk Bab 5. Rincian di `docs/kerangka-teor
   estimasi IV. ULN/PDB adalah **penentu** premi risiko ζ (pers. 5.19), bukan proksinya.
 - **Saran riset disertasi (§6.3)** menjadi dasar ekstensi: sensitivitas output gap, kointegrasi, variabel fiskal di
   SVAR moneter, interaksi moneter–fiskal, serta (penguji) variabel kelebihan likuiditas eksplisit.
-- Ekstensi untuk krisis 2026 (rencana, `docs/metode-fase3.md`): blok keuangan berisi IHSG, arus portofolio asing,
-  yield SBN 10 th, dan CDS/EMBI (memulihkan variabel ke-11 D&P). Blok fiskal berisi bunga/penerimaan dan utang/PDB.
+- Ekstensi untuk krisis 2026 (rencana, `docs/metode-fase3.md`): blok keuangan berisi premi ekuitas (IHSG relatif terhadap
+  bursa sebaya, `EQ_REL`) atau arus portofolio asing, untuk memulihkan variabel ke-11 D&P. Spread SUN−UST
+  10 th sudah diuji dan gagal aturan a priori; CDS/EMBI tidak punya riwayat gratis. Blok fiskal berisi bunga/penerimaan dan utang/PDB.
   Shock lingkungan berupa proksi hotspot/area terbakar. Instrumen kebijakan: **BI rate** sebagai suku bunga acuan
   sejak Juli 2005 (target SBI 1 bulan), BI-7DRR sejak Agustus 2016.
 
 ## Roadmap (fase)
 Checklist rinci per kategori waktu (rutin, bisa sekarang, setelah prasyarat, menunggu rilis, butuh tindakan
 pengguna, backlog): `ROADMAP.md`. Centang di sana saat tugas selesai.
-- **Fase 0, fondasi.** Ekstrak spesifikasi lengkap dari disertasi (identifikasi matriks A/B, lag, sampel,
-  hasil IRF utama) ke `docs/spesifikasi-disertasi.md`, lalu siapkan struktur repo dan lingkungan Python.
-- **Fase 1, pipeline data.** Unduh dan bersihkan seri kuartalan sampai Q2/Q3-2026. Simpan data mentah
-  (`data/raw/`, tidak diedit) terpisah dari data olahan (`data/processed/`), dan sertakan skrip yang reproducible.
+- **Fase 0, fondasi.** Selesai 2026-10-21: `docs/spesifikasi-disertasi.md`, struktur repo, lingkungan Python.
+- **Fase 1, pipeline data.** Selesai: seri kuartalan s.d. 2026Q3 (`laut.sources`, `laut.build`) dan arsip harian. Data mentah
+  (`data/raw/`, tidak diedit) tetap terpisah dari data olahan (`data/processed/`).
 - **Fase 2, replikasi.** Replikasi SVAR Bab 4 dengan sampel asli, lalu bandingkan koefisien dengan Lampiran 4.1
   (`docs/target-replikasi/`) dan bentuk IRF dengan disertasi. Estimasi dua varian PDB dunia (rupiah vs volume) dan
   identifikasi alternatif §4.4.5. Setelah cocok, perpanjang sampel sampai 2026. **Selesai 2026-10-23**, kecuali uji
   vintage absorpsi (menunggu data BPS tahun dasar 2000). Baseline sampel diperpanjang: PDB dunia volume + filter
   Hamilton (gap COVID 2020Q1–Q4) + `IRATE_ADJ` + pergeseran level inflasi 2015Q4 di CPIPI (`svar.baseline_2026()`;
   alasan di `docs/metode-fase3.md`).
-- **Fase 3, ekstensi krisis** (desain: `docs/metode-fase3.md`). Tambahkan blok keuangan, fiskal, dan lingkungan. Lakukan uji stabilitas dan
-  structural break (2005Q3, 2016Q3, 2020, 2026). Hitung dinamika utang r − g.
-- **Fase 4, skenario.** Buat forecast kondisional untuk (a) MSCI Standalone dengan outflow pasif US$5,6–13 mlr,
+- **Fase 3, ekstensi krisis** (berjalan; desain: `docs/metode-fase3.md`, status per butir: `ROADMAP.md`). Tambahkan blok keuangan,
+  fiskal, dan lingkungan. Uji stabilitas 2005Q3, 2016Q3, 2020Q1, dan 2026Q1 selesai 2026-10-24.
+  Hitung dinamika utang r − g.
+- **Fase 4, skenario.** Buat forecast kondisional untuk (a) MSCI Standalone (besaran guncangan dari event study; pembanding
+  outflow: pasif US$5,6 mlr, F006; pasif + aktif US$4,3–13,1 mlr, F156),
   (b) kenaikan BI Rate +50 bp, (c) depresiasi rupiah, (d) karhutla berkepanjangan. Sertakan pita ketidakpastian.
 - **Fase 5, aplikasi.** Dashboard interaktif untuk IRF, skenario, dan indikator terkini dari ledger.
 - **Fase 6, paper.** Draf LaTeX: pendahuluan, metodologi (mengutip disertasi), data, hasil, skenario, dan kesimpulan.
@@ -101,7 +105,7 @@ pengguna, backlog): `ROADMAP.md`. Centang di sana saat tugas selesai.
 
 ## Struktur direktori (target)
 ```
-Laut-Bercerita/
+SVAR/
 ├── CLAUDE.md                 # file ini
 ├── PROGRESS.md               # log harian & tugas berikutnya
 ├── 38180_SOURCE01_3_A.pdf    # disertasi (rujukan, jangan diubah)
@@ -136,7 +140,8 @@ Kerangka teori: `docs/kerangka-teori.md`. Target replikasi Bab 4 (Lampiran 4.1):
 Tinjauan metode & sumber pelacakan Fase 3: `docs/metode-fase3.md`.
 
 ## Konvensi teknis
-- Python 3 dengan `statsmodels` (VAR/SVAR), `pandas`, dan `matplotlib`. Skrip harus deterministik (seed tetap).
+- Python 3 dengan `pandas`, `numpy`, dan `matplotlib`. SVAR memakai kode sendiri di `laut.svar` (OLS per persamaan dengan
+  restriksi nol); `statsmodels` hanya untuk uji diagnostik, filter HP, dan regresi HAC. Skrip harus deterministik (seed tetap).
 - Tanggal ditulis dalam format ISO `YYYY-MM-DD`. Kuartal ditulis `2026Q3`.
 - Jangan mengedit `data/raw/`. Semua transformasi dilakukan di kode.
 - Bahasa: dokumen kerja dalam Bahasa Indonesia, paper dalam Bahasa Inggris (menyesuaikan disertasi) kecuali diminta lain.

@@ -7,3 +7,5 @@ data/raw/firms/yearly/
 data/raw/firms/api/*_SP/
 # Cadangan lokal data/raw (vintage Oktober sudah dibekukan di data/vintage/2026-10)
 data/backup/
+# Disertasi (rujukan lokal; DOI di CLAUDE.md)
+38180_SOURCE01_3_A.pdf
