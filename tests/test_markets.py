@@ -165,6 +165,16 @@ def test_main_detects_stale_phei_when_yahoo_bar_is_late(sources, capsys):
     assert "[BASI] PHEI" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("ihsg_31_des, expected", [(False, "2026-12-30"), (True, "2026-12-31")])
+def test_31_december_counts_only_when_ihsg_traded(monkeypatch, tmp_path, ihsg_31_des, expected):
+    """BI menerbitkan JISDOR 31/12 saat bursa tutup. Hari lain tetap dihitung dari JISDOR saja (bar Yahoo telat)."""
+    monkeypatch.setattr(markets, "OUT", tmp_path)
+    ihsg = ["2026-12-29"] + ["2026-12-31"] * ihsg_31_des
+    (tmp_path / "yahoo_ihsg.csv").write_text("\n".join(["date", *ihsg]))
+    (tmp_path / "bi_jisdor.csv").write_text("\n".join(["date", "2026-12-29", "2026-12-30", "2026-12-31"]))
+    assert expected_phei_date(markets.trading_days(), _wib("2026-12-31 20:00")) == expected
+
+
 def test_main_passes_on_market_holiday(sources):
     sources()                                    # tidak ada hari bursa baru sesudah 19/10
     assert markets.main(_wib(AFTER_CUTOFF)) == 0

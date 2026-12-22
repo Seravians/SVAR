@@ -8,6 +8,22 @@ gap COVID 2020Q1–Q4 + `IRATE_ADJ` + pergeseran level inflasi 2015Q4, sampel 20
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
 
+## 2026-12-22 (Selasa): persiapan pergantian tahun untuk `laut.markets`, `laut.djppr`, `laut.sbn_benchmark`
+- **Lingkup:** hanya tiga perbaikan kode atas permintaan pengguna. Workflow harian (tinjauan berita, kompetisi, ledger) tidak
+  dijalankan.
+- **`laut.markets`:** JISDOR 31 Desember tidak dihitung sebagai hari bursa kecuali IHSG punya bar, jadi tidak ada lagi
+  peringatan `[BASI]` palsu di akhir tahun.
+- **`laut.djppr`:** dokumen dipilih dari tanggal deskripsi (sebelumnya "2026" di judul), dua terbaru selalu diunduh ulang, dan
+  arsip dipisah per tahun. Rincian: `docs/data.md`.
+- **`laut.sbn_benchmark`:** file dua tahun terbaru di daftar selalu diunduh ulang (sebelumnya hanya yang judulnya memuat tahun
+  berjalan, sehingga kuotasi akhir Desember bisa terlewat setelah 1 Januari).
+- **Arsip:** `laut.djppr` ✅ s.d. **18/12**: non-residen 942,97 T (−1,53). +480 baris, 46.687 baris lama tidak berubah, identitas
+  baris baru ≤0,01 T.
+  `laut.sbn_benchmark` ✅ s.d. **18/12** (sebelumnya 30/10): SUN 10 th FR0108 8,09%; rata-rata November 7,67%, Desember s.d.
+  18/12 7,96%. +140 baris harian, 19.978 baris lama tidak berubah.
+- **Verifikasi:** test **163/163 lolos** (+14); 160/160 di `master`, tanpa 3 test `event.py` yang belum di-commit.
+- **Masalah terbuka:** angka 18/12 di atas belum masuk ledger, dan `laut.build` belum dijalankan ulang dengan yield baru.
+
 ## 2026-11-08, dikerjakan Senin pagi 9/11 (±06.30–08.30 WIB): workflow harian penuh, mencakup 6–7/11 yang terlewat
 - **Lingkup:** pengguna meminta "Run 8/11 workflow (missed 7/11)". Sesi 6/11 hanya mengerjakan timer, jadi tinjauan
   berita juga belum ada untuk 6/11. `research/2026-11-08-tinjauan-berita.md` mencakup 5/11 malam s.d. 9/11 pagi.

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 import laut.djppr as dj
-from laut.djppr import build_history, identity_gaps, kelompok, parse_layout_text, parse_sheet
+from laut.djppr import build_history, doc_date, identity_gaps, kelompok, newest, parse_layout_text, parse_sheet
 
 TEXT = """Posisi Kepemilikan SBN Rupiah yang Dapat Diperdagangkan
 A. Dalam Triliun Rupiah
@@ -158,6 +158,80 @@ def test_build_history_fills_unlisted_dates_from_archive(monkeypatch, tmp_path):
                        _frame(["2026-11-02"], nilai=999.0)], ignore_index=True)  # nilai 2/11 arsip ≠ dokumen
     df = build_history(docs, arsip=arsip).set_index("date")
     assert df.index.tolist() == ["2026-10-29", "2026-10-30", "2026-11-02"]
-    assert df.loc["2026-10-30", "sumber"] == dj.ARSIP.name
+    assert df.loc["2026-10-30", "sumber"] == "kepemilikan_harian_2026.csv"
     assert df.loc["2026-11-02", "sumber"] == "NOV.pdf" and df.loc["2026-11-02", "total"] == 913.48  # dokumen menang
     assert len(build_history(docs)) == 1  # tanpa arsip: perilaku lama
+
+
+# --- Pergantian tahun: dokumen dipilih dari tanggal deskripsinya, dan arsip dipisah per tahun ---
+
+def _docs(*rows):
+    return pd.DataFrame([{"judul": f"SBN {y}", "deskripsi": d, "url": u} for y, d, u in rows])
+
+
+@pytest.mark.parametrize("judul, deskripsi, expected", [        # bentuk nyata di daftar DJPPR
+    ("SBN 2026", "Data Harian s.d. 4 November 2026", "2026-11-04"),
+    ("SBN 2025", "Data Harian Februari 2025", "2025-02-28"),
+    ("SBN 2020", "Data harian: 2 Jan s.d. 30 Des 2020", "2020-12-30"),
+    ("SBN 2019", "Data harian: 2 Jan s.d. 31 Des , 2019", "2019-12-31"),
+    ("SBN 2017", "Data Harian: 2 Jan, 2017 s.d. 29 Des, 2017 [Revisi data dari 22 - 27 Maret, 2017]", "2017-12-29"),
+    ("SBN 2007 - 2015", "Data Bulanan: Jan 2007 s.d. Des 2013 dan Data Harian: 2 Jan 2014 s.d. 31 Des 2015", "2015-12-31"),
+])
+def test_doc_date_reads_every_description_style(judul, deskripsi, expected):
+    assert doc_date(pd.Series({"judul": judul, "deskripsi": deskripsi})) == expected
+
+
+@pytest.mark.parametrize("deskripsi", ["Data Harian terbaru", "Data Harian s.d. 8 Januari 2026"])
+def test_doc_date_fails_loudly_when_missing_or_in_wrong_year(deskripsi):
+    with pytest.raises(ValueError, match="deskripsi"):
+        doc_date(pd.Series({"judul": "SBN 2027", "deskripsi": deskripsi}))
+
+
+def test_newest_ignores_list_order_and_monthly_documents():
+    docs = _docs((2026, "Data Harian s.d. 30 November 2026", "NOV"), (2026, "Data Harian s.d. 31 Desember 2026", "DES"),
+                 (2027, "Data Bulanan s.d. Maret 2027", "BULANAN"), (2027, "Data Harian s.d. 5 Januari 2027", "JAN"))
+    assert newest(docs)["url"].tolist() == ["JAN", "DES"]
+
+
+def test_main_across_new_year_completes_december_and_splits_archive(monkeypatch, tmp_path):
+    """Run terakhir 2026 baru memuat Desember s.d. 29/12. Di Januari isi final Desember (tautan sama) harus terambil."""
+    monkeypatch.setattr(dj, "OUT", tmp_path)
+    monkeypatch.setattr(dj, "HISTORY", tmp_path / "riwayat.csv")
+    monkeypatch.setattr(dj, "identity_gaps", lambda df: pd.DataFrame({"total": [0.0]}))
+    server, cache = {}, {}
+
+    def frame(dates, nilai):
+        return _frame(dates, nilai).assign(kelompok="non_residen")
+
+    def download(url):
+        cache[url] = server[url]
+        return tmp_path / f"{url}.pdf"
+    monkeypatch.setattr(dj, "download", download)
+    monkeypatch.setattr(dj, "fetch", lambda url: tmp_path / f"{url}.pdf" if url in cache else download(url))
+    monkeypatch.setattr(dj, "parse_file", lambda path: cache[path.stem].copy())
+
+    nov = (2026, "Data Harian s.d. 30 November 2026", "NOV")
+    server |= {"NOV": frame(["2026-11-30"], 1.0), "DES": frame(["2026-12-28", "2026-12-29"], 2.0)}
+    monkeypatch.setattr(dj, "list_documents", lambda: _docs((2026, "Data Harian s.d. 29 Desember 2026", "DES"), nov))
+    dj.main()
+    assert not (tmp_path / "kepemilikan_harian_2027.csv").exists()
+
+    # File Januari memuat kolom pembanding 31/12 bernilai lain: tidak boleh masuk arsip 2026.
+    server |= {"DES": frame(["2026-12-28", "2026-12-29", "2026-12-31"], 3.0),
+               "JAN": frame(["2026-12-31", "2027-01-04"], 9.0)}
+    monkeypatch.setattr(dj, "list_documents", lambda: _docs(
+        (2027, "Data Harian s.d. 4 Januari 2027", "JAN"), (2026, "Data Harian s.d. 31 Desember 2026", "DES"), nov))
+    dj.main()
+    arsip = {y: pd.read_csv(tmp_path / f"kepemilikan_harian_{y}.csv").set_index("date")["total"].to_dict()
+             for y in (2026, 2027)}
+    assert arsip[2026] == {"2026-11-30": 1.0, "2026-12-28": 3.0, "2026-12-29": 3.0, "2026-12-31": 3.0}
+    assert arsip[2027] == {"2027-01-04": 9.0}
+
+    # DJPPR menghapus file Desember dari daftar: riwayat tetap utuh dari arsip 2026.
+    monkeypatch.setattr(dj, "list_documents", lambda: _docs((2027, "Data Harian s.d. 4 Januari 2027", "JAN"), nov))
+    server["JAN"] = frame(["2027-01-04"], 9.0)
+    dj.main()
+    hist = pd.read_csv(tmp_path / "riwayat.csv").set_index("date")
+    assert hist.index.tolist() == ["2026-11-30", "2026-12-28", "2026-12-29", "2026-12-31", "2027-01-04"]
+    assert hist.loc["2026-12-31", "sumber"] == "kepemilikan_harian_2026.csv"
+    assert hist.loc["2027-01-04", "sumber"] == "JAN.pdf"

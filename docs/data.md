@@ -30,7 +30,7 @@ PYTHONPATH=src .venv/bin/python -m pytest -q tests
 | S_2015Q4 | dibuat di `svar.prepare` (`S_YYYYQq`) | ≥2015Q4 | pergeseran level inflasi; **baseline 2026 sejak 2026-10-26**, hanya di persamaan CPIPI (tanggal = estimasi QLR) |
 | VIX | FRED `VIXCLS` (CBOE), harian → rata-rata bulanan oleh FRED (`fq=Monthly&fam=avg`) → `us_vix` | 2000Q1–2026Q3 | rata-rata kuartal, 100·log, **tanpa de-tren** (stasioner). Premi risiko global (2026-10-27, `svar.with_risk`); **tidak di baseline** |
 | BAA10Y | FRED `BAA10Y` (Moody's Baa − UST 10 th, pp), harian → rata-rata bulanan → `us_baa10y` | 2000Q1–2026Q3 | rata-rata kuartal, pp, tanpa de-tren. Proksi pembanding premi risiko kredit global |
-| Yield SUN benchmark 10 th (harian → bulanan) | **DJPPR** "Daftar Kuotasi Harga SBN Seri Benchmark" (kuotasi Dealer Utama; `laut.sbn_benchmark`) → `data/processed/sun_benchmark_harian.csv` (5/10/15/20 th; 7 dan 30 th 2007–2009) dan `sun10y_bulanan.csv` (`yield_avg`, `yield_eom`) | **2007-03-20 s.d. terbaru** (2007-03 – 2026-10) | **Sumber utama premi Indonesia sejak 2026-11-01.** Seri benchmark berganti tiap Januari (2024 FR0100, 2025 FR0103, 2026 FR0108), jadi level bisa melompat di awal tahun. Cek harga→yield: |selisih| p99 0,011 pp; 6 hari 10 th tidak konsisten dibuang dari agregat. Sel rusak dan salah ketik tahun di file sumber: `SEL_RUSAK`, `KOREKSI_TANGGAL`. Pasangan UST: `us_gs10` (rata-rata bulanan), jadi pakai `yield_avg`. Desain: `metode-fase3.md` (2026-11-01). **Format PDF 2026 berubah ke titik desimal** mulai "per 30 Oktober 2026" (sebelumnya koma); sejak 2026-11-04 parser menerima keduanya, dan dokumen kuotasi yang terbaca 0 baris kini error, bukan dilewati diam-diam |
+| Yield SUN benchmark 10 th (harian → bulanan) | **DJPPR** "Daftar Kuotasi Harga SBN Seri Benchmark" (kuotasi Dealer Utama; `laut.sbn_benchmark`) → `data/processed/sun_benchmark_harian.csv` (5/10/15/20 th; 7 dan 30 th 2007–2009) dan `sun10y_bulanan.csv` (`yield_avg`, `yield_eom`) | **2007-03-20 s.d. terbaru** (2007-03 – 2026-12) | **Sumber utama premi Indonesia sejak 2026-11-01.** Seri benchmark berganti tiap Januari (2024 FR0100, 2025 FR0103, 2026 FR0108), jadi level bisa melompat di awal tahun. Cek harga→yield: |selisih| p99 0,011 pp; 6 hari 10 th tidak konsisten dibuang dari agregat. Sel rusak dan salah ketik tahun di file sumber: `SEL_RUSAK`, `KOREKSI_TANGGAL`. Pasangan UST: `us_gs10` (rata-rata bulanan), jadi pakai `yield_avg`. Desain: `metode-fase3.md` (2026-11-01). **Format PDF 2026 berubah ke titik desimal** mulai "per 30 Oktober 2026" (sebelumnya koma); sejak 2026-11-04 parser menerima keduanya, dan dokumen kuotasi yang terbaca 0 baris kini error, bukan dilewati diam-diam. Sejak 2026-12-22 file **dua tahun terbaru** di daftar selalu diunduh ulang, supaya kuotasi akhir Desember tidak terlewat setelah tahun berganti |
 | SUN10Y, SPREAD_ID, SPREAD_ID_REAL (kolom `ch4_levels.csv`, sejak 2026-11-02) | `sun10y_bulanan.csv` (`yield_avg`) − `us_gs10`; varian riil dikurangi (π IHK Indonesia y/y − π IHK AS y/y; `idn_cpi`, `us_cpi` = FRED `CPIAUCSL`) | **2007Q2–2026Q3** | rata-rata kuartal (3 bulan lengkap), pp, **tanpa de-tren**. Nominal: puncak 12,18 (2008Q4), rata-rata 4,87, terendah 2,03 (2025Q4). IHK AS **Okt 2025 tidak pernah terbit** (penutupan pemerintah AS), jadi diisi interpolasi log-linear (`build.US_CPI_GAPS`, hanya bulan itu; error bila sumber kemudian memuatnya). y/y dihitung menurut periode (`build.yoy_pct`). Dipakai `svar.with_premium` (2026-11-02); **tidak di baseline** |
 | EQ_REL, EQ_REL_XT (kolom `ch4_levels.csv`, sejak 2026-11-09) | Yahoo chart API `interval=1mo&range=max`, close bulanan mata uang lokal (indeks harga): ^JKSE, ^KS11, ^TWII, ^KLSE, ^BSESN (`laut.equity` → `data/raw/markets/yahoo_1mo_<nama>.csv`: `month,close`) | **2000Q1–2026Q3** (indeks: IHSG 1990-05–, KLCI 1994-01–, KOSPI 1997-01–, Sensex 1997-07–, TAIEX 1997-08–) | q = rata-rata 3 bulan dari 100·log IHSG − rata-rata sederhana 100·log sebaya (EQ_REL: 4 sebaya; EQ_REL_XT: KLCI dan Sensex saja, kepekaan (b)). **Bertren** (−118 pada 2003Q2, puncak +5,9 pada 2019Q1, −84 pada 2026Q2), jadi di-de-tren di tahap model, bukan di `build`. Bulan berjalan tidak diarsip (Yahoo menambahkan bar "langsung" kedua untuk bulan itu); bar bulanan dipetakan ke bulan memakai `gmtoffset` (tanpa itu semua bulan bergeser satu). Bulan ganda/kosong = error. Cek 2026-11-09: close bulanan IHSG = close harian akhir bulan di arsip harian pada 61 bulan (2021-10 – 2026-10), selisih 0 (F375). Desain: `metode-fase3.md` (2026-11-04); **tidak di baseline** |
 | Yield SBN 10 th (bulanan, OECD) | OECD Data Explorer `OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0` kunci `IDN.M.IRLT.PA.....` → `idn_bond10y` | **2012-01–2024-12 saja** | **Posisi akhir bulan**, bukan rata-rata (cek 2026-11-01: vs akhir bulan DJPPR korelasi 0,999, maks 0,17 pp; vs rata-rata DJPPR maks 0,55 pp), jadi hanya dipakai sebagai cek silang. Semula untuk premi Indonesia (spread − UST 10 th `us_gs10`, FRED `GS10`, 1953-04–2026-09). Belum dipakai di model. Cek sumber 2026-10-30: FRED `IRLTLT01IDM156N` 404 (dihentikan), arsip OECD MEI di DBnomics 2012-01–2023-12, IMF MFS_IR kosong untuk Indonesia. Spread 2012–2024: puncak 7,47 pp (2015-09), taper 2013 3,70 → 5,64 pp (Apr → Agu), terendah 2,10 pp (2023-11). Penurunan 2023–2024 sebagian karena UST naik, bukan premi Indonesia turun |
@@ -118,7 +118,7 @@ Sumber: DJPPR, *Kepemilikan SBN Domestik yang Dapat Diperdagangkan* (`src/laut/d
 |---------|------|---------|
 | 2014–2015 | Excel workbook 2007–2015 (lembar `2014`, `Jan`–`Des`) | hanya total SBN per kelompok (`sun`/`sbsn` kosong) |
 | 2016–2024 | Excel per tahun, satu lembar per bulan | SUN/SBSN/TOTAL per tanggal |
-| 2025–2026 | PDF per bulan (bulan berjalan diperbarui) | SUN/SBSN/TOTAL; dibulatkan 0,01 T |
+| 2025+ | PDF per bulan (bulan berjalan diperbarui) | SUN/SBSN/TOTAL; dibulatkan 0,01 T |
 
 **Bulan yang hilang dari daftar DJPPR (2026-11-04).** Saat membuka file November ("s.d. 2 November 2026", isinya 2/11
 saja), DJPPR menghapus file Oktober (s.d. 30/10) dari daftar dokumen; bulan-bulan sebelumnya tetap terdaftar. Riwayat
@@ -127,6 +127,12 @@ tanggal yang tidak dimuat dokumen terdaftar dari arsip `data/raw/djppr/kepemilik
 PDF bulan berjalan yang pernah diunduh), dengan `sumber = kepemilikan_harian_2026.csv`, dan mencetak `[CATATAN]`.
 Dokumen terdaftar tetap diutamakan. Dicek: 46.627 baris versi tercatat identik nilainya. Bila DJPPR menerbitkan file
 final Oktober, tanggal itu otomatis kembali bersumber dari file tersebut.
+
+**Pergantian tahun (2026-12-22).** Dokumen terbaru dipilih dari tanggal di deskripsinya ("Data Harian s.d. ..."), bukan
+dari "2026" di judul. Setiap run mengunduh ulang **dua** dokumen terbaru, supaya isi final Desember tidak terlewat saat file
+Januari muncul. Arsip dipisah per tahun data: `kepemilikan_harian_<tahun>.csv` (file 2026 tidak berubah nama atau format).
+Kolom tanggal di luar tahun judul dokumen tidak masuk arsip. Deskripsi tanpa tanggal, atau yang tahunnya berbeda dari judul,
+menghentikan run dengan error: periksa daftar DJPPR dulu.
 
 **Kelompok** (`kelompok`): `total` = `bank` + `institusi_negara` + `non_bank`; `bank` = `bank_konvensional` +
 `bank_syariah` (2016+); `non_bank` = `reksadana` + asuransi/dapen + `non_residen` + `individu` + `lain_lain`
@@ -158,6 +164,13 @@ dikoreksi menjadi 2022-12-30 (`KOREKSI_TANGGAL`); sel SUN/SBSN kosong = 0. Forma
 jatuh tempo dan penerbitan/lelang mengubah posisi. Δ `non_residen` terbesar (2019-04-15 −15,3 T; 2022-05-17 −21,0 T)
 diduga bertepatan dengan jatuh tempo seri FR (belum diverifikasi). Untuk event study, kendalikan kalender jatuh tempo
 atau pakai porsi asing (`non_residen`/`total`).
+
+## Hari bursa untuk cek PHEI basi (`laut.markets`)
+
+Peringatan `[BASI]` membandingkan tanggal valuasi PHEI dengan hari bursa terakhir di arsip, yaitu IHSG ∪ JISDOR. JISDOR
+ikut dipakai karena bar Yahoo bisa telat. Pengecualian sejak 2026-12-22: **31 Desember** hanya dihitung bila IHSG juga punya
+harga hari itu, karena BI menerbitkan JISDOR saat bursa tutup. Sejak 2021-10-27, hari yang punya JISDOR tanpa IHSG hanya
+31/12/2021, 31/12/2024, dan 31/12/2025.
 
 ## Hotspot karhutla NASA FIRMS (`data/processed/firms_hotspot_*.csv`, vintage 2026-10-22)
 

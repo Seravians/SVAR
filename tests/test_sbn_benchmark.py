@@ -129,6 +129,26 @@ def test_build_rejects_quote_without_rows(monkeypatch, tmp_path):
         sb.build(docs, refresh_current=False)
 
 
+@pytest.mark.parametrize("tahun, expected", [
+    ((2027, 2026, 2025), {"2027", "2026"}),     # file 2027 sudah ada: isi final 2026 tetap diambil
+    ((2026, 2025, 2024), {"2026", "2025"}),     # awal Januari, file 2027 belum ada
+])
+def test_build_refreshes_two_newest_years(monkeypatch, tmp_path, tahun, expected):
+    diunduh = set()
+    monkeypatch.setattr(sb.djppr, "download", lambda url: diunduh.add(url) or tmp_path / f"{url}.pdf")
+    monkeypatch.setattr(sb.djppr, "fetch", lambda url: tmp_path / f"{url}.pdf")
+    monkeypatch.setattr(sb, "parse_file", lambda path: _rows([f"{path.stem[:4]}-01-05"], [7.0]))
+    judul = [f"Daftar Kuotasi Harga SUN Seri Benchmark {y}" for y in tahun]
+    docs = pd.DataFrame({
+        "judul": ["Daftar Kuotasi Harga SBSN Seri Benchmark 2028", *judul,
+                  "Daftar Kuotasi Harga Seri Benchmark 2010 - 2015 (Format Ms. Excel)"],
+        "deskripsi": "", "url": ["SBSN", *map(str, tahun), "2010-2015"]})
+    assert len(sb.build(docs)) == 4 and diunduh == expected
+    diunduh.clear()
+    sb.build(docs, refresh_current=False)
+    assert not diunduh
+
+
 def test_parse_layout_text_rejects_collision():
     bad = PAGE1.splitlines()[:5] + ["  2-Jan-25     6,82%  6,90%"]  # dua yield di bawah header 5Y
     with pytest.raises(ValueError, match="Dua yield"):

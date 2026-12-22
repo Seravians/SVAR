@@ -289,11 +289,14 @@ def compare_oecd(m: pd.DataFrame, path: Path = OECD_CSV) -> dict | None:
 
 
 def build(docs: pd.DataFrame, refresh_current: bool = True) -> pd.DataFrame:
-    """Unduh (cache per GUID) dan parse semua dokumen kuotasi SUN. Dokumen tahun berjalan selalu diunduh ulang."""
-    this_year = str(datetime.now().year)
+    """Unduh (cache per GUID) dan parse semua dokumen kuotasi SUN. Dokumen dua tahun terbaru di daftar selalu diunduh
+    ulang: file diganti mingguan, jadi kuotasi akhir Desember bisa baru terbit setelah tahun berganti."""
+    docs = docs[docs["judul"].map(is_sun_quote)]
+    tahun = docs["judul"].map(lambda j: djppr.tahun_judul(j)[1])
+    terbaru = sorted(set(tahun))[-2:]
     parts = []
-    for _, doc in docs[docs["judul"].map(is_sun_quote)].iterrows():
-        current = refresh_current and this_year in doc["judul"]
+    for i, doc in docs.iterrows():
+        current = refresh_current and tahun[i] in terbaru
         path = djppr.download(doc["url"]) if current else djppr.fetch(doc["url"])
         df = parse_file(path)
         if df.empty:

@@ -4,14 +4,14 @@ Halaman: https://djppr.kemenkeu.go.id/kepemilikansbndomestikyangdapatdiperdagang
 API konten: GET https://api-djppr.kemenkeu.go.id/web/api/v1/page?url=<path> -> Data.PageContentLive (JSON string)
 berisi entri {"@judul", "@deskripsi", "@link"}; @link = .../web/api/v1/media/<GUID>.
 Cakupan: 2003–2013 bulanan (tidak diparse); harian 2014–2024 (Excel, satu lembar per bulan; 2014–2015 di workbook
-2007–2015) dan 2025–2026 (PDF per bulan, bulan berjalan diperbarui).
+2007–2015) dan 2025+ (PDF per bulan, bulan berjalan diperbarui).
 Angka dalam triliun Rupiah, nilai nominal, jadi perubahan harian ≈ arus beli/jual, bukan efek harga.
 2014–2015 hanya total SBN per kelompok (sun/sbsn kosong) dan rincian kelompoknya berbeda: lihat docs/data.md.
 
 Keluaran:
   data/raw/djppr/daftar_dokumen.csv            judul,deskripsi,url,fetched_utc
   data/raw/djppr/files/<GUID>.pdf|.xlsx        file mentah
-  data/raw/djppr/kepemilikan_harian_2026.csv   date,kelompok,sun,sbsn,total          (arsip PDF terbaru)
+  data/raw/djppr/kepemilikan_harian_<tahun>.csv  date,kelompok,sun,sbsn,total        (arsip dokumen terbaru, sejak 2026)
   data/processed/sbn_kepemilikan_harian.csv    date,kelompok,sun,sbsn,total,sumber   (2014–terakhir)
 Butuh `pdftotext` (poppler-utils).
 
@@ -28,12 +28,12 @@ from pathlib import Path
 import openpyxl
 import pandas as pd
 
-from laut.markets import merge_csv
+from laut.markets import BULAN, merge_csv
 from laut.sources import RAW, ROOT, _get, _get_bytes
 
 OUT = RAW / "djppr"
 HISTORY = ROOT / "data" / "processed" / "sbn_kepemilikan_harian.csv"
-ARSIP = OUT / "kepemilikan_harian_2026.csv"  # gabungan setiap PDF terbaru yang pernah diunduh (merge_csv)
+ARSIP = "kepemilikan_harian_{}.csv"  # per tahun data: gabungan setiap dokumen terbaru yang pernah diunduh (merge_csv)
 PAGE = "https://api-djppr.kemenkeu.go.id/web/api/v1/page?url=kepemilikansbndomestikyangdapatdiperdagangkan"
 
 # (pola awal label ternormalisasi, kelompok), dicek berurutan. Label Excel/PDF 2016+ dan Excel 2014–2015
@@ -75,6 +75,8 @@ NUM_RE = re.compile(r"\(?-?\d[\d.,]*[.,]\d{2}\)?(?!\d)|(?<!\S)-(?!\S)")
 LABEL_RE = re.compile(r"\s*((?:-\s)?[A-Za-z(][^\d]*?)(?=\s{2,}|$)")  # label kiri, berakhir di ≥2 spasi
 TAIL_RE = re.compile(r"(?:-\s)?\(?[A-Za-z]")  # label cermin (Inggris) di sisi kanan halaman terakhir
 SECTION_B = re.compile(r"\bB\. (Dalam|In) ")
+DESKRIPSI_RE = re.compile(r"(?:(\d{1,2}) )?\b([A-Z][a-z]{2,8})\s*,?\s*(20\d\d)\b")  # "30 Des 2020", "31 Des , 2019"
+BULAN3 = {nama[:3]: n for nama, n in BULAN.items()}
 
 
 def list_documents(page: str = PAGE) -> pd.DataFrame:
@@ -224,6 +226,57 @@ def fetch(url: str) -> Path:
     return cached[0] if cached else download(url)
 
 
+def tahun_judul(judul: str) -> tuple[int, int]:
+    """Tahun pertama dan terakhir di judul dokumen ("... 2007 - 2015" → (2007, 2015))."""
+    years = [int(y) for y in re.findall(r"20\d\d", judul)]
+    return min(years), max(years)
+
+
+def doc_date(doc: pd.Series) -> str:
+    """Tanggal data terakhir menurut deskripsi ("Data Harian s.d. 4 November 2026" → 2026-11-04). Tanpa hari
+    ("Data Harian April 2025") = akhir bulan. Tak terbaca, atau di luar tahun judulnya (salah ketik tahun, rawan tiap
+    Januari), = error: kalau dibiarkan, dokumen terbaru tidak dikenali dan arsip diam-diam berhenti diperbarui."""
+    found = []
+    for day, bulan, year in DESKRIPSI_RE.findall(doc["deskripsi"]):
+        if month := BULAN3.get(bulan[:3].lower()):
+            end = pd.Timestamp(int(year), month, 1) + pd.offsets.MonthEnd(0)
+            found.append(f"{year}-{month:02d}-{int(day):02d}" if day else end.strftime("%Y-%m-%d"))
+    first, last = tahun_judul(doc["judul"])
+    if not found or not first <= int(max(found)[:4]) <= last:
+        raise ValueError("Tanggal deskripsi tak terbaca atau di luar tahun judul: "
+                         f"{doc['judul']!r}, {doc['deskripsi']!r}")
+    return max(found)
+
+
+def newest(docs: pd.DataFrame, n: int = 2) -> pd.DataFrame:
+    """`n` dokumen harian terbaru menurut `doc_date`, terbaru dulu (kolom tambahan `sampai`)."""
+    harian = docs[docs["deskripsi"].str.contains("harian", case=False)]
+    return harian.assign(sampai=harian.apply(doc_date, axis=1)).sort_values(
+        "sampai", ascending=False, kind="stable").head(n)
+
+
+def parse_doc(doc: pd.Series, path: Path) -> pd.DataFrame:
+    """Isi satu dokumen tanpa salinan identik, tanggal terkoreksi; `luar` = tanggal di luar tahun pada judulnya."""
+    df = parse_file(path).drop_duplicates()
+    df["date"] = df["date"].replace(KOREKSI_TANGGAL.get(path.stem, {}))
+    df["luar"] = ~df["date"].str[:4].astype(int).between(*tahun_judul(doc["judul"]))
+    return df
+
+
+def update_archive(docs: pd.DataFrame) -> pd.DataFrame:
+    """Unduh ulang dua dokumen terbaru, gabungkan ke arsip tahunnya, dan kembalikan isi semua arsip.
+
+    Dua, bukan satu: isi final suatu bulan bisa terlewat bila file bulan berikutnya sudah muncul sebelum run berikutnya
+    (mis. Desember setelah file Januari ada). Yang lebih lama digabung dulu supaya dokumen terbaru yang menang."""
+    for _, doc in newest(docs).iloc[::-1].iterrows():
+        df = parse_doc(doc, download(doc["url"]))
+        df = df[~df["luar"]].drop(columns="luar")
+        for year, part in df.groupby(df["date"].str[:4]):
+            merge_csv(OUT / ARSIP.format(year), part, ["date", "kelompok"])
+    return pd.concat([pd.read_csv(p, dtype={"date": str}) for p in sorted(OUT.glob(ARSIP.format("*")))],
+                     ignore_index=True)
+
+
 def build_history(docs: pd.DataFrame, arsip: pd.DataFrame | None = None) -> pd.DataFrame:
     """Seri harian 2014–terakhir dari semua dokumen harian di daftar (Excel 2014–2024, PDF 2025+).
 
@@ -231,19 +284,15 @@ def build_history(docs: pd.DataFrame, arsip: pd.DataFrame | None = None) -> pd.D
     kolom pembanding di luar tahun dokumen (2015-12-31 di lembar JAN 2016). Salinan identik dibuang; kolom luar
     tahun dibuang hanya bila tanggalnya ada di dokumen tahunnya sendiri. Sisa tanggal ganda = error.
 
-    `arsip` (isi `kepemilikan_harian_2026.csv`) mengisi tanggal yang tidak dimuat dokumen terdaftar mana pun, dengan
-    `sumber` = nama file arsip. Kasus nyata 2026-11-04: DJPPR membuka file November (hanya 2/11) dan menghapus file
+    `arsip` (isi `kepemilikan_harian_<tahun>.csv`) mengisi tanggal yang tidak dimuat dokumen terdaftar mana pun, dengan
+    `sumber` = nama file arsip tahunnya. Kasus nyata 2026-11-04: DJPPR membuka file November (hanya 2/11) dan menghapus file
     Oktober (s.d. 30/10) dari daftar, sehingga tanpa arsip seluruh Oktober hilang dari riwayat. Dokumen terdaftar
     tetap diutamakan; begitu file Oktober terdaftar lagi, arsip tidak dipakai untuk tanggal itu.
     """
     parts = []
     for _, doc in docs[docs["deskripsi"].str.contains("harian", case=False)].iterrows():
         path = fetch(doc["url"])
-        df = parse_file(path).drop_duplicates()
-        df["date"] = df["date"].replace(KOREKSI_TANGGAL.get(path.stem, {}))
-        years = [int(y) for y in re.findall(r"20\d\d", doc["judul"])]
-        df["luar"] = ~df["date"].str[:4].astype(int).between(min(years), max(years))
-        parts.append(df.assign(sumber=path.name))
+        parts.append(parse_doc(doc, path).assign(sumber=path.name))
     df = pd.concat(parts, ignore_index=True)
     orphan = set(df.loc[df.luar, "date"]) - set(df.loc[~df.luar, "date"])
     if orphan:
@@ -254,7 +303,7 @@ def build_history(docs: pd.DataFrame, arsip: pd.DataFrame | None = None) -> pd.D
         raise ValueError(f"Tanggal ganda dengan nilai berbeda: {sorted(dup['date'].unique())[:5]}")
     if arsip is not None:
         extra = arsip[~arsip["date"].isin(df["date"])][["date", "kelompok", "sun", "sbsn", "total"]]
-        df = pd.concat([df, extra.assign(sumber=ARSIP.name)], ignore_index=True)
+        df = pd.concat([df, extra.assign(sumber=extra["date"].str[:4].map(ARSIP.format))], ignore_index=True)
     num = ["sun", "sbsn", "total"]
     df[num] = df[num].astype(float).round(6)  # Excel menyimpan s.d. Rp1 juta; buang sisa floating point
     return df.sort_values(["date", "kelompok"], ignore_index=True)
@@ -264,17 +313,15 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     docs = list_documents()
     docs.to_csv(OUT / "daftar_dokumen.csv", index=False)
-    print(f"[OK] daftar dokumen: {len(docs)} entri; terbaru: {docs.iloc[0]['judul']} — {docs.iloc[0]['deskripsi']}")
-    pdfs_2026 = docs[docs["judul"].str.contains("2026")]
-    path = download(pdfs_2026.iloc[0]["url"])  # bulan berjalan: selalu unduh ulang
-    df = merge_csv(ARSIP, parse_file(path), ["date", "kelompok"])
+    print(f"[OK] daftar dokumen: {len(docs)} entri; dua terbaru: {' | '.join(newest(docs)['deskripsi'])}")
+    df = update_archive(docs)
     nr = df[df.kelompok == "non_residen"].set_index("date")["total"].astype(float)
     print(f"[OK] non-residen s.d. {nr.index[-1]}: Rp{nr.iloc[-1]:.2f} T (Δ harian {nr.diff().iloc[-1]:+.2f} T)")
     hist = build_history(docs, arsip=df)
-    dari_arsip = sorted(hist.loc[hist.sumber == ARSIP.name, "date"].unique())
+    dari_arsip = sorted(hist.loc[hist.sumber.str.startswith("kepemilikan_harian_"), "date"].unique())
     if dari_arsip:
         print(f"[CATATAN] {len(dari_arsip)} hari ({dari_arsip[0]} s.d. {dari_arsip[-1]}) tidak dimuat dokumen "
-              f"terdaftar; diambil dari arsip {ARSIP.name}")
+              f"terdaftar; diambil dari arsip {ARSIP.format('<tahun>')}")
     HISTORY.parent.mkdir(parents=True, exist_ok=True)
     hist.to_csv(HISTORY, index=False)
     gaps = identity_gaps(hist).abs().max().round(3).to_dict()

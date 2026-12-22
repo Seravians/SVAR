@@ -192,9 +192,12 @@ def expected_phei_date(trading_days: Iterable[str], now: datetime) -> str | None
 
 def trading_days() -> set[str]:
     """Hari bursa menurut arsip: IHSG ∪ JISDOR. Bar Yahoo bisa telat (3/11 belum ada pada 4/11 06.45), JISDOR tidak.
-    Sebaliknya JISDOR terbit pada 31/12/2025 saat bursa tutup; hari seperti itu paling banyak memicu satu peringatan palsu."""
-    paths = [OUT / "yahoo_ihsg.csv", OUT / "bi_jisdor.csv"]
-    return {d for p in paths if p.exists() for d in pd.read_csv(p, usecols=["date"], dtype=str)["date"]}
+    Kecuali 31 Desember, yang hanya dihitung bila IHSG punya bar: BI menerbitkan JISDOR saat bursa tutup. Sejak
+    27/10/2021 hari ber-JISDOR tanpa IHSG hanya 31/12/2021, 31/12/2024, dan 31/12/2025."""
+    def dates(name: str) -> set[str]:
+        path = OUT / name
+        return set(pd.read_csv(path, usecols=["date"], dtype=str)["date"]) if path.exists() else set()
+    return dates("yahoo_ihsg.csv") | {d for d in dates("bi_jisdor.csv") if not d.endswith("-12-31")}
 
 
 def main(now: datetime | None = None) -> int:
