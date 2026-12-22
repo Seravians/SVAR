@@ -26,8 +26,31 @@ def test_event_day_is_first_session_after_gmt_announcement_date():
 def test_jakarta_factors_use_previous_and_same_us_session():
     us = pd.Series([1.0, 2.0, 3.0], pd.DatetimeIndex(["2026-10-14", "2026-10-15", "2026-10-19"]), name="EEM")
     f = event.jakarta_factors(us, pd.DatetimeIndex(["2026-10-15", "2026-10-16", "2026-10-19"]))
-    assert f["EEM_prev"].tolist() == [1.0, 2.0, 2.0]   # 16/10: sesi AS 15/10; 19/10: AS libur 16/10 → tetap 15/10
+    assert f["EEM_prev"].tolist() == [1.0, 2.0, 0.0]   # 19/10: AS libur 16/10 → tidak ada sesi baru, 15/10 tidak diulang
     assert f["EEM_same"].tolist() == [2.0, 0.0, 3.0]
+
+
+def test_jakarta_factors_accumulate_us_sessions_while_jakarta_is_closed():
+    us = pd.Series([1.0, 2.0, 4.0, 8.0, 16.0], pd.bdate_range("2026-10-12", "2026-10-16"), name="EEM")
+    f = event.jakarta_factors(us, pd.DatetimeIndex(["2026-10-13", "2026-10-16"]))   # Jakarta libur 14–15/10
+    assert f["EEM_prev"].tolist() == [1.0, 2.0 + 4.0 + 8.0]   # return 13→16/10 memuat sesi AS 13, 14, dan 15/10
+    assert f["EEM_same"].tolist() == [2.0, 16.0]
+
+
+def test_jakarta_factors_count_every_us_session_once_across_holidays():
+    rng = np.random.default_rng(3)
+    days = pd.bdate_range("2025-01-01", "2025-12-31")
+    us = pd.Series(rng.normal(size=len(days)), days, name="EEM")[rng.random(len(days)) > 0.05]
+    jkt = days[5:][rng.random(len(days) - 5) > 0.08]          # mulai setelah ada sesi AS sebelumnya
+    f = event.jakarta_factors(us, jkt)
+    first = us.index.searchsorted(jkt[0]) - 1                 # hari Jakarta pertama: hanya sesi AS terakhir sebelumnya
+    assert np.isclose(f["EEM_prev"].sum(), us.iloc[first:us.index.searchsorted(jkt[-1])].sum())
+
+
+def test_jakarta_factors_are_missing_before_the_first_us_session():
+    us = pd.Series([1.0, 2.0], pd.DatetimeIndex(["2026-10-14", "2026-10-15"]), name="EEM")
+    f = event.jakarta_factors(us, pd.DatetimeIndex(["2026-10-13", "2026-10-14", "2026-10-15"]))
+    assert f["EEM_prev"].isna().tolist() == [True, True, False] and f["EEM_prev"].iloc[2] == 1.0
 
 
 def test_market_model_recovers_beta_and_injected_abnormal_return():

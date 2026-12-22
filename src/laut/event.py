@@ -3,8 +3,8 @@
 Return harian total (Yahoo `adjclose`, dividen ETF ikut dihitung) dari EIDO (iShares MSCI Indonesia, USD) terhadap
 EEM (MSCI EM, bobot Indonesia ≤ 1,2%) dan ACWI. Keempat pengumuman keluar setelah penutupan Jakarta dan NYSE, jadi
 hari 0 = hari bursa pertama sesudah tanggal GMT pengumuman (sama untuk kedua bursa). IHSG (rupiah, kalender Jakarta)
-memakai model pasar Dimson: EEM sesi AS terakhir sebelum hari Jakarta itu (sudah diketahui saat Jakarta buka) dan sesi
-AS pada tanggal yang sama (sesudah Jakarta tutup).
+memakai model pasar Dimson: EEM sesi AS sejak hari bursa Jakarta sebelumnya (sudah diketahui saat Jakarta buka; libur
+di salah satu bursa ditangani `jakarta_factors`) dan sesi AS pada tanggal yang sama (sesudah Jakarta tutup).
 
 Model pasar ditaksir di jendela bersih ESTIMATION (sebelum konsultasi free float MSCI akhir Okt 2025). Jendela 2026
 memuat drift idiosinkratik Indonesia (EIDO −44% YTD per 20/10) yang akan terserap ke α. Pembanding: return disesuaikan
@@ -131,10 +131,16 @@ def fx_basket(ret: dict[str, pd.Series], exclude: str | None = None) -> pd.Serie
 
 
 def jakarta_factors(us: pd.Series, jkt_index: pd.DatetimeIndex) -> pd.DataFrame:
-    """Return AS di kalender Jakarta: `_prev` = sesi AS terakhir sebelum tanggal itu, `_same` = sesi AS tanggal itu
-    (0 bila AS libur; informasinya lalu masuk `_prev` hari Jakarta berikutnya)."""
-    pos = us.index.searchsorted(jkt_index, side="left") - 1
-    prev = pd.Series(np.where(pos >= 0, us.to_numpy()[np.clip(pos, 0, None)], np.nan), index=jkt_index)
+    """Return AS di kalender Jakarta. `_prev` = jumlah sesi AS sejak hari bursa Jakarta sebelumnya (inklusif, karena sesi
+    itu berlangsung setelah Jakarta tutup) sampai sebelum tanggal itu; `_same` = sesi AS tanggal itu (0 bila AS libur).
+
+    Di hari biasa `_prev` = satu sesi AS terakhir. Setelah AS libur `_prev` = 0 (tidak ada sesi baru, jadi sesi lama tidak
+    dihitung dua kali), dan setelah Jakarta libur semua sesi AS selama libur dijumlahkan, sama dengan rentang return
+    Jakarta. Hari Jakarta pertama tidak punya pendahulu: dipakai satu sesi AS terakhir. NaN sebelum data AS mulai."""
+    cum = np.concatenate([[0.0], us.cumsum().to_numpy()])
+    n = us.index.searchsorted(jkt_index, side="left")                 # jumlah sesi AS sebelum tiap tanggal Jakarta
+    start = np.concatenate([np.clip(n[:1] - 1, 0, None), n[:-1]])
+    prev = pd.Series(np.where(n > 0, cum[n] - cum[start], np.nan), index=jkt_index)
     same = us.reindex(jkt_index).fillna(0.0)
     return pd.DataFrame({f"{us.name}_prev": prev, f"{us.name}_same": same})
 
