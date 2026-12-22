@@ -13,12 +13,12 @@ OnFailure=laut-markets-alert.service
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/Documents/Publications/Laut-Bercerita
+WorkingDirectory=%h/Documents/SVAR
 Environment=PYTHONPATH=src PYTHONUNBUFFERED=1
 # Slot yang menyusul saat laptop bangun jalan sebelum Wi-Fi tersambung (6/11: ConnectionError, baru pulih 30 menit kemudian).
 # Awalan "-": bila jaringan tetap tidak ada, laut.markets tetap jalan dan melaporkan kegagalannya sendiri.
 ExecStartPre=-/usr/bin/nm-online -q --timeout=120
-ExecStart=%h/Documents/Publications/Laut-Bercerita/.venv/bin/python -m laut.markets
+ExecStart=%h/Documents/SVAR/.venv/bin/python -m laut.markets
 Restart=on-failure
 RestartMode=direct
 RestartSec=30min
