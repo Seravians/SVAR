@@ -65,7 +65,7 @@ def test_irf_impact_is_lower_triangular_and_scaled(sim):
 
 @pytest.fixture(scope="module")
 def real():
-    lv = svar.load_levels()
+    lv = svar.load_replication_levels()
     return {name: svar.fit(svar.prepare(lv, **kw)) for name, kw in svar.VARIANTS.items()}
 
 
@@ -80,6 +80,17 @@ def test_baseline_regressors_match_lampiran41(real):
     ours = real["rupiah"].coef_table()
     assert set(zip(tk.persamaan, tk.regresor, tk.lag)) == set(zip(ours.persamaan, ours.regresor, ours.lag))
     assert len(ours) == 123
+
+
+def test_replication_data_is_frozen_october_vintage():
+    import json
+    from laut import build
+    lv = svar.load_replication_levels()
+    pd.testing.assert_frame_equal(build.build_ch4(build.REPL_RAW, extensions=False), lv, atol=1e-6, check_names=False,
+                                  check_freq=False, check_dtype=False)
+    fetched = [v["fetched_utc"] for v in json.loads((build.REPL_RAW / "manifest.json").read_text()).values()]
+    assert max(fetched) < "2026-11-03"                              # replikasi tidak boleh ikut data terbaru
+    assert svar.load_levels().loc["2026Q3", CH4_VARS].notna().all() and lv.loc["2026Q3", "RGDPSA"] != lv.loc["2026Q3", "RGDPSA"]
 
 
 def test_non_recursive_spec_rejected():
@@ -124,16 +135,16 @@ def test_exclusion_spec_matches_tables_and_is_recursive():
 
 def test_extended_sample_is_stable_with_covid_dummies():
     lv = svar.load_levels()
-    d = svar.prepare(lv, rate="policy", trend_sample=("2000Q1", "2026Q2"), dummies=svar.EXT_DUMMIES)
-    f = svar.fit(d, svar.extended_spec(), ("2000Q4", "2026Q2"))
-    assert len(f.index) == 103
+    d = svar.prepare(lv, rate="policy", trend_sample=("2000Q1", svar.BRIDGE_END), dummies=svar.EXT_DUMMIES)
+    f = svar.fit(d, svar.extended_spec(), ("2000Q4", svar.BRIDGE_END))
+    assert len(f.index) == 104
     assert set(svar.COVID) <= set(f.dummy_names)
     assert svar.companion_max_modulus(f) < 1
     assert (f.residuals().loc["2020Q2"].abs() < 1e-8).all()          # dummy impuls menyerap 2020Q2 sepenuhnya
 
 
 def test_amodel_recursive_pattern_is_just_identified_and_matches_cholesky():
-    lv = svar.load_levels()
+    lv = svar.load_replication_levels()
     d = svar.prepare(lv, wgdp="rupiah")
     m = svar.fit_amodel(d, {eq: CH4_VARS[:i] for i, eq in enumerate(CH4_VARS)})
     assert m.df == 0 and abs(m.lr) < 1e-4
@@ -157,7 +168,7 @@ def test_dissertation_dumcomm_is_not_a_2008q4_impulse():
     row = lambda eq, d: tk[(tk.persamaan == eq) & (tk.regresor == d)].iloc[0]
     assert row("CPIPI", "D_2005Q4").se / see["CPIPI"] >= 1
     assert row("COMM", "D_2008Q4").se / see["COMM"] < 0.9
-    t = svar.dumcomm_sensitivity(svar.load_levels()).set_index("jendela")
+    t = svar.dumcomm_sensitivity(svar.load_replication_levels()).set_index("jendela")
     assert t.loc["teks: impuls 2008Q4", "se_per_see"] >= 1 and t.loc["teks: impuls 2008Q4", "koef"] < 0
     proxy = t.loc["RATS-proksi 2008Q1–Q2"]
     assert proxy.koef > 10 and proxy.t > 2 and proxy.se_per_see < 1
@@ -172,7 +183,7 @@ def base2026():
 
 def test_historical_decomposition_from_recent_base_sums_to_gap(base2026):
     gap, contrib = svar.historical_decomposition(base2026, "2024Q1")
-    assert gap.index[0] == pd.Period("2024Q1") and len(gap) == 10
+    assert gap.index[0] == pd.Period("2024Q1") and len(gap) == 11
     assert np.allclose(contrib.sum(axis=2), gap.to_numpy(), atol=1e-8)
     full_gap, _ = svar.historical_decomposition(base2026)
     assert len(full_gap) == len(base2026.index)
@@ -209,12 +220,12 @@ def test_stability_tests_cover_breaks_and_skip_out_of_sample(stability):
     full = eq[eq.sampel == "penuh"]
     assert set(full.patahan) == set(svar.BREAKS) and len(full) == len(svar.BREAKS) * len(CH4_VARS)
     assert set(eq[eq.sampel == "pra-COVID"].patahan) == {"2005Q3", "2016Q3"}
-    # subsampel pendek (9 obs pra-2005Q3, 2 obs 2026) hanya bisa diuji prediktif, kecuali persamaan WRGDPSA (k kecil)
+    # subsampel pendek (9 obs pra-2005Q3, 3 obs 2026) hanya bisa diuji prediktif, kecuali persamaan WRGDPSA (k kecil)
     short = full[full.patahan.isin(["2005Q3", "2026Q1"]) & (full.persamaan != "WRGDPSA")]
     assert short.chow_p.isna().all()
     assert full.pred_p.notna().all() and full.pred_p.between(0, 1).all()
     s = system.set_index(["sampel", "patahan", "uji", "blok"])
-    assert s.loc[("penuh", "2026Q1", "pred", "semua"), "df"] == 2 * len(CH4_VARS)
+    assert s.loc[("penuh", "2026Q1", "pred", "semua"), "df"] == 3 * len(CH4_VARS)
     assert set(cusum.persamaan) == set(CH4_VARS)
 
 
@@ -231,10 +242,12 @@ def test_covid_gap_removes_hamilton_echo_and_spurious_2020_break():
     assert svar.BASELINE_2026["trend_gap"] == svar.COVID_GAP
     plain, gap = t.loc["tanpa gap"], t.loc["gap 2020Q1–Q4"]
     assert plain.z_RGDPSA_2022Q2 > 4 and abs(gap.z_RGDPSA_2022Q2) < 2         # gema 2020Q2 → 2022Q2 hilang
-    assert plain.p_domestik_2020Q1_pred < 0.01 < 0.1 < gap.p_domestik_2020Q1_pred
-    # tanda transmisi moneter sesuai teori di semua jendela gap (kepekaan)
-    assert (t["IRATE→RGNESA"] < 0).all() and (t["IRATE→RGDPSA"] < 0).all()
-    assert (t["IRATE→CPIPI"] < 0).all() and (t["IRATE→EXRATE"] > 0).all()
+    assert plain.p_domestik_2020Q1_pred < 0.05 < 0.1 < gap.p_domestik_2020Q1_pred     # vintage Okt: < 0,01
+    # tanda transmisi moneter sesuai teori di semua jendela gap (kepekaan). Sejak vintage 2026-12-22 tidak lagi tanpa gap:
+    # IRATE→PDB menjadi positif, jadi gap kini diperlukan juga untuk tanda ini
+    g = t.drop("tanpa gap")
+    assert (g["IRATE→RGNESA"] < 0).all() and (g["IRATE→RGDPSA"] < 0).all() and plain["IRATE→RGDPSA"] > 0
+    assert (g["IRATE→CPIPI"] < 0).all() and (g["IRATE→EXRATE"] > 0).all()
     assert (t.maks_modulus < 1).all()
 
 
@@ -337,7 +350,8 @@ def test_global_risk_explains_gfc_but_not_2024_2026_real_depreciation(risk):
         r = risk.loc[(trend, "VIX", "REER (UIP)")]
         assert r["risiko→EXRATE"] < 0 and r["h_risiko→EXRATE"] <= 1                 # risk-off → depresiasi riil
         assert r.REER_risiko_2008Q4 < -0.25 * abs(r.REER_galat_2008Q4)               # GFC: ≥ ¼ galat REER
-        assert abs(r.REER_risiko) < 0.1 * abs(r.REER_galat) and r.REER_sendiri / r.REER_galat > 0.6   # 2024–26
+        # 2024–26: VIX mendorong apresiasi, berlawanan dengan galat (vintage Okt: < 10% galat, kini s.d. 16% di HP)
+        assert r.REER_risiko > 0 > r.REER_galat and r.REER_sendiri / r.REER_galat > 0.6
         s = risk.loc[(trend, "VIX", "semua domestik")]
         assert s["IRATE→EXRATE"] > 0 and s["IRATE→CPIPI"] < 0                       # puzzle hilang di 3 de-tren
         assert risk.loc[(trend, "VIX", "REER + BI rate"), "p_F_REER"] == r.p_F_REER  # persamaan REER sama
@@ -377,13 +391,14 @@ def energy():
     return svar.energy_runs(svar.load_levels()).set_index(["de_tren", "varian"])
 
 
-def test_oil_contributes_to_2024_2026_real_depreciation_but_fails_a_priori_rule(energy):
+def test_oil_contribution_to_2024_2026_real_depreciation_not_robust_and_fails_a_priori_rule(energy):
     base = svar.indicator_values(svar.baseline_2026(svar.load_levels()))
     b = energy.loc[("hamilton", "COMM agregat")]
     assert np.isclose(b["IRATE→EXRATE"], base[("IRATE", "EXRATE")]) and np.isnan(b.REER_energi)
     for split in svar.ENERGY_SPLITS:
         e = energy.xs(split, level="varian")
-        assert (e.REER_OIL < 0).all() and (e.REER_galat < 0).all()     # harga minyak 2024–25 → depresiasi riil
+        # minyak → depresiasi riil hanya di Hamilton dan HP; di tren patah tandanya berbalik (vintage Okt: ketiganya < 0)
+        assert (e.REER_OIL[["hamilton", "hp"]] < 0).all() and e.REER_OIL["kinked"] > 0 and (e.REER_galat < 0).all()
         assert (e["OIL→EXRATE"] > 0).all()                              # minyak naik → apresiasi riil (bukan importir)
         assert (e["p_F_OIL@EXRATE"] > 0.1).all()                        # tidak langsung lewat persamaan REER
         assert not e.energi_lolos.all()                                 # aturan a priori: gagal di ≥ 1 de-tren
@@ -413,7 +428,7 @@ def test_with_premium_orders_spread_before_reer_and_leaves_external_block_identi
     spec = svar.drop_idle_dummies(svar.with_premium(svar.baseline_spec_2026()), d, sample)
     assert "D_2005Q4" not in {x for ds in base.dummies.values() for x in ds}   # nol di sampel 2007Q4–
     f0, f1 = svar.fit(d, base, sample), svar.premium_2026(lv)
-    assert f1.variables == [*CH4_VARS[:-1], "SPREAD_ID", "EXRATE"] and len(f1.index) == 75
+    assert f1.variables == [*CH4_VARS[:-1], "SPREAD_ID", "EXRATE"] and len(f1.index) == 76
     assert [r for r in f1.spec.regressors("SPREAD_ID") if r[1] == 0] == \
         [("const", 0)] + [(v, 0) for v in [*svar.EXTERNAL, "IRATE"]] + [(x, 0) for x in svar.COVID]
     for eq in CH4_VARS:
@@ -434,15 +449,26 @@ def premium():
 def test_nominal_indonesia_premium_fails_a_priori_rule_for_2024_2026_reer(premium):
     for trend in svar.STAB_TRENDS:
         n = premium.loc[(trend, "nominal")]
-        assert not n.premi_lolos and abs(n.REER_premi) < 0.15 * abs(n.REER_galat)   # aturan a priori: gagal
+        assert not n.premi_lolos and abs(n.REER_premi) < svar.PREMIUM_SHARE * abs(n.REER_galat)   # aturan a priori: gagal
         assert n["premi→EXRATE_h0"] < 0                                            # tanda dampak sesuai teori
         assert n.p_F_REER > 0.4                                                    # s tidak masuk persamaan REER
         assert n["IRATE→premi_h0"] > 0.15                                          # spread nominal memuat sikap BI
         q1 = premium.loc[(trend, "nominal + dummy Q1")]
-        assert abs(q1.REER_premi - n.REER_premi) < 0.05                            # pergantian seri tidak berpengaruh
+        assert not q1.premi_lolos and abs(q1.REER_premi - n.REER_premi) < 0.15     # pergantian seri tidak mengubah putusan
         r = premium.loc[(trend, "riil")]
-        assert r.REER_premi < -1                                                   # riil: depresiasi ≥ 1 log poin
-    assert premium.loc[("hamilton", "riil"), "premi_lolos"]                        # hanya Hamilton (kepekaan, bukan
-    assert not premium.loc[("hp", "riil"), "premi_lolos"]                          # jalan kedua untuk lolos)
+        # riil: tetap ke arah depresiasi, tetapi gagal di ketiga de-tren (vintage Okt s.d. 2026Q2: ≤ −1 log poin dan
+        # lolos di Hamilton)
+        assert r.REER_premi < 0 and not r.premi_lolos
     h = premium.loc[("hamilton", "nominal")]
-    assert h.maks_modulus > 1 and h["IRATE→EXRATE"] < 0 < premium.loc[("hamilton", "tanpa (sampel sama)"), "IRATE→EXRATE"]
+    assert h.maks_modulus > 1 and h["IRATE→EXRATE"] < 0
+    # sejak vintage 2026-12-22 exchange rate puzzle muncul di sampel pendek ini juga tanpa premi (dulu > 0)
+    assert premium.loc[("hamilton", "tanpa (sampel sama)"), "IRATE→EXRATE"] < 0
+
+
+def test_a_priori_rules_also_fail_in_registered_window_2026q2():
+    # Aturan keputusan ditulis untuk jendela 2024Q1–2026Q2; memperpanjang sampel tidak boleh mengubah putusan utamanya.
+    lv = svar.load_levels()
+    p = svar.premium_runs(lv, end="2026Q2").set_index("varian")
+    assert not p.loc["nominal", "premi_lolos"].any()
+    e = svar.energy_runs(lv, end="2026Q2").set_index("varian")
+    assert not any(e.loc[split, "energi_lolos"].all() for split in svar.ENERGY_SPLITS)

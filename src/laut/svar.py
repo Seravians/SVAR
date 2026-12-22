@@ -26,7 +26,7 @@ from scipy import stats
 from statsmodels.stats.diagnostic import breaks_cusumolsresid
 from statsmodels.stats.multitest import multipletests
 
-from laut.build import CH4_VARS, PROC, ROOT, TREND_METHODS, detrend
+from laut.build import CH4_VARS, PROC, REPL_FILE, ROOT, TREND_METHODS, detrend
 
 TARGET = ROOT / "docs" / "target-replikasi"
 OUT = ROOT / "output" / date.today().isoformat()
@@ -132,8 +132,13 @@ def recursive_spec(p: int = 2) -> Spec:
 # ---------------------------------------------------------------- data
 
 
-def load_levels() -> pd.DataFrame:
-    df = pd.read_csv(PROC / "ch4_levels.csv")
+def load_replication_levels() -> pd.DataFrame:
+    """Data beku (vintage Oktober 2026) untuk semua perbandingan dengan disertasi. Ekstensi 2026 memakai `load_levels`."""
+    return load_levels(REPL_FILE)
+
+
+def load_levels(file: str = "ch4_levels.csv") -> pd.DataFrame:
+    df = pd.read_csv(PROC / file)
     df.index = pd.PeriodIndex(df.pop("period"), freq="Q")
     return df
 
@@ -601,13 +606,16 @@ def irf_bands(f: SVARFit, reps: int = 500, horizon: int = 24) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- perpanjangan sampel (pendahuluan Fase 3)
 
+# Akhir sampel diperpanjang; 2026Q2 → 2026Q3 pada 2026-12-22. Aturan a priori kanal energi/premi/ekuitas ditulis untuk
+# jendela 2024Q1–2026Q2 (metode-fase3.md); `end="2026Q2"` mereproduksi jendela itu.
+BRIDGE_END, BRIDGE_HD_START = "2026Q3", "2024Q1"              # HD berbasis 2023Q4: hanya shock sejak 2024Q1
 EXT_DUMMIES = ["D_2005Q4", "D_2008Q4", "D_2013Q3"] + COVID
 # nama → (varian PDB dunia, sampel). De-tren pada 2000Q1–akhir sampel; IRATE = SBI s.d. 2005Q2, lalu BI rate/BI-7DRR.
 EXTENSIONS = {
     "replikasi rupiah 2000Q4–2011Q3": ("rupiah", SAMPLE),
     "volume 2000Q4–2019Q4": ("volume", ("2000Q4", "2019Q4")),
-    "volume 2000Q4–2026Q2": ("volume", ("2000Q4", "2026Q2")),
-    "rupiah 2000Q4–2026Q2": ("rupiah", ("2000Q4", "2026Q2")),
+    f"volume 2000Q4–{BRIDGE_END}": ("volume", ("2000Q4", BRIDGE_END)),
+    f"rupiah 2000Q4–{BRIDGE_END}": ("rupiah", ("2000Q4", BRIDGE_END)),
 }
 
 
@@ -620,11 +628,12 @@ def companion_max_modulus(f: SVARFit) -> float:
     return float(np.abs(np.linalg.eigvals(C)).max())
 
 
-def extension_runs(levels: pd.DataFrame) -> pd.DataFrame:
+def extension_runs(levels: pd.DataFrame, repl: pd.DataFrame) -> pd.DataFrame:
+    """Kolom replikasi dari data beku `repl`, kolom sampel diperpanjang dari `levels`."""
     rows = {}
     for name, (wgdp, sample) in EXTENSIONS.items():
         if sample == SAMPLE:
-            f = fit(prepare(levels, wgdp=wgdp))
+            f = fit(prepare(repl, wgdp=wgdp))
         else:
             covid = sample[1] >= "2020Q3"
             d = prepare(levels, wgdp=wgdp, rate="policy", trend_sample=("2000Q1", sample[1]), dummies=EXT_DUMMIES)
@@ -638,7 +647,6 @@ def extension_runs(levels: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------- jembatan ke Fase 3: de-tren × seri suku bunga
 
 EXTERNAL = ["WRGDPSA", "COMM", "FEDFUNDS", "TT", "REXPORT"]   # blok luar negeri (block exogeneity)
-BRIDGE_END, BRIDGE_HD_START = "2026Q2", "2024Q1"              # HD berbasis 2023Q4: hanya shock sejak 2024Q1
 BRIDGE_RESPONSES = ["RGDPSA", "EXRATE", "CPIPI", "IRATE"]
 
 
@@ -722,8 +730,8 @@ def indicator_bands(f: SVARFit, reps: int = 500, indicators: list[tuple] | None 
 
 # ---------------------------------------------------------------- uji stabilitas (Fase 3)
 
-# tanggal = kuartal pertama rezim baru. 2026Q3 (Gubernur BI 2/9, Menkeu 14/9, MSCI Okt) di luar sampel sampai data
-# 2026Q3 tersedia; 2026Q1 menguji apakah semester I-2026 (outlook negatif Moody's Feb & Fitch Mar) masih cocok.
+# tanggal = kuartal pertama rezim baru. 2026Q3 (Gubernur BI 2/9, Menkeu 14/9) masuk sampel sejak 2026-12-22 tetapi belum
+# diuji sebagai patahan; 2026Q1 menguji apakah semester I-2026 (outlook negatif Moody's Feb & Fitch Mar) masih cocok.
 BREAKS = {"2005Q3": "SBI → BI rate (Jul 2005)", "2016Q3": "BI rate → BI-7DRR (Agu 2016)",
           "2020Q1": "COVID-19 (rezim pasca-2020)", "2026Q1": "semester I-2026"}
 STAB_TRENDS = ("hamilton", "hp", "kinked")   # baseline + dua pembanding kekokohan (metode-fase3.md)
@@ -1332,10 +1340,9 @@ def run_variant(levels: pd.DataFrame, name: str, spec: Spec | None = None) -> di
             "irf": irf_frame(f), "hd": hd_summary(f)}
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    levels = load_levels()
-    pd.set_option("display.width", 180)
+def main_replikasi() -> None:
+    """Semua perbandingan dengan disertasi, dari data beku."""
+    levels = load_replication_levels()
     irfs = {}
     for name in VARIANTS:
         r = run_variant(levels, name)
@@ -1355,7 +1362,20 @@ def main() -> None:
     dc = dumcomm_sensitivity(levels)
     dc.to_csv(OUT / "svar_dumcomm.csv", index=False, float_format="%.6g")
     print("\nJendela dummy COMM (impuls ⇒ se/SEE ≥ 1; disertasi 0,85 ⇒ bukan impuls):\n" + dc.round(3).to_string(index=False))
-    ext = extension_runs(levels)
+    suite, lr = identification_suite(levels)
+    suite.to_csv(OUT / "svar_identifikasi.csv", index=False, float_format="%.6g")
+    lr.to_csv(OUT / "svar_modelA_lr.csv", index=False, float_format="%.6g")
+    print("\nModel-A (lag tak terestriksi), uji LR over-identifikasi:\n" + lr.round(3).to_string(index=False))
+    print("\nSuite identifikasi (nilai IRF; tanda disertasi):")
+    print(suite.pivot_table(index=["shock", "respons", "horizon"], columns=["identifikasi", "varian"], values="nilai",
+                            sort=False).round(3).to_string())
+    print(suite.groupby(["identifikasi", "varian"]).tanda_sama.agg(["sum", "count"]).to_string())
+
+
+def main_ekstensi() -> None:
+    """Sampel diperpanjang s.d. BRIDGE_END, dari data terbaru."""
+    levels = load_levels()
+    ext = extension_runs(levels, load_replication_levels())
     ext.to_csv(OUT / "svar_perpanjangan.csv", float_format="%.6g")
     print("\nPerpanjangan sampel (pendahuluan; de-tren linear, lihat catatan di PROGRESS):\n" + ext.round(3).to_string())
     br, kinks = bridge_runs(levels)
@@ -1406,22 +1426,19 @@ def main() -> None:
           .round(3).to_string())
     print("OLS-CUSUM (p):\n" + st_cusum[st_cusum.sampel == "penuh"].pivot(index="persamaan", columns="de_tren",
                                                                           values="cusum_p").round(3).to_string())
-    suite, lr = identification_suite(levels)
-    suite.to_csv(OUT / "svar_identifikasi.csv", index=False, float_format="%.6g")
-    lr.to_csv(OUT / "svar_modelA_lr.csv", index=False, float_format="%.6g")
-    print("\nModel-A (lag tak terestriksi), uji LR over-identifikasi:\n" + lr.round(3).to_string(index=False))
-    print("\nSuite identifikasi (nilai IRF; tanda disertasi):")
-    print(suite.pivot_table(index=["shock", "respons", "horizon"], columns=["identifikasi", "varian"], values="nilai",
-                            sort=False).round(3).to_string())
-    print(suite.groupby(["identifikasi", "varian"]).tanda_sama.agg(["sum", "count"]).to_string())
+
+BAGIAN = {"replikasi": main_replikasi, "ekstensi": main_ekstensi,
+          "premi": lambda: premium_report(load_levels())}   # premi = hanya kanal premi Indonesia (sudah termasuk ekstensi)
+
+
+def main(bagian: list[str] | None = None) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    pd.set_option("display.width", 180)
+    for nama in bagian or ["replikasi", "ekstensi"]:
+        BAGIAN[nama]()
     print(f"\n[OK] keluaran di {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] == ["premi"]:          # hanya kanal premi Indonesia (±1 menit, tanpa seluruh suite)
-        OUT.mkdir(parents=True, exist_ok=True)
-        pd.set_option("display.width", 180)
-        premium_report(load_levels())
-    else:
-        main()
+    main(sys.argv[1:])

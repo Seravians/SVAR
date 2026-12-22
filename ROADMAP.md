@@ -235,7 +235,7 @@ ledger F353–F376, kompetisi/venue ✅, **data kanal premi ekuitas** ✅ (`laut
 | ~~5 Nov~~ ✅ | ~~PDB 2026Q3 (BPS)~~: 5,47% yoy (F329–F332); Sakernas Agu (F333) | ledger selesai; perpanjangan sampel menunggu IMF/OECD |
 | **17–18 Nov** (keputusan 18/11; F302) | RDG BI November | tinjauan berita; uji fungsi reaksi pasca-pergantian gubernur |
 | ≈awal–pertengahan Nov | APBN KiTa edisi Okt; PDF DJPPR berikutnya | ledger (bunga Jan–Okt); `laut.djppr` |
-| ≈Des 2026–Jan 2027 | Data kuartalan 2026Q3 di IMF/OECD/BIS | perpanjang sampel ke 2026Q3 |
+| ~~≈Des 2026–Jan 2027~~ ✅ | ~~Data kuartalan 2026Q3 di IMF/OECD/BIS~~ | sampel diperpanjang ke 2026Q3 (22/12); replikasi tetap di vintage Oktober |
 | berkala (±bulanan) | FIRMS SP diperpanjang (per 5/11: MODIS s.d. 31/8, VIIRS s.d. 31/7) | otomatis lewat `laut.firms`: NRT diganti SP, angka kuartal berjalan bisa direvisi kecil. S-NPP SP s.d. 1/11 masih bisa terbit |
 | 2027 (tanggal belum dicek) | Arsip tahunan FIRMS 2026 per negara | otomatis lewat `laut.firms`; data API 2026 jadi cadangan. Bandingkan angka F074 |
 | 30 Apr 2027 | Konsultasi MSCI berakhir (F005) | skenario Fase 4 dan draf paper sebaiknya siap |

@@ -119,9 +119,9 @@ Laut-Bercerita/
 ## Perintah
 ```bash
 PYTHONPATH=src .venv/bin/python -m laut.sources [nama_seri ...]   # unduh data mentah (semua jika kosong)
-PYTHONPATH=src .venv/bin/python -m laut.build                     # bangun data/processed/ch4_levels.csv
+PYTHONPATH=src .venv/bin/python -m laut.build                     # bangun ch4_levels.csv (data terbaru, ekstensi) + ch4_levels_replikasi.csv (vintage beku data/vintage/2026-10, replikasi; jangan diperbarui)
 PYTHONPATH=src .venv/bin/python -m laut.karhutla                  # analisis hotspot → output/YYYY-MM-DD/karhutla_*
-PYTHONPATH=src .venv/bin/python -m laut.svar                      # SVAR Bab 4: replikasi vs Lampiran 4.1, IRF+bootstrap, suite identifikasi, dummy COMM, jembatan 2026 (de-tren × suku bunga), uji stabilitas (Chow/CUSUM), gap COVID, persamaan inflasi (sasaran BI vs level 2015Q4, QLR), premi risiko global (VIX/BAA di blok luar negeri), kanal energi (COMM dipecah minyak/non-BBM/batu bara), kanal premi Indonesia (spread SUN−UST 10 th) → output/YYYY-MM-DD/svar_* (±6 menit; `laut.svar premi` = hanya kanal premi, ±1 menit)
+PYTHONPATH=src .venv/bin/python -m laut.svar                      # SVAR Bab 4: replikasi vs Lampiran 4.1, IRF+bootstrap, suite identifikasi, dummy COMM, jembatan 2026 (de-tren × suku bunga), uji stabilitas (Chow/CUSUM), gap COVID, persamaan inflasi (sasaran BI vs level 2015Q4, QLR), premi risiko global (VIX/BAA di blok luar negeri), kanal energi (COMM dipecah minyak/non-BBM/batu bara), kanal premi Indonesia (spread SUN−UST 10 th) → output/YYYY-MM-DD/svar_* (±6 menit; `laut.svar replikasi` / `ekstensi` = salah satu bagian, bisa paralel; `laut.svar premi` = hanya kanal premi, ±1 menit)
 PYTHONPATH=src .venv/bin/python -m laut.markets jisdor-history    # riwayat penuh JISDOR BI sejak 2013 (ekspor Excel) → bi_jisdor.csv
 PYTHONPATH=src .venv/bin/python -m laut.sbn_benchmark             # yield SUN benchmark harian DJPPR 2007– (5/10/15/20 th; cek harga→yield; diperbarui mingguan) → sun_benchmark_harian.csv, sun10y_bulanan.csv
 PYTHONPATH=src .venv/bin/python -m laut.equity                    # indeks saham bulanan Yahoo (IHSG, KOSPI, TAIEX, KLCI, Sensex; bulan berjalan tidak diarsip) + cek IHSG bulanan vs arsip harian → yahoo_1mo_<nama>.csv; lalu `laut.build` untuk EQ_REL (kanal premi ekuitas)

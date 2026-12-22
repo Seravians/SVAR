@@ -687,9 +687,23 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
   - Contoh kontaminasi berlawanan arah: 6/11/2026 Kospi −6,0% dan Taiex −4,5% saat IHSG +0,4% (F364, F353), jadi q naik
     tanpa kabar baik tentang Indonesia. Episode ini di 2026Q4, di luar sampel.
 
+**Data direvisi dan sampel sampai 2026Q3 (2026-12-22, `output/2026-12-22/`).** Dua vintage: `docs/data.md`.
+- **Baseline tetap** (n = 94, modulus 0,90): keempat tanda moneter sama, IRATE→EXRATE +0,86 → +0,85. Galat REER 2024Q1–akhir
+  −7,24 → −10,31, shock REER sendiri −7,11 → −7,55.
+- **Putusan a priori utama tetap** (energi dan premi nominal gagal), di jendela asli 2024Q1–2026Q2 maupun s.d. 2026Q3.
+- **Yang berubah:**
+  - Dummy COMM 2008Q1–Q2: bila replikasi dijalankan di data revisi, HD PDB←WRGDP 0,628 → 0,296 (disertasi 0,735). Temuan ini
+    peka vintage dan harus ditulis begitu di paper.
+  - Premi riil di Hamilton lolos di jendela 2026Q2, gagal di 2026Q3 (−0,95 dari −7,10).
+  - Sampel pendek 2007Q4–, Hamilton, tanpa premi: IRATE→EXRATE +1,02 → −0,77 (akibat revisi, bukan kuartal baru).
+  - Kontribusi minyak ke REER berbalik tanda di tren patah (s.d. 2026Q3: +0,22).
+  - Tanpa gap COVID, IRATE→PDB menjadi positif dan patahan palsu 2020Q1 melemah (p 0,004 → 0,020).
+- **Kanal ekuitas (belum diestimasi):** desain 2026-11-04 menyebut sampel s.d. 2026Q2 dan tidak diubah. `BRIDGE_END` kini 2026Q3,
+  jadi sampelnya harus ditetapkan sebelum estimasi.
+
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
-   level inflasi 2015Q4 di CPIPI (`baseline_2026()`), sampel 2003Q2–2026Q2, plus uji stabilitas (2005Q3,
+   level inflasi 2015Q4 di CPIPI (`baseline_2026()`), sampel 2003Q2–2026Q3, plus uji stabilitas (2005Q3,
    2016Q3, 2020, 2026). Kalau variabel ditambah, pakai **BVAR dengan prior Minnesota** karena sampelnya pendek.
 2. **Blok keuangan = variabel ke-11 D&P** (IHSG atau arus portofolio), setelah alasan pengecualiannya diuji ulang.
 3. **Lapisan krisis:** event study MSCI (#1) → besaran guncangan → LP / skenario premi risiko (#2) yang dikaitkan ke

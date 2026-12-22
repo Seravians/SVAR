@@ -2,11 +2,22 @@
 
 **Fase aktif:** 0, 1, 2 selesai (Fase 2 ditutup 2026-10-23 malam, kecuali uji vintage absorpsi yang menunggu data BPS
 tahun dasar 2000). Fase 3 berjalan dengan baseline `svar.baseline_2026()` (PDB dunia volume + filter Hamilton dengan
-gap COVID 2020Q1–Q4 + `IRATE_ADJ` + pergeseran level inflasi 2015Q4, sampel 2003Q2–2026Q2). Uji stabilitas selesai
+gap COVID 2020Q1–Q4 + `IRATE_ADJ` + pergeseran level inflasi 2015Q4, sampel 2003Q2–2026Q3 sejak 2026-12-22). Uji stabilitas selesai
 2026-10-24, gap COVID 2026-10-25, persamaan inflasi 2026-10-26, premi risiko global 2026-10-27, kanal energi
 2026-10-28 (baseline tetap). Event study MSCI tahap 1 selesai 2026-10-28, tahap 2 (rupiah) 2026-10-29. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-22 (sesi kedua): data diperbarui, sampel sampai 2026Q3, replikasi dibekukan
+- **Keputusan pengguna:** replikasi disertasi memakai data Oktober, ekstensi memakai data baru s.d. 2026Q3.
+- **Data:** `laut.sources` dijalankan ulang (45/45 seri). Cadangan lengkap sebelumnya: `data/backup/raw_2026-12-22`. Vintage beku:
+  `data/vintage/2026-10`. IMF merevisi neraca nasional Indonesia sejak 2008Q1.
+- **Kode:** `laut.build` membuang bulan/kuartal yang belum lengkap dan menulis `ch4_levels_replikasi.csv`; `laut.svar` dibagi menjadi
+  `replikasi` dan `ekstensi`; `BRIDGE_END` = 2026Q3.
+- **Hasil:** keluaran replikasi identik dengan 28/10 (91% dalam 2 SE). Baseline tetap. Temuan yang berubah: `metode-fase3.md`.
+- **Test:** **167/167 lolos** (+4). Asersi 4 test ekstensi ditulis ulang mengikuti temuan baru: gap COVID, VIX, energi, premi.
+- **Masalah terbuka:** (1) sampel kanal ekuitas (2026Q2 sesuai desain, atau 2026Q3) ditetapkan sebelum estimasi; (2) awal Januari:
+  yield Desember dan cek PCPS 2026Q4; (3) 2026Q3 belum diuji sebagai patahan.
 
 ## 2026-12-22 (Selasa): persiapan pergantian tahun untuk `laut.markets`, `laut.djppr`, `laut.sbn_benchmark`
 - **Lingkup:** hanya tiga perbaikan kode atas permintaan pengguna. Workflow harian (tinjauan berita, kompetisi, ledger) tidak
@@ -22,7 +33,7 @@ Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIR
   `laut.sbn_benchmark` ✅ s.d. **18/12** (sebelumnya 30/10): SUN 10 th FR0108 8,09%; rata-rata November 7,67%, Desember s.d.
   18/12 7,96%. +140 baris harian, 19.978 baris lama tidak berubah.
 - **Verifikasi:** test **163/163 lolos** (+14); 160/160 di `master`, tanpa 3 test `event.py` yang belum di-commit.
-- **Masalah terbuka:** angka 18/12 di atas belum masuk ledger, dan `laut.build` belum dijalankan ulang dengan yield baru.
+- **Masalah terbuka:** angka 18/12 di atas belum masuk ledger. ~~`laut.build` belum dijalankan ulang~~ (selesai, sesi kedua).
 
 ## 2026-11-08, dikerjakan Senin pagi 9/11 (±06.30–08.30 WIB): workflow harian penuh, mencakup 6–7/11 yang terlewat
 - **Lingkup:** pengguna meminta "Run 8/11 workflow (missed 7/11)". Sesi 6/11 hanya mengerjakan timer, jadi tinjauan

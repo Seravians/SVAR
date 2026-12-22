@@ -3,11 +3,27 @@
 Jalankan ulang seluruh pipeline:
 ```bash
 PYTHONPATH=src .venv/bin/python -m laut.sources      # unduh ke data/raw/ (+ manifest.json)
-PYTHONPATH=src .venv/bin/python -m laut.build        # data/processed/ch4_levels.csv
+PYTHONPATH=src .venv/bin/python -m laut.build        # data/processed/ch4_levels.csv + ch4_levels_replikasi.csv
 PYTHONPATH=src .venv/bin/python -m pytest -q tests
 ```
 
-## Seri Bab 4 (`data/processed/ch4_levels.csv`, vintage 2026-10-19)
+## Dua vintage data (sejak 2026-12-22)
+
+| Dipakai untuk | Data mentah | Tabel | Dibaca lewat |
+|---|---|---|---|
+| Replikasi disertasi (Lampiran 4.1, dummy 2008, suite identifikasi) | `data/vintage/2026-10/` (unduhan 19/10–2/11, hanya-baca) | `ch4_levels_replikasi.csv` | `svar.load_replication_levels()` |
+| Ekstensi 2026, s.d. 2026Q3 | `data/raw/` (unduhan 22/12) | `ch4_levels.csv` | `svar.load_levels()` |
+
+- **Alasan:** IMF merevisi neraca nasional Indonesia sejak 2008Q1, terutama impor riil SA (2008Q3 −3,6%; hampir saling
+  menghapus dalam setahun, jadi kemungkinan penyesuaian musiman ulang). TT berubah s.d. 3,7 log poin.
+- **Periode belum lengkap dibuang:** bulan/kuartal yang belum berakhir saat diunduh (`build.drop_unfinished`, dari manifest),
+  dan bulan terakhir SUN 10 th sampai ada kuotasi bulan berikutnya (`build.load_sun10y`). Celah: kuartal yang sudah berakhir
+  tetapi bulan terakhirnya belum dimuat IMF tidak terdeteksi; cek PCPS 2026Q4 pada awal Januari.
+- `data/vintage/2026-10/` ikut di-commit (seperti `data/raw/`); izin hanya-baca tidak disimpan git, jadi jangan mengeditnya.
+
+## Seri Bab 4 (`data/processed/ch4_levels.csv`)
+
+Kolom cakupan di bawah menurut vintage 2026-10-19; di vintage 2026-12-22 kesepuluh variabel sampai 2026Q3.
 
 | Variabel | Sumber (kode) | Cakupan | Konstruksi |
 |----------|---------------|---------|------------|

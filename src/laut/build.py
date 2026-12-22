@@ -3,11 +3,14 @@
 Keluaran:
   data/processed/ch4_levels.csv      variabel dasar (sebelum detrending), 2000Q1–terakhir
   data/processed/ch4_coverage.csv    periode awal/akhir tiap variabel
+  data/processed/ch4_levels_replikasi.csv   variabel Bab 4 dari vintage beku `REPL_RAW` (hanya untuk replikasi disertasi)
 Detrending (regresi tren waktu) TIDAK dilakukan di sini karena bergantung pada sampel estimasi;
 lihat `detrend()` yang dipakai di tahap model.
 """
 from __future__ import annotations
 
+import json
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +19,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
 PROC = ROOT / "data" / "processed"
+# Vintage beku untuk replikasi disertasi (unduhan 2026-10-19 s.d. 2026-11-02, hanya-baca; keputusan 2026-12-22). IMF
+# merevisi neraca nasional Indonesia sejak 2008Q1 (impor riil s.d. ±3,6%), jadi data terbaru mengubah hasil replikasi.
+REPL_RAW = ROOT / "data" / "vintage" / "2026-10"
+REPL_FILE = "ch4_levels_replikasi.csv"
 
 # Bobot perdagangan BIS 2008–2010 (disertasi §3.5), total 81,3%
 PARTNER_WEIGHTS = {
@@ -33,11 +40,27 @@ CH4_VARS = ["WRGDPSA", "COMM", "FEDFUNDS", "TT", "REXPORT",
             "RGNESA", "RGDPSA", "CPIPI", "IRATE", "EXRATE"]
 
 
-def load_raw(name: str) -> pd.Series:
-    df = pd.read_csv(RAW / f"{name}.csv")
+def load_raw(name: str, raw: Path | None = None) -> pd.Series:
+    raw = RAW if raw is None else raw
+    df = pd.read_csv(raw / f"{name}.csv")
     p = df["period"].astype(str)
     freq = "Q" if p.str.contains("Q").all() else ("Y" if p.str.fullmatch(r"\d{4}").all() else "M")
-    return pd.Series(df[name].values, index=pd.PeriodIndex(p, freq=freq), name=name)
+    s = pd.Series(df[name].values, index=pd.PeriodIndex(p, freq=freq), name=name)
+    manifest = raw / "manifest.json"
+    fetched = json.loads(manifest.read_text()).get(name, {}).get("fetched_utc") if manifest.exists() else None
+    return drop_unfinished(s, fetched) if fetched else s
+
+
+def drop_unfinished(s: pd.Series, fetched_utc: str) -> pd.Series:
+    """Buang bulan/kuartal yang belum berakhir saat seri diunduh: sumber bisa sudah menerbitkan rata-rata sementaranya
+    (IMF PCPS memuat 2026Q4 pada 22 Des 2026). Patokannya waktu unduh di manifest, bukan hari ini, jadi hasil build tetap
+    deterministik. Seri tahunan tidak disaring (sasaran inflasi ditetapkan sebelum tahunnya berjalan)."""
+    if s.index.freqstr.startswith("Y"):
+        return s
+    done = s.index.end_time < pd.Timestamp(fetched_utc).tz_convert("UTC").tz_localize(None)
+    if not done.all():
+        print(f"[INFO] {s.name}: {', '.join(s.index[~done].astype(str))} belum berakhir saat diunduh, tidak dipakai")
+    return s[done]
 
 
 def to_quarterly(s: pd.Series, how: str = "mean") -> pd.Series:
@@ -137,23 +160,27 @@ def detrend(s: pd.Series, sample: tuple[str, str] | None = None, method: str = "
     raise ValueError(f"metode de-tren tidak dikenal: {method}")
 
 
-def build_ch4() -> pd.DataFrame:
-    r = {n: load_raw(n) for n in [
+def build_ch4(raw: Path | None = None, extensions: bool = True) -> pd.DataFrame:
+    """Tabel level Bab 4 dari `raw` (bawaan: data/raw/ terbaru). `extensions=False`: hanya variabel Bab 4, varian suku
+    bunga/PDB dunia, dan dummy, tanpa kolom Fase 3 (dipakai untuk replikasi dari `REPL_RAW`)."""
+    raw = RAW if raw is None else raw
+    load = partial(load_raw, raw=raw)
+    r = {n: load(n) for n in [
         "idn_gdp_real_sa", "idn_exp_real_sa", "idn_exp_nom_sa", "idn_imp_real_sa", "idn_imp_nom_sa",
         "idn_cpi", "commodity_all", "idn_reer", "idn_policy_rate", "idn_sbi_rate",
     ]}
 
-    partners = {c: load_raw(f"{c}_gdp_real_sa") for c in ["jpn", "sgp", "ea", "usa", "tha", "kor", "mys"]}
-    partners["chn"] = level_from_qoq(load_raw("chn_gdp_qoq_sa"), load_raw("chn_gdp_yoy"))
+    partners = {c: load(f"{c}_gdp_real_sa") for c in ["jpn", "sgp", "ea", "usa", "tha", "kor", "mys"]}
+    partners["chn"] = level_from_qoq(load("chn_gdp_qoq_sa"), load("chn_gdp_yoy"))
     wgdp = composite_index(partners, PARTNER_WEIGHTS)
     # Varian rupiah (disertasi §3.5: PDB riil mitra "converted into billions Rupiah"): PDB tiap mitra dikali kurs
     # IDR per mata uang lokal (rata-rata kuartal, kurs berjalan) sebelum dikompositkan, sehingga memuat kurs rupiah.
-    idr_usd = to_quarterly(load_raw("idn_usd_rate"))
-    idr_per_lcu = {c: idr_usd if c == "usa" else idr_usd / to_quarterly(load_raw(f"{c}_usd_rate")) for c in partners}
+    idr_usd = to_quarterly(load("idn_usd_rate"))
+    idr_per_lcu = {c: idr_usd if c == "usa" else idr_usd / to_quarterly(load(f"{c}_usd_rate")) for c in partners}
     wgdp_idr = composite_index({c: (s * idr_per_lcu[c]).dropna() for c, s in partners.items()}, PARTNER_WEIGHTS)
 
-    ffr = to_quarterly(load_raw("fedfunds")) if (RAW / "fedfunds.csv").exists() \
-        else to_quarterly(load_raw("us_policy_rate"))
+    ffr = to_quarterly(load("fedfunds")) if (raw / "fedfunds.csv").exists() \
+        else to_quarterly(load("us_policy_rate"))
 
     px_exp = r["idn_exp_nom_sa"] / r["idn_exp_real_sa"]
     px_imp = r["idn_imp_nom_sa"] / r["idn_imp_real_sa"]
@@ -190,22 +217,24 @@ def build_ch4() -> pd.DataFrame:
     df["D_2005Q4"] = (df.index == pd.Period("2005Q4")).astype(int)   # kenaikan BBM Okt 2005
     df["D_2008Q4"] = (df.index == pd.Period("2008Q4")).astype(int)   # runtuhnya harga komoditas
     df["D_BI7DRR"] = (df.index >= pd.Period("2016Q3")).astype(int)   # pergantian instrumen kebijakan
+    if not extensions:
+        return df
     # Sasaran inflasi IHK akhir tahun (titik, % yoy; PMK, ditetapkan sebelum tahunnya) berlaku untuk keempat kuartalnya
-    df["CPI_TARGET"] = load_raw("idn_inflation_target").reindex(df.index.asfreq("Y")).to_numpy()
+    df["CPI_TARGET"] = load("idn_inflation_target").reindex(df.index.asfreq("Y")).to_numpy()
     # Premi risiko global (Fase 3, `svar.with_risk`): rata-rata kuartal dari rata-rata bulanan; tidak di-de-tren
-    df["VIX"] = 100 * np.log(to_quarterly(load_raw("us_vix")))
-    df["BAA10Y"] = to_quarterly(load_raw("us_baa10y"))
+    df["VIX"] = 100 * np.log(to_quarterly(load("us_vix")))
+    df["BAA10Y"] = to_quarterly(load("us_baa10y"))
     # Kanal energi (Fase 3, `svar.split_comm`): pecahan COMM, 100·log seperti COMM (de-tren di `svar.prepare`)
     for col, name in [("OIL", "commodity_oil"), ("NONFUEL", "commodity_nonfuel"), ("COAL", "commodity_coal")]:
-        df[col] = 100 * np.log(load_raw(name))
+        df[col] = 100 * np.log(load(name))
     # Premi Indonesia (Fase 3, desain a priori 2026-11-01, `svar.with_premium`): SUN 10 th DJPPR (rata-rata bulanan dari
     # kuotasi harian, `laut.sbn_benchmark`) − UST 10 th GS10 (rata-rata bulanan), keduanya dirata-ratakan per kuartal; pp,
     # tidak di-de-tren. Varian riil: dikurangi selisih inflasi IHK y/y (Indonesia − AS). Kosong sebelum 2007Q2.
     sun = load_sun10y()
     if sun is not None:
         df["SUN10Y"] = to_quarterly(sun)
-        df["SPREAD_ID"] = df["SUN10Y"] - to_quarterly(load_raw("us_gs10"))
-        us_cpi = to_quarterly(fill_months(load_raw("us_cpi"), US_CPI_GAPS))
+        df["SPREAD_ID"] = df["SUN10Y"] - to_quarterly(load("us_gs10"))
+        us_cpi = to_quarterly(fill_months(load("us_cpi"), US_CPI_GAPS))
         infl_gap = yoy_pct(cpi) - yoy_pct(us_cpi)
         df["SPREAD_ID_REAL"] = df["SPREAD_ID"] - infl_gap
     # Premi ekuitas (Fase 3, desain a priori 2026-11-04): q = rata-rata kuartalan [100·log IHSG − rata-rata 100·log
@@ -266,12 +295,18 @@ def fill_months(s: pd.Series, gaps: tuple[str, ...]) -> pd.Series:
 
 def load_sun10y() -> pd.Series | None:
     """Yield SUN 10 th seri benchmark, rata-rata bulanan (`data/processed/sun10y_bulanan.csv`, keluaran
-    `laut.sbn_benchmark`). None bila file belum dibangun, supaya build tetap jalan tanpa kanal premi."""
+    `laut.sbn_benchmark`). None bila file belum dibangun, supaya build tetap jalan tanpa kanal premi.
+
+    Bulan terakhir di file dibuang: rata-ratanya bisa baru sebagian hari, dan `to_quarterly` hanya menghitung jumlah
+    bulan. Bulan dianggap lengkap setelah ada kuotasi dari bulan sesudahnya. Jumlah hari tidak bisa jadi patokan (Juni
+    2018 lengkap dengan 11 hari), begitu juga tanggal hari ini (file DJPPR diganti mingguan, jadi bisa tertinggal)."""
     path = PROC / "sun10y_bulanan.csv"
     if not path.exists():
         return None
     df = pd.read_csv(path)
-    return pd.Series(df["yield_avg"].values, index=pd.PeriodIndex(df["month"], freq="M"), name="SUN10Y")
+    s = pd.Series(df["yield_avg"].values, index=pd.PeriodIndex(df["month"], freq="M"), name="SUN10Y").sort_index()
+    print(f"[INFO] SUN 10 th: {s.index[-1]} belum tentu lengkap, tidak dipakai (menunggu kuotasi bulan berikutnya)")
+    return s.iloc[:-1]
 
 
 def coverage(df: pd.DataFrame) -> pd.DataFrame:
@@ -317,6 +352,7 @@ def main() -> None:
     print(ch5.drop(columns="EXTDEBT_INTERP").loc[["2000Q2", "2004Q4", "2005Q1", "2011Q4", "2026Q2"]].round(2).to_string(), "\n")
     df = build_ch4()
     df.to_csv(PROC / "ch4_levels.csv", index_label="period", float_format="%.6f")
+    build_ch4(REPL_RAW, extensions=False).to_csv(PROC / REPL_FILE, index_label="period", float_format="%.6f")
     cov = coverage(df)
     cov.to_csv(PROC / "ch4_coverage.csv", index_label="variable")
     print(cov.to_string())

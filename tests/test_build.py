@@ -187,3 +187,35 @@ def test_yoy_pct_uses_periods_not_positions():
     out = yoy_pct(s)
     assert out[pd.Period("2026Q1", "Q")] == pytest.approx(100 * (1.01 ** 4 - 1))
     assert np.isnan(out[pd.Period("2025Q2", "Q")]) and np.isnan(out[pd.Period("2026Q2", "Q")])
+
+
+def test_load_sun10y_drops_last_month_until_next_month_has_quotes(tmp_path, monkeypatch):
+    from laut import build
+    monkeypatch.setattr(build, "PROC", tmp_path)
+    rows = ["month,yield_avg,n_hari", "2026-07,7.0,23", "2026-08,7.1,19", "2026-09,7.2,22",
+            "2026-10,7.3,22", "2026-11,7.6,21", "2026-12,7.9,14"]
+    path = tmp_path / "sun10y_bulanan.csv"
+    path.write_text("\n".join(rows))
+    out = to_quarterly(build.load_sun10y())
+    assert list(out.index.astype(str)) == ["2026Q3"]                    # Desember baru 14 hari: 2026Q4 tidak terbentuk
+    path.write_text("\n".join([*rows, "2027-01,8.0,1"]))
+    out = to_quarterly(build.load_sun10y())
+    assert list(out.index.astype(str)) == ["2026Q3", "2026Q4"]          # ada kuotasi Januari: Desember lengkap
+    assert out.iloc[-1] == pytest.approx((7.3 + 7.6 + 7.9) / 3)
+
+
+def test_load_raw_drops_periods_unfinished_at_download(tmp_path, monkeypatch):
+    import json
+    from laut import build
+    monkeypatch.setattr(build, "RAW", tmp_path)
+    for name, rows in {"kuartal": ["2026Q3,1.0", "2026Q4,2.0"], "bulan": ["2026-11,1.0", "2026-12,2.0"],
+                       "tahun": ["2025,1.0", "2026,2.0"]}.items():
+        (tmp_path / f"{name}.csv").write_text("\n".join([f"period,{name}", *rows]))
+
+    def last(fetched: str) -> list[str]:
+        meta = {n: {"fetched_utc": fetched} for n in ("kuartal", "bulan", "tahun")}
+        (tmp_path / "manifest.json").write_text(json.dumps(meta))
+        return [str(build.load_raw(n).index[-1]) for n in ("kuartal", "bulan", "tahun")]
+
+    assert last("2026-12-22T13:30:00+00:00") == ["2026Q3", "2026-11", "2026"]   # tahunan tidak disaring
+    assert last("2027-01-02T00:00:00+00:00") == ["2026Q4", "2026-12", "2026"]
