@@ -5,3 +5,5 @@ __pycache__/
 # FIRMS: arsip tahunan & SP bisa diunduh ulang (sha256 di data/raw/firms/manifest.json); NRT tetap di-commit
 data/raw/firms/yearly/
 data/raw/firms/api/*_SP/
+# Cadangan lokal data/raw (vintage Oktober sudah dibekukan di data/vintage/2026-10)
+data/backup/
