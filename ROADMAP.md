@@ -226,14 +226,14 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
   - [x] A: `FIS` = bunga/pendapatan sebagai penentu premi di persamaan REER, 2006Q1–2026Q3. Selesai 2026-12-23 (`svar.fiscal_runs`,
         `laut.svar fiskal`): **persamaan fiskal tidak teridentifikasi** (respons FIS terhadap PDB salah tanda di tren patah); aturan ¼ juga
         gagal di 3/3. Baseline tetap. Respons FIS terhadap BI Rate berbeda tanda antar-de-tren, jadi tidak dipakai di Fase 4 (b)
-  - [ ] Fase 4 (b): dampak BI Rate +50 bp ke beban bunga lewat akuntansi *refixing*. Data ada sejak 2026-12-23 (paparan: `docs/data.md` "Data bagian B"); perlu keputusan
-        soal SKB berbeban nol dan asumsi penerusan BI Rate → *reverse repo* 3 bulan dan yield
+  - [ ] Fase 4 (b): dampak BI Rate +50 bp ke beban bunga lewat akuntansi *refixing*. Data ada sejak 2026-12-23 (paparan: `docs/data.md` "Data bagian B"); SKB
+        berbeban nol dikeluarkan (keputusan pengguna 2026-12-23). Masih perlu asumsi penerusan BI Rate → *reverse repo* 3 bulan dan yield
   - [ ] B, prasyarat (`laut.profil_utang`, dikumpulkan 2026-12-23)
     - [x] Profil jatuh tempo SBN per seri; *refixing* resmi untuk 9 titik awal uji mundur; batas 60% dan 3% PDB; konversi pusat → *general government*
-    - [ ] *Refixing* pinjaman 2026Q3: tidak terbit, perlu keputusan pengguna (usul: porsi akhir 2024)
-    - [ ] Jalur 2030–2031: jalur resmi berhenti di 2029, perlu keputusan pengguna (tahan 2029, IMF, atau horizon 2029Q4)
+    - [x] *Refixing* pinjaman 2026Q3: tidak terbit; dipakai porsi akhir 2024 (keputusan pengguna 2026-12-23)
+    - [x] Jalur 2030–2031: jalur resmi berhenti di 2029; nilai 2029 ditahan, IMF hanya pembanding (keputusan pengguna 2026-12-23)
     - [ ] Jadwal pokok pinjaman per tahun setelah 2027: belum ada sumber resmi. Cek Buku II Nota Keuangan 2027 dan LKPK 2025 bila terbit
-  - [ ] B: simulasi, uji mundur 2015Q4–2023Q4, lalu fan chart
+  - [ ] B: rincian mekanis (ditulis sebelum hasil), simulasi, uji mundur 2015Q4–2023Q4, lalu fan chart. **Siap dikerjakan**
   - [ ] Rutin per kuartal: baris APBN KiTa baru + rincian valas utang 2026Q3 (diperlukan untuk dekomposisi 2026Q4; turunan Rp3.160,7 T
         tersedia, F450)
 - [x] Data guncangan lingkungan: hotspot kuartalan 2000Q4–2026Q4 (`firms_hotspot_quarterly.csv`, 2026-10-22). Seri

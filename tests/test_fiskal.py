@@ -96,7 +96,7 @@ def test_debt_stock_rejects_copied_quarter():
     q = pd.DataFrame({"debt": [2795.8, 2507.5, 3091.1, 3113.6], "debt_fx": 1000.0}, index=idx)
     none = pd.DataFrame({"debt": [], "debt_fx": []}, index=pd.PeriodIndex([], freq="Q"), dtype=float)
     assert debt_stock(q, none).loc["2015Q2", "debt"] == fiskal.DEBT_FIX["2015Q2"][0]
-    assert debt_stock(q, none).loc["2026Q3", "sumber_utang"] == "sementara"
+    assert debt_stock(q, none).loc["2026Q3", "sumber_utang"] == "sementara (valas turunan)"
     later = pd.concat([q, pd.DataFrame({"debt": [10300.0], "debt_fx": [3100.0]}, index=pd.PeriodIndex(["2026Q3"], freq="Q"))])
     assert debt_stock(later, none).loc["2026Q3"].tolist() == [10300, 3100, "QPSD"]   # angka terbit mengganti sementara
     q.loc["2015Q4", "debt"] = 3091.1

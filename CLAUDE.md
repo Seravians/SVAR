@@ -95,7 +95,7 @@ pengguna, backlog): `ROADMAP.md`. Centang di sana saat tugas selesai.
   fiskal, dan lingkungan. Uji stabilitas 2005Q3, 2016Q3, 2020Q1, dan 2026Q1 selesai 2026-10-24.
   Dinamika utang r − g selesai 2026-12-23 (`laut.fiskal`); kanal fiskal di SVAR diestimasi 2026-12-23
   (persamaan fiskal tidak teridentifikasi, baseline tetap); desain stochastic DSA disetujui dan datanya dikumpulkan
-  2026-12-23 (`laut.profil_utang`), menunggu keputusan pengguna soal jalur 2030–2031 dan *refixing* pinjaman.
+  2026-12-23 (`laut.profil_utang`), keputusan pengguna lengkap, simulasi belum dimulai.
 - **Fase 4, skenario.** Buat forecast kondisional untuk (a) MSCI Standalone (besaran guncangan dari event study; pembanding
   outflow: pasif US$5,6 mlr, F006; pasif + aktif US$4,3–13,1 mlr, F156),
   (b) kenaikan BI Rate +50 bp, (c) depresiasi rupiah, (d) karhutla berkepanjangan. Sertakan pita ketidakpastian.

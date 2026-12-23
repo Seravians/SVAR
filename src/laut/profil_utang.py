@@ -400,11 +400,12 @@ def kurs_seri(t: pd.DataFrame) -> float:
 
 def utang_valas_turunan(d: dict) -> pd.DataFrame:
     """Utang valas = SBN valas + pinjaman luar negeri (SULNI) × kurs di berkas SBN. Dibandingkan dengan angka resmi di tanggal lain."""
+    resmi = d["fiskal"]["debt_fx"].mask(d["fiskal"]["sumber_utang"].str.startswith("sementara"))   # `DEBT_NEW` memakai turunan ini
     r = {}
     for tgl, t in d["seri"].groupby("tanggal"):
         q = pd.Period(tgl, "Q")
         ln = d["sulni"].loc[q.asfreq("M"), "posisi"] * kurs_seri(t) / 1e6
-        r[q] = {"sbn_valas": t.loc[t["valuta"].ne("IDR"), "posisi_t"].sum(), "pinjaman_ln": ln, "resmi": d["fiskal"].at[q, "debt_fx"]}
+        r[q] = {"sbn_valas": t.loc[t["valuta"].ne("IDR"), "posisi_t"].sum(), "pinjaman_ln": ln, "resmi": resmi.at[q]}
     x = pd.DataFrame(r).T
     x["turunan"] = x["sbn_valas"] + x["pinjaman_ln"]
     x["selisih_%"] = (x["turunan"] / x["resmi"] - 1) * 100

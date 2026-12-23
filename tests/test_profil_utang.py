@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from laut import profil_utang as pu
-from laut.fiskal import MANIFEST
+from laut.fiskal import DEBT_NEW, MANIFEST
 
 PDF_ID = """As of September 30, 2026
 I. TRADABLE SECURITIES
@@ -129,7 +129,9 @@ def test_official_disagreement_on_2017_refixing_is_kept(d):
 def test_derived_foreign_debt_replays_official_figures(d):
     x = pu.utang_valas_turunan(d)
     assert x.loc["2018Q4":"2026Q2", "selisih_%"].abs().max() < 1
-    assert np.isnan(x.at[pd.Period("2026Q3"), "resmi"]) and x.at[pd.Period("2026Q3"), "turunan"] == pytest.approx(3160.7, abs=0.1)
+    q = pd.Period("2026Q3")
+    assert np.isnan(x.at[q, "resmi"]) and x.at[q, "turunan"] == pytest.approx(DEBT_NEW["2026Q3"][1], abs=0.01)
+    assert d["fiskal"].at[q, "debt_fx"] == pytest.approx(DEBT_NEW["2026Q3"][1])
 
 
 def test_external_loan_schedule_matches_actual_payments(d):

@@ -54,8 +54,9 @@ SSKI_SPAN = ("2021Q1", "2024Q4")
 # QPSD 2015Q2 = salinan persis 2014Q2. Pengganti: Bappenas, Laporan Ekonomi Triwulan II 2015, Tabel 15 (sumber Kemenkeu):
 # total 2.864,18; valas = pinjaman luar negeri 689,38 + SBN valas 554,29.
 DEBT_FIX = {"2015Q2": (2864.18, 689.38 + 554.29)}
-# Kuartal yang belum terbit di QPSD (2026Q3: F398, rincian valas belum ada). Tidak dipakai lagi begitu QPSD memuatnya.
-DEBT_NEW = {"2026Q3": (10326.93, np.nan)}
+# Kuartal yang belum terbit di QPSD. Tidak dipakai lagi begitu QPSD memuatnya. 2026Q3: total F398; valas = turunan F450
+# (`profil_utang.utang_valas_turunan`), bukan angka resmi, dipakai atas keputusan pengguna 2026-12-23.
+DEBT_NEW = {"2026Q3": (10326.93, 3160.67)}
 
 # (file, kata kunci baris) untuk angka realisasi tahunan
 SEKI_ROWS = {
@@ -213,7 +214,7 @@ def debt_stock(qpsd: pd.DataFrame, sski: pd.DataFrame) -> pd.DataFrame:
     d["sumber_utang"] = "QPSD"
     d.loc[s.index, "sumber_utang"] = "SSKI"
     new = {q: v for q, v in DEBT_NEW.items() if pd.Period(q, "Q") not in qpsd.dropna(subset=["debt"]).index}
-    for table, label in ((DEBT_FIX, "koreksi"), (new, "sementara")):
+    for table, label in ((DEBT_FIX, "koreksi"), (new, "sementara (valas turunan)")):
         for q, (tot, fx) in table.items():
             d.loc[pd.Period(q, "Q"), ["debt", "debt_fx"]] = [tot, fx]
             d.loc[pd.Period(q, "Q"), "sumber_utang"] = label

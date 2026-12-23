@@ -957,8 +957,16 @@ memerlukan aturan a priori. Sumber dan cacat data: `docs/data.md`.
 - **Primer:** jalur resmi tetap, dan sebagai pembanding aturan reaksi terhadap utang (Bohn 1998; Celasun dkk. 2006). **SFA:** rata-rata historis +0,41 pp per tahun, dan nol.
 - **Uji sebelum dipakai:** simulasi mundur dari 2015Q4–2023Q4 (9 titik awal, horizon 4 dan 8 kuartal). Pita 80% harus memuat realisasi di ≥ 11 dari 18 pasangan, terpisah untuk
   utang/PDB dan bunga/pendapatan. Bila gagal, fan chart hanya ilustrasi dan peluangnya tidak dikutip di paper.
-- **Prasyarat data, belum ada:** (1) profil jatuh tempo dan *refixing* dari DJPPR; (2) jalur resmi 2027–2031; (3) sumber resmi batas 60% dan 3% PDB untuk ledger; (4) konversi
-  pemerintah pusat → *general government* bila ambang S&P mau dipakai. Tanpa (1) dan (2), B tidak dimulai.
+- **Prasyarat data, dikumpulkan 2026-12-23** (`docs/data.md` "Data bagian B"): (1) profil jatuh tempo dan *refixing*; (2) jalur resmi, tetapi hanya sampai 2029; (3) batas 60% dan
+  3% PDB; (4) konversi pemerintah pusat → *general government*.
+
+***Bagian B: keputusan pengguna 2026-12-23*** (melengkapi desain di atas, ditetapkan sebelum simulasi).
+1. **2030–2031:** nilai 2029 ditahan. Jalur IMF (F446, basis *general government*) hanya pembanding dan tidak masuk titik tengah. Horizon tetap 2031Q4.
+2. ***Refixing* pinjaman 2026Q3:** porsi tersirat akhir 2024 (78,8%), sehingga utang total ≈25,3%. Batas tanpa asumsi 14,9–28,1% dilaporkan sebagai kepekaan.
+3. **Titik tengah:** 2027 = UU 26/2026; 2028–2029 = titik tengah rentang KEM-PPKF 2027 Pemutakhiran. Asumsi yield dan kurs resmi sudah lebih optimistis daripada pasar (F399).
+4. **Utang valas 2026Q3:** Rp3.160,67 T hasil turunan (F450) mengisi `fiskal.DEBT_NEW`, berlabel "sementara (valas turunan)". Begitu QPSD terbit, angkanya otomatis diganti.
+5. **Fase 4 (b):** SBN yang kuponnya dikembalikan BI (Rp309,7 T; dengan terbitan 2022, 349,7 T) dikeluarkan dari paparan BI Rate +50 bp. Belum jelas apakah pos bunga APBN sudah
+   neto dari pengembalian itu, dan ini dicatat sebagai keterbatasan.
 
 **Rujukan** (metadata dicek di Crossref 23/12; isi lengkap belum dibaca): Blanchard & Perotti 2002 (10.1162/003355302320935043) untuk identifikasi fiskal dengan informasi kelembagaan;
 Favero & Giavazzi 2007 (10.3386/w12822) untuk VAR fiskal yang memuat utang; Leeper, Walker & Yang 2009 (10.3386/w14630); Bohn 1998 (10.1162/003355398555793); Celasun,

@@ -9,7 +9,7 @@ peristiwa November ditambahkan 2026-12-23. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). Blok fiskal: tahap 1
 (data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) diestimasi 2026-12-23 (persamaan fiskal tidak
-teridentifikasi, baseline tetap); data bagian B dikumpulkan 2026-12-23, menunggu keputusan pengguna (jalur 2030–2031, *refixing* pinjaman). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+teridentifikasi, baseline tetap); data dan keputusan bagian B lengkap 2026-12-23, simulasi belum dimulai. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
 
 ## 2026-12-23 (sesi kelima): data prasyarat bagian B (stochastic DSA)
 - **Lingkup:** permintaan pengguna: kumpulkan data saja. **Tidak ada simulasi, estimasi, atau fan chart.** Desain B tidak diubah.
@@ -23,19 +23,19 @@ teridentifikasi, baseline tetap); data bagian B dikumpulkan 2026-12-23, menunggu
   - (4) Bunga/pendapatan konsolidasian LKPK 2024 = 15,0% (pusat 17,1%).
 - **Verifikasi:** test **216/216 lolos** (+18). 599 baris transkripsi dan 8 kutipan hukum dicek mesin di halaman yang dikutip; 86 baris tidak bisa dicek mesin (46 gambar, 40 IMF dari salinan teks).
   Jumlah per seri = total tercetak di 13/13 tanggal.
-- **Status B:** uji mundur bisa dimulai. Fan chart 2026Q4–2031Q4 **menunggu dua keputusan** (butir 1 dan 2 di bawah).
+- **Status B:** semua prasyarat terpenuhi. Simulasi belum dimulai.
 - **Masalah terbuka:** Buku II Nota Keuangan 2027 dan lampiran Perpres 115/2026 tidak ditemukan; LKPK 2025 belum bisa diunduh; perlakuan APBN atas kupon SKB yang
   dikembalikan BI belum jelas.
 
-**Keputusan pengguna yang ditunggu:**
-1. Jalur 2030–2031: tahan nilai 2029, pakai IMF, atau pendekkan horizon ke 2029Q4.
-2. *Refixing* pinjaman 2026Q3: porsi akhir 2024 (78,8%), dengan batas 14,9–28,1% sebagai kepekaan?
-3. Titik di dalam rentang KEM-PPKF: titik tengah, atau angka UU untuk 2027?
-4. Isi `DEBT_NEW` 2026Q3 dengan utang valas turunan Rp3.160,7 T?
-5. Fase 4 (b): SKB berbeban nol dikeluarkan dari paparan?
+**Keputusan pengguna (2026-12-23, malam; rincian: `metode-fase3.md` "Bagian B: keputusan pengguna"):**
+1. 2030–2031 menahan nilai 2029; IMF hanya pembanding.
+2. *Refixing* pinjaman 2026Q3 = porsi akhir 2024 (78,8%); kepekaan 14,9–28,1% utang total.
+3. Titik tengah: UU untuk 2027, titik tengah rentang KEM-PPKF untuk 2028–2029.
+4. `DEBT_NEW` 2026Q3 diisi utang valas turunan Rp3.160,67 T. **Sudah dikerjakan**: hanya baris 2026Q3 di `fiskal_kuartalan.csv` yang berubah.
+5. SKB yang kuponnya dikembalikan BI dikeluarkan dari paparan Fase 4 (b).
 
 **Tugas berikutnya (24/12 →):**
-1. Setelah keputusan 1–3: **bagian B**, mulai dari uji mundur 2015Q4–2023Q4. Setelah keputusan 5: Fase 4 (b) lewat akuntansi *refixing*.
+1. **Bagian B**: rincian mekanis dulu, lalu uji mundur 2015Q4–2023Q4, lalu fan chart. Sesudahnya Fase 4 (b) dan (c).
 2. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
 3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
 4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.

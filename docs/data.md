@@ -348,7 +348,8 @@ simulasi bergeser. Berkas SULNI baru: ganti juga kode `sulni202612` di modul.
   Ini turunan, bukan angka resmi.
 
 **Utang valas 2026Q3** belum terbit (QPSD dan SUSPI berhenti di 2026Q2). Turunan: SBN valas 1.851,3 + pinjaman luar negeri SULNI US$73,24 mlr = **3.160,7 T (30,6%)**. Cara yang sama
-menghasilkan selisih di bawah 1% terhadap angka resmi di 2018Q4–2026Q2. Belum dipakai di `DEBT_NEW`.
+menghasilkan selisih di bawah 1% terhadap angka resmi di 2018Q4–2026Q2. Dipakai di `fiskal.DEBT_NEW` sejak 2026-12-23 (keputusan pengguna) dengan label
+"sementara (valas turunan)", sampai QPSD terbit.
 
 **Proyeksi resmi.** Jalur utama: UU 26/2026 (2027) dan KEM-PPKF 2027 Pemutakhiran (2027–2029, hlm. PDF 95–96). **Tidak ada jalur resmi untuk 2030–2031.**
 
@@ -368,7 +369,7 @@ menghasilkan selisih di bawah 1% terhadap angka resmi di 2018Q4–2026Q2. Belum 
 - **Asumsi kurs dan yield sudah di bawah pasar** per 23 Des 2026 (F399: yield +122 bp, kurs +5,4% terhadap asumsi UU).
 - **Pembanding:** NK 2026 (makro s.d. 2029; kerangka fiskal tidak ditemukan tercetak), NK 2025 (makro dan fiskal s.d. 2029), RPJMN 2025–2029 (sasaran PDB 7,5/7,7/8,0%). Bila berbeda dipakai
   KEM-PPKF Pemutakhiran, karena paling baru dan konsisten dengan UU. Sasaran RPJMN adalah target, bukan proyeksi.
-- **Cadangan sampai 2031:** IMF Country Report 26/10 (staf, 16 Des 2025), basis *general government*. Dipakai hanya bila pengguna memutuskan.
+- **Cadangan sampai 2031:** IMF Country Report 26/10 (staf, 16 Des 2025), basis *general government*. Keputusan pengguna 2026-12-23: pembanding saja; titik tengah 2030–2031 = nilai 2029.
 - **Belum ditemukan:** Buku II Nota Keuangan 2027 (situs DJA hanya memuat Buku I dan III) dan lampiran Perpres 115/2026.
 
 **Uji mundur 2015Q4–2023Q4: tersedia untuk 9 titik awal**, tahun Y+1 dan Y+2, dari dokumen yang terbit di tahun Y. Makro dan postur dari Nota Keuangan 2016–2024; kerangka fiskal dari NK
