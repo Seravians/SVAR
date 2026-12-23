@@ -1187,6 +1187,26 @@ Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan 
     disebut sebagai temuan.
   - Inflasi turun di h = 8 di 12 dari 12 kombinasi, tetapi kecil dan semua pita memuat nol.
 
+**Hasil skenario (c), depresiasi rupiah 10% (2026-12-23; `output/2026-12-23/skenario_kurs_*.csv`, `skenario_dinamis.csv`, `skenario_svar.png`).**
+- **Akuntansi statis, posisi 2026Q3:** utang naik Rp316 T, **utang/PDB +1,23 pp**. Bunga valas setahun 121,8 T, jadi bunga **+12,2 T**.
+- **Bunga/pendapatan: tandanya bergantung pada sisi pendapatan.** Pendapatan tetap: **+0,35 pp**. Bila pendapatan ikut naik menurut sensitivitas resmi (+5,3 T per Rp100/US$, jadi +95 T): **−0,16 pp**.
+  Belanja menurut tabel yang sama naik 109 T, jadi defisit melebar ±14 T. Rasio bunga/pendapatan saja karena itu bisa menyesatkan untuk skenario kurs.
+- Ekstrapolasi sensitivitas resmi ke Rp1.788/US$ (18 kali satuan tabel) memakai asumsi linear milik sumbernya, yang menyebut angkanya "bersifat indikatif".
+- **Dinamis (permanen sejak 2027Q1):** utang/PDB +1,15 s.d. +1,22 pp di 2027Q4 dan +0,9 s.d. +1,0 pp di 2031Q4, karena pertumbuhan nominal mengikis tambahannya. Bunga/pendapatan ±0,3 pp sepanjang horizon (pendapatan tetap).
+- **SVAR terhadap depresiasi riil 10 poin log, empat awal sampel** (Hamilton; rentang titik estimasi):
+
+  | Respons | h = 1 | h = 4 | h = 8 |
+  |---|---|---|---|
+  | BI Rate (pp) | turun, −0,29 s.d. −0,05 | **naik, 0,28 s.d. 0,78** | **naik, 0,50 s.d. 0,81** |
+  | Inflasi (pp) | turun, −1,64 s.d. −0,07 | **naik, 0,47 s.d. 0,78** | naik, 0,08 s.d. 0,48 |
+  | PDB | −0,36 s.d. 0,04, tidak teridentifikasi | naik, 0,01 s.d. 0,79 | naik, 0,27 s.d. 1,14 |
+  | Absorpsi | −0,27 s.d. 0,07, tidak teridentifikasi | turun, −0,32 s.d. −0,10 | −0,12 s.d. 0,63, tidak teridentifikasi |
+
+  - **Temuan paling kokoh: BI menaikkan suku bunga sesudah depresiasi riil.** Di h = 8 tandanya sama di 12 dari 12 kombinasi, dan keempat pita 90% Hamilton tidak memuat nol.
+  - Inflasi naik di h = 2 dan 4 di 12 dari 12 kombinasi, tetapi hanya 1 dari 4 pita (h = 4) yang tidak memuat nol. Penurunan di h = 1 tidak signifikan di keempat awal sampel.
+  - **Kenaikan PDB hanya ada di Hamilton:** 0 dari 4 awal sampel di HP dan 0 dari 4 di tren patah setanda. Arah dampak depresiasi ke PDB tidak disebut sebagai temuan.
+- **(b) dan (c) tidak saling lepas:** respons BI Rate di (c) menimbulkan biaya bunga tambahan seperti di (b). Kedua akuntansi tidak menghitungnya, dan tidak dijumlahkan di sini.
+
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
    level inflasi 2015Q4 di CPIPI (`baseline_2026()`), sampel 2003Q2–2026Q3, plus uji stabilitas (2005Q3,
