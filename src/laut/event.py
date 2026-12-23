@@ -12,8 +12,9 @@ pasar (α = 0, β = 1). Uji: t Brown–Warner (σ residu jendela estimasi × √
 antara jumlah residu L hari bergulir di jendela estimasi; kebal ekor tebal).
 
 Tahap 2 (rupiah; desain a priori di metode-fase3.md): return rupiah = −100·Δlog JISDOR (negatif = melemah) terhadap
-keranjang FX Asia FRED H.10 (KRW, MYR, THB, INR, SGD, TWD; rata-rata sederhana −100·Δlog). JISDOR ditetapkan pagi
-Jakarta, H.10 siang New York, jadi strukturnya Dimson seperti IHSG. Plasebo: MYR/THB/KRW/INR terhadap keranjang tanpa
+keranjang FX Asia FRED H.10 (KRW, MYR, THB, INR, SGD, TWD; rata-rata sederhana −100·Δlog). JISDOR = rata-rata tertimbang
+transaksi 09.00–15.00 WIB, terbit 15.15 (sebelum 5/4/2021: 08.00–09.45, terbit 10.00; F458). H.10 siang New York terbit
+sesudahnya, jadi strukturnya Dimson seperti IHSG. JISDOR hari 0 hanya memuat sebagian reaksi hari itu. Plasebo: MYR/THB/KRW/INR terhadap keranjang tanpa
 dirinya sendiri.
 
 Tahap 3 (`passthrough`; desain a priori 2026-12-23): λ = respons rupiah per 1% AR IHSG, instrumen AR EIDO di hari

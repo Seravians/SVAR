@@ -455,10 +455,10 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
   (`DEXKOUS`, `DEXMAUS`, `DEXTHUS`, `DEXINUS`, `DEXSIUS`, `DEXTAUS`), rata-rata sederhana −100·Δlog. PHP tidak
   tersedia di FRED. DXY tidak dipakai karena tidak gratis (ICE) dan karena dolar broad index (`DTWEXBGS`) memuat IDR
   sendiri.
-- **Waktu.** JISDOR ditetapkan pagi hari Jakarta. H.10 adalah kurs siang New York (±00.00 WIB hari berikutnya). Jadi
+- **Waktu** (dikoreksi 2026-12-23; semula tertulis "ditetapkan pagi hari"). JISDOR = rata-rata tertimbang transaksi 09.00–15.00 WIB, terbit 15.15 (F458). H.10 adalah kurs siang New York (±00.00 WIB hari berikutnya). Jadi
   JISDOR tanggal t baru memuat informasi H.10 tanggal AS t−1. Untuk itu dipakai **Dimson** dengan struktur yang sama
   seperti IHSG: `ASIAFX_prev` (sesi H.10 terakhir sebelum t) + `ASIAFX_same` (H.10 tanggal t). Keenam pengumuman
-  keluar setelah NYSE tutup (≥ ±03.00 WIB), sebelum JISDOR hari 0 ditetapkan, jadi hari 0 sama dengan IHSG.
+  keluar setelah NYSE tutup (≥ ±03.00 WIB), sebelum jendela transaksi JISDOR hari 0 dibuka, jadi hari 0 sama dengan IHSG.
 - **Model.** (a) Dimson keranjang Asia (utama); (b) rata-rata konstan (α saja); (c) disesuaikan pasar (α = 0, β = 1
   ke `ASIAFX_prev + ASIAFX_same`). Jendela estimasi sama dengan tahap 1 (2024-10-01 s.d. 2025-09-30) agar sebanding.
   Catatan: jendela ini memuat guncangan rupiah idiosinkratik (Maret 2025, Agustus–September 2025), sehingga σ bisa lebih
@@ -481,7 +481,7 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
     H.10 s.d. 23/10/2026. **JISDOR 28/10/2026 (18.183) adalah yang tertinggi sejak JISDOR terbit** (sebelumnya 18.171,
     8/6/2026; F247).
   - **Model Dimson** di jendela estimasi: β_prev 0,29, β_same 0,49, α −0,04%/hari, σ 0,32%/hari. β_same yang lebih
-    besar konsisten dengan JISDOR ditetapkan di tengah sesi Asia, sehingga sebagian gerak FX Asia hari yang sama sudah
+    besar konsisten dengan JISDOR sebagai rata-rata sesi Asia 09.00–15.00 WIB, sehingga sebagian gerak FX Asia hari yang sama sudah
     termuat.
 
     | Peristiwa (hari 0) | CAR[0] | t | p | CAR[0,+1] | CAR[0,+5] | Rata-rata konstan [0] | Disesuaikan [0] |
@@ -511,8 +511,8 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
   - **Keterbatasan.** (1) H.10 baru s.d. 23/10. Sampel FX dipotong di tanggal H.10 terakhir (`frame`), karena setelah
     itu `ASIAFX_same` akan diisi 0 dan `ASIAFX_prev` mengulang nilai 23/10. Jendela Oktober [0,+5] (16–23/10) lengkap;
     [0,+20] baru 6 hari. Jalankan ulang setelah FRED memperbarui H.10 (mingguan). (2) Jendela estimasi memuat guncangan rupiah idiosinkratik 2025,
-    sehingga σ (0,32%) bisa melebihi σ "normal" dan t menjadi konservatif. (3) JISDOR adalah kurs fixing satu titik
-    waktu per hari, bukan penutupan.
+    sehingga σ (0,32%) bisa melebihi σ "normal" dan t menjadi konservatif. (3) JISDOR adalah rata-rata transaksi
+    harian, bukan penutupan (dikoreksi 2026-12-23): reaksi hari 0 terbagi ke hari 0 dan +1, dan rata-rata harian membuat return berurutan berkorelasi.
 
 **Kanal premi Indonesia: data tahap 2 dan desain a priori (2026-11-01, ditulis sebelum estimasi).**
 - **Data.** `laut.sbn_benchmark` mengambil kuotasi harian Dealer Utama untuk SUN seri benchmark dari DJPPR ("Daftar
@@ -825,9 +825,8 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
   **Putusan kanal yang paling mungkin: tidak konklusif.** Untuk aturan 1, selisih harus ≥ 0,08–0,09, di sekitar selisih yang diperkirakan.
 - Yang belum dilihat: selang randomisasi, λ rata-rata jalur, identifikasi kedua, dan seluruh Tahap 2.
 
-**Koreksi waktu JISDOR (berlaku juga untuk event study tahap 2).** Dokumen dan `laut.event` menulis JISDOR ditetapkan pagi hari. Sejak 5/4/2021
-JISDOR adalah rata-rata transaksi sepanjang hari yang terbit sore (kini 09.00–15.00, terbit 15.15 WIB, menurut kutipan pencarian atas halaman BI;
-halamannya belum terbaca langsung). JISDOR hari 0 jadi memuat sebagian reaksi hari itu dan sisanya masuk hari +1, alasan tambahan untuk
+**Koreksi waktu JISDOR (berlaku juga untuk event study tahap 2).** Dokumen dan `laut.event` semula menulis JISDOR ditetapkan pagi hari; keduanya dikoreksi 2026-12-23. Sejak 5/4/2021
+JISDOR adalah rata-rata tertimbang transaksi sepanjang hari yang terbit sore (09.00–15.00, terbit 15.15 WIB; siaran pers BI 23/30/DKom dan halaman informasi kurs BI, F458). JISDOR hari 0 jadi memuat sebagian reaksi hari itu dan sisanya masuk hari +1, alasan tambahan untuk
 tidak memakai H = 0. Struktur Dimson tetap berlaku karena H.10 (siang New York) terbit sesudahnya.
 
 **Opsi yang tidak dipilih.** Restriksi tanda naratif (Antolín-Díaz & Rubio-Ramírez 2018): tanda guncangan 2026Q1 dan 2026Q2 sudah terlihat. Menunggu
@@ -1230,7 +1229,7 @@ tabel keputusan di bawah. Yang sudah terlihat saat menulis: hasil event study, s
 3. **Seri hotspot** ▸ sambungan Terra (2000Q4–2011Q4) → S-NPP (2012Q1–1/11/2026) → NOAA-20 (rasio 1,003, F349), disambung pada tumpang tindih 2012–2021, sebelum pergeseran orbit Terra (F079). Variabel HOT = 100·log(n_veg), dikurangi
    median kuartalnya. Alternatif: Terra dengan koreksi orbit.
 4. **Lapisan 1, kalibrasi (utama)** ▸ PDB 2027 −0,13 pp (Bank Dunia, F394) sebagai batas bawah yang bersumber; −0,25 dan −0,50 pp sebagai **asumsi**. Fiskal: belanja tambahan sampai Rp60 T (F262, batas atas karena mencakup banjir)
-   lewat `laut.dsa` tanpa guncangan. **Kerugian bukan penurunan PDB:** Rp440 T (F419) dan 1,9% PDB 2015 (Bank Dunia 2016, perlu ID ledger) hanya disebut sebagai pembanding.
+   lewat `laut.dsa` tanpa guncangan. **Kerugian bukan penurunan PDB:** Rp440 T (F419) dan 1,9–2% PDB 2015 (Bank Dunia 2016, F020) hanya disebut sebagai pembanding.
 5. **Lapisan 2, uji ekonometrik.** HOT_t, HOT_{t−1}, HOT_{t−2} sebagai variabel eksogen di persamaan absorpsi, PDB, dan inflasi baseline 2026. Hasilnya menggantikan asumsi lapisan 1 hanya bila **ketiganya** terpenuhi:
    (i) uji F gabungan tiga koefisien p < 0,05 setelah koreksi Holm untuk tiga persamaan, de-tren Hamilton; (ii) tanda dampak kumulatif PDB h = 4 sama di keempat awal sampel dan di minimal dua dari tiga de-tren;
    (iii) tanda itu tidak berubah tanpa 2015Q3–Q4 dan tanpa 2026Q3. Bila gagal: dilaporkan sebagai "tidak terdeteksi", lapisan 1 tetap dipakai.

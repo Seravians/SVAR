@@ -98,8 +98,9 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
       jisdor-history`, 3.255 hari sejak 20/5/2013 (F247)
 - [ ] Backfill yield SBN harian dari DJPPR *Daftar Kuotasi Harga SUN Seri Benchmark Harian* (xlsx, FR0109/FR0108/
       FR0106/FR0107 sejak 2/1/2026; ditemukan 24/10). Level berbeda dari IGSYC PHEI, jadi simpan sebagai seri terpisah
-- [ ] Kalender jatuh tempo/penerbitan SBN (DJPPR) untuk memisahkan arus asing dari redemption; cek FR0069
-      (15/4/2019) dan FR0061 (15/5/2022). **Mendesak:** asing −Rp7,86 T sejak 15/10 (F089); apakah SBSN −2,34 T
+- [ ] Kalender jatuh tempo/penerbitan SBN (DJPPR) untuk memisahkan arus asing dari redemption. ~~Cek FR0069 (15/4/2019) dan
+      FR0061 (15/5/2022)~~ **selesai 2026-12-23, keduanya cocok** (F459, `docs/data.md`); jatuh tempo per seri ada di `sbn_seri.csv`.
+      Sisa: asing −Rp7,86 T sejak 15/10 (F089); apakah SBSN −2,34 T
       pada 20/10 adalah jatuh tempo? Pencarian 23/10: tidak ada SPN-S yang jatuh tempo 20/10 (SPNS12102026 jatuh tempo
       12/10), jadi penjelasan jatuh tempo melemah. Perlu kalender resmi DJPPR
 - [x] Seri suku bunga konsisten 2000–2026 untuk menggantikan sambungan SBI → BI rate → BI-7DRR (patahan level
@@ -211,7 +212,7 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
         λ saham → rupiah 0,016 [−0,035; 0,067], **kanal tidak konklusif**, tidak kokoh terhadap 16/10. Baseline tetap; selang λ
         dipakai untuk skenario MSCI Fase 4
   - [ ] Ulangi `laut.svar lambda` dengan peristiwa MSCI 2027 (review Februari dan Mei, keputusan ≤30/6), aturan tidak diubah
-  - [ ] Koreksi keterangan waktu JISDOR di `laut.event` dan `metode-fase3.md` tahap 2 (terbit sore sejak 5/4/2021, bukan pagi)
+  - [x] Koreksi keterangan waktu JISDOR di `laut.event` dan `metode-fase3.md` tahap 2. Selesai 2026-12-23 (F458, halaman BI)
   - [ ] 2003Q2–2007Q1 (sebelum seri DJPPR mulai): belum ada sumber; CDS 5 th tanpa riwayat gratis
 - [x] Kanal energi: COMM dipecah minyak/non-BBM (+ batu bara). Selesai 2026-10-28 (`svar.split_comm`, `energy_runs`):
       aturan a priori gagal, baseline tetap; minyak naik → apresiasi riil

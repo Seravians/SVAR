@@ -235,3 +235,15 @@ def test_main_across_new_year_completes_december_and_splits_archive(monkeypatch,
     assert hist.index.tolist() == ["2026-11-30", "2026-12-28", "2026-12-29", "2026-12-31", "2027-01-04"]
     assert hist.loc["2026-12-31", "sumber"] == "kepemilikan_harian_2026.csv"
     assert hist.loc["2027-01-04", "sumber"] == "JAN.pdf"
+
+
+def test_foreign_holding_drops_coincide_with_series_redemptions():
+    """Penurunan asing 15/4/2019 dan 17/5/2022: total SBN turun tepat sebesar posisi FR0069 dan FR0061 (F459)."""
+    from laut.profil_utang import SERI
+    k = pd.read_csv(dj.ROOT / "data" / "processed" / "sbn_kepemilikan_harian.csv", parse_dates=["date"])
+    d = k.pivot(index="date", columns="kelompok", values="total")[["total", "non_residen"]].diff()
+    seri = pd.read_csv(SERI, parse_dates=["tanggal", "jatuh_tempo"])
+    for hari, nama, asing in (("2019-04-15", "FR0069", -15.27), ("2022-05-17", "FR0061", -20.97)):
+        posisi = seri[(seri["seri"] == nama) & (seri["tanggal"] < hari)].iloc[-1]["posisi_t"]
+        assert d.at[pd.Timestamp(hari), "total"] == pytest.approx(-posisi, abs=1e-3)
+        assert d.at[pd.Timestamp(hari), "non_residen"] == pytest.approx(asing, abs=0.01)

@@ -181,6 +181,13 @@ jatuh tempo dan penerbitan/lelang mengubah posisi. Δ `non_residen` terbesar (20
 diduga bertepatan dengan jatuh tempo seri FR (belum diverifikasi). Untuk event study, kendalikan kalender jatuh tempo
 atau pakai porsi asing (`non_residen`/`total`).
 
+**Penurunan kepemilikan asing di tanggal jatuh tempo (dicek 2026-12-23 terhadap `sbn_seri.csv`; F459, `tests/test_djppr.py`).**
+- 15/4/2019: total SBN −61,881 T = posisi FR0069 (61,881 T, per 12/12/2018), asing −15,27 T. 17/5/2022: total −90,434 T = posisi FR0061 (90,434 T, per 31/12/2021; jatuh tempo Minggu 15/5, hari data berikutnya 17/5), asing −20,97 T.
+  Kecocokannya sampai tiga desimal, jadi kedua penurunan terjadi di hari pelunasan seri itu. Keduanya adalah penurunan harian asing terbesar dari 3.146 perubahan.
+- Delapan dari sepuluh penurunan harian asing terbesar jatuh pada pelunasan seri (juga 16/3/2020, 17/5/2021, 15/7/2021, 16/6/2025, 15/4/2026, 15/9/2026). Dua sisanya 20 dan 23/3/2020 (COVID; pada 23/3 hanya sukuk dana haji Rp2 T yang lunas).
+- **Batas:** DJPPR tidak menerbitkan kepemilikan asing per seri, jadi porsi pelunasan dan penjualan di hari itu tidak bisa dipisah. **Aturan pakai:** perubahan asing di hari pelunasan seri tidak dibaca sebagai arus keluar.
+  Tanggalnya bisa diambil dari kolom `jatuh_tempo` di `sbn_seri.csv` (SPN yang terbit dan lunas di antara dua tanggal posisi tidak tercakup).
+
 ## Hari bursa untuk cek PHEI basi (`laut.markets`)
 
 Peringatan `[BASI]` membandingkan tanggal valuasi PHEI dengan hari bursa terakhir di arsip, yaitu IHSG ∪ JISDOR. JISDOR
