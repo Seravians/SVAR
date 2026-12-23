@@ -1081,6 +1081,31 @@ Aturan dan rincian mekanis di atas tidak diubah setelah melihat hasil.
 - **Pelajaran untuk versi berikutnya (perlu desain dan persetujuan baru):** ketidakpastian proyeksi pendapatan harus menjadi sumber guncangan, mis. galat proyeksi resmi historis (cara Celasun dkk. 2006
   atau pita galat peramal). Menambahkannya sekarang berarti menyetel model setelah melihat hasil, jadi tidak dilakukan.
 
+**Fan chart 2026Q4–2031Q4 (2026-12-23, `laut.dsa`; `output/2026-12-23/dsa_{fanchart,peluang,ringkasan}.csv`, `dsa_fanchart.png`). ILUSTRASI: kedua guncangan gagal uji mundur, jadi peluang di
+bawah tidak boleh dikutip di paper.** Dicatat supaya hasilnya bisa diperiksa, bukan sebagai prakiraan.
+- **Titik loncat 2026Q4:** utang Rp10.869 T, 41,4% PDB; bunga/pendapatan 18,1%. Desember tersirat dari outlook (dikurangi Jan–Nov, F395–F396): pendapatan 289 T, defisit 270 T, bunga 35 T
+  (Oktober 49,6; November 53,1), jadi outlook bunga 582,2 T mungkin sedikit terlampaui.
+- **Peluang di 2031Q4, varian utama (%):**
+
+  | Guncangan | Titik tengah | Bunga/pendapatan <15% | >20% | Utang/PDB >60% | Tidak stabil | Median bunga/pendapatan [pita 80%] | Median utang/PDB [pita 80%] |
+  |---|---|---|---|---|---|---|---|
+  | B1 | resmi | 94 | 0 | 0 | 9 | 13,8 [12,8; 14,8] | 35,3 [33,0; 37,6] |
+  | B1 | pasar | 3 | 0 | 0 | 16 | 16,6 [15,5; 17,7] | 36,9 [34,6; 39,3] |
+  | B2 | resmi | 65 | 3 | 0 | 16 | 14,0 [11,2; 17,6] | 36,1 [31,2; 42,6] |
+  | B2 | pasar | 24 | 18 | 0 | 22 | 17,0 [13,6; 21,3] | 37,8 [32,7; 44,5] |
+
+- **Asumsi titik tengah lebih menentukan daripada guncangan.** Mengganti yield dan kurs resmi dengan level pasar menurunkan P(<15%) dari 65 ke 24% (B2) dan dari 94 ke 3% (B1). Dengan jalur IMF (PDB 5,1–5,2%,
+  primer −0,6%), P(<15%) tinggal 2–20% di asumsi yield resmi dan 0–2% di level pasar, sedangkan P(>20%) menjadi 61–71% di level pasar.
+- **Kepekaan lain (B2, titik tengah resmi; P(<15%) / P(>20%) / P(tidak stabil)):** *refixing* 14,9% → 66/2/16; 28,1% → 65/2/16; SFA nol → 74/2/12; aturan reaksi → 66/2/17; jalur IMF → 20/21/57.
+  Rentang *refixing* tanpa asumsi hampir tidak berpengaruh, karena yield resmi hampir sama dengan bunga efektif rupiah sekarang (6,62%). Di level pasar pengaruhnya lebih besar: 31/12/20 dan 23/19/22.
+- **Utang/PDB >60%: 0% di semua varian**, kecuali jalur IMF dengan B2 (0,1–0,4%).
+- **Cek bunga 2027 (bukan masukan):** titik tengah Rp626,1 T di asumsi resmi, **−24,2 T (−3,7%)** terhadap UU 650,31 T (F443), dan 641,5 T (−8,8 T, −1,4%) di level pasar. Realisasi terhadap Nota Keuangan juga
+  biasanya lebih rendah: −8,0% (2021), −4,8% (2022), −0,3% (2023), −1,8% (2024); pengecualian +8,1% (2018) dan +6,4% (2020).
+- **Cek utang/PDB terhadap KEM-PPKF (F444):** model 39,9 / 38,6 / 37,4% di 2027–2029; resmi 40,31–40,64 / 39,90–40,36 / 39,43–40,11%. Selisih 2027 berasal dari PDB: defisit UU menyiratkan PDB Rp27.965 T (±2%, karena
+  pembulatan 2,40%), model Rp28.744 T. Sesudah itu rasio resmi turun jauh lebih lambat (±0,5 pp per tahun) daripada yang disiratkan asumsi pertumbuhannya sendiri dengan SFA historis (±1,2 pp).
+- **Aturan reaksi:** b = 0,051 (SE 0,015; 52 kuartal, HAC): primer naik 0,05 pp PDB per 1 pp utang/PDB setahun sebelumnya. Bertanda stabil, tetapi terlalu kecil untuk mengubah pita.
+- **Keterbatasan:** bunga valas ditahan; SFA tetap; simpangan BI Rate diteruskan penuh ke yield (B1); B1 menganggap tingkat PDB kembali ke tren; B2 hanya punya 60 blok yang tumpang-tindih, jadi pitanya bergerigi.
+
 **Kepekaan awal sampel baseline (2026-12-23, `laut.svar awal`; `output/2026-12-23/svar_awal_sampel*.csv`).** Ditemukan saat estimasi kanal fiskal, tanpa FIS di model.
 Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan (c) dijalankan di beberapa awal sampel.
 - **Awal sampel (`svar.START_DATES`):** 2003Q2 (baseline), 2005Q3 (BI rate menjadi acuan), 2006Q1 (kanal fiskal), 2007Q4 (kanal premi Indonesia). Keempatnya sudah dipakai proyek ini

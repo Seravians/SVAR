@@ -485,6 +485,7 @@ def gambar(fan: pd.DataFrame, t: pd.DataFrame, status: dict[str, bool], path) ->
     from laut.plotstyle import COLORS, INK, MUTED, SURFACE, plt, save, style
     fig, axes = plt.subplots(2, 2, figsize=(9.2, 6.6), facecolor=SURFACE, sharex=True, sharey="row")
     hist = pd.DataFrame({"d": 100 * t["debt"] / t["gdp4"], "int_rev": 100 * t["int"].rolling(4).sum() / t["rev"].rolling(4).sum()}).loc["2015Q1":]
+    q0, hist = hist.iloc[-1], hist.iloc[:-1]      # 2026Q4 = perkiraan: titik terbuka, pangkal pita
     judul = {"d": "Debt / GDP (%)", "int_rev": "Interest / revenue (%)"}
     for i, rasio in enumerate(judul):
         for j, s in enumerate(("B1", "B2")):
@@ -492,13 +493,15 @@ def gambar(fan: pd.DataFrame, t: pd.DataFrame, status: dict[str, bool], path) ->
             style(ax)
             f = fan[(fan.rasio == rasio) & (fan.guncangan == s)]
             m = f[f.titik_tengah == "resmi"]
-            x = pd.PeriodIndex(m.kuartal, freq="Q").to_timestamp()
+            pangkal = lambda v: np.r_[q0[rasio], v]
+            x = pd.PeriodIndex(["2026Q4", *m.kuartal], freq="Q").to_timestamp()
             for lo, hi, a in (("p05", "p95", 0.15), ("p10", "p90", 0.22), ("p25", "p75", 0.32)):
-                ax.fill_between(x, m[lo], m[hi], color=COLORS[0], alpha=a, lw=0)
-            ax.plot(x, m.p50, color=COLORS[0], lw=2, label="Median, official yield and rupiah")
+                ax.fill_between(x, pangkal(m[lo]), pangkal(m[hi]), color=COLORS[0], alpha=a, lw=0)
+            ax.plot(x, pangkal(m.p50), color=COLORS[0], lw=2, label="Median, official yield and rupiah")
             k = f[f.titik_tengah == "pasar"]
-            ax.plot(x, k.p50, color=COLORS[1], lw=1.8, ls="--", label="Median, market levels of 23 Dec 2026 held")
+            ax.plot(x, pangkal(k.p50), color=COLORS[1], lw=1.8, ls="--", label="Median, market levels of 23 Dec 2026 held")
             ax.plot(hist.index.to_timestamp(), hist[rasio], color=INK, lw=1.6)
+            ax.plot(x[0], q0[rasio], "o", mfc=SURFACE, mec=INK, ms=4.5, zorder=5, label="2026Q4 nowcast", ls="none")
             for v in ((60,) if rasio == "d" else (15, 20)):
                 ax.axhline(v, color=MUTED, lw=0.8, ls=":")
             if i == 0:
@@ -506,9 +509,9 @@ def gambar(fan: pd.DataFrame, t: pd.DataFrame, status: dict[str, bool], path) ->
                 ax.set_title(nama + ("" if status[s] else "\nIllustrative: failed the backtest"), fontsize=9.5, color=INK, loc="left")
             if j == 0:
                 ax.set_ylabel(judul[rasio], fontsize=8.5, color=MUTED)
-    axes[0, 0].legend(frameon=False, fontsize=7.5, loc="upper left")
-    save(fig, path, "Bands: 50, 80 and 90 per cent of 10,000 paths around the official-assumption median. Central government. 2026Q4 is a nowcast. "
-                    "Sources: Ministry of Finance, BI, IMF; own calculations.")
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), frameon=False, fontsize=8, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.03))
+    save(fig, path, "Bands: 50, 80 and 90 per cent of 10,000 paths, official yield and rupiah assumptions. Central government. "
+                    "Sources: Ministry of Finance, BI, IMF; own calculations.", (0, 0.07, 1, 1))
 
 
 def main() -> int:

@@ -199,3 +199,31 @@ def test_most_of_the_backtest_error_comes_from_official_projections_not_the_engi
     for h in dsa.HORIZON:
         for r in ("d", "int_rev"):
             assert m.at[h, f"{r}_galat_mesin"] < 0.35 * m.at[h, f"{r}_galat_resmi"]
+
+
+def test_imf_variant_replaces_growth_deflator_and_fiscal_ratios_only(kini, basis):
+    j = dsa.jalur_imf(kini["proyeksi"])
+    b = dsa.susun_basis(kini, "2026Q4", dsa.AKHIR, jalur=j)
+    x = {k: v[0] for k, v in dsa.simulasi(b).items()}
+    th = b.index.year
+    assert j["pdb_riil"].tolist() == [5.1, 5.2, 5.2, 5.2, 5.2] and set(j["inflasi"]) == {2.5}
+    assert 100 * x["pb"][th == 2027].sum() / x["y"][th == 2027].sum() == pytest.approx(-0.6)
+    assert 100 * x["rev"][th == 2031].sum() / x["y"][th == 2031].sum() == pytest.approx(14.3 * dsa.RASIO_PUSAT_GG)
+    assert np.array_equal(b.e, basis.e) and np.array_equal(b.y10, basis.y10)
+
+
+def test_2027_interest_check_against_the_budget_law(kini):
+    """Cek, bukan masukan (F443: Rp650,31 T). Selisih sekitar −4% (asumsi resmi) dan −1% (pasar)."""
+    bunga = {v: dsa.simulasi(dsa.susun_basis(kini, "2026Q4", dsa.AKHIR, v))["int"][0, :4].sum() for v in ("resmi", "pasar")}
+    assert bunga["resmi"] == pytest.approx(626.1, abs=0.5) and bunga["pasar"] == pytest.approx(641.5, abs=0.5)
+    assert bunga["resmi"] < bunga["pasar"] < dsa.BUNGA_UU_2027
+
+
+def test_probability_thresholds_read_the_right_ratio(basis):
+    n, H = 4, len(basis.index)
+    x = {k: np.repeat(v, n, axis=0) for k, v in dsa.simulasi(basis).items()}
+    x["int_rev"], x["d"] = np.full((n, H), 17.0), np.full((n, H), 40.0)
+    x["int_rev"][0, -1], x["int_rev"][1, 5], x["d"][2, -1] = 14.9, 20.1, 60.1
+    r = dsa.ringkas(x, basis.index, 41.0)
+    assert (r["P(b/p<15)"], r["P(b/p>20)"], r["P(d>60)"]) == (25.0, 0.0, 25.0)
+    assert (r["pernah b/p<15"], r["pernah b/p>20"], r["pernah d>60"]) == (25.0, 25.0, 25.0)
