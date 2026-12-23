@@ -1207,6 +1207,50 @@ Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan 
   - **Kenaikan PDB hanya ada di Hamilton:** 0 dari 4 awal sampel di HP dan 0 dari 4 di tren patah setanda. Arah dampak depresiasi ke PDB tidak disebut sebagai temuan.
 - **(b) dan (c) tidak saling lepas:** respons BI Rate di (c) menimbulkan biaya bunga tambahan seperti di (b). Kedua akuntansi tidak menghitungnya, dan tidak dijumlahkan di sini.
 
+**Fase 4, skenario (a) MSCI Standalone dan (d) karhutla berkepanjangan: rancangan a priori (2026-12-23). MENUNGGU PERSETUJUAN; belum ada yang dihitung.** Pilihan yang disarankan ditandai ▸, alternatifnya ada di
+tabel keputusan di bawah. Yang sudah terlihat saat menulis: hasil event study, selang λ, respons SVAR skenario (c), dan seri hotspot s.d. 2026Q4. Yang belum: koefisien hotspot mana pun di SVAR.
+
+***(a) MSCI Standalone***
+1. **Pertanyaan.** Bila MSCI memutuskan Standalone (≤30 Jun 2027, F005), berapa dampak *langsung* pengumumannya ke rupiah dan makro, dan seberapa besar dampak yang tidak bisa dikatakan oleh data?
+2. **Guncangan saham S** ▸ CAR IHSG (Dimson EEM) pengumuman konsultasi Standalone 15/10/2026, satu-satunya peristiwa yang menyebut Standalone: tengah = [0,+5] **−5,1** (p 0,06), berat = [0,+1] **−14,7** (p < 0,01).
+   Enam peristiwa lain hanya pembanding.
+3. **Antisipasi.** Konsultasi sudah menaikkan peluang Standalone, jadi keputusan hanya membawa sisa dampaknya: S_sisa = S·(1 − π)/π, dengan π = kenaikan peluang yang sudah tercermin di harga sejak 15/10.
+   ▸ π = 0,5 sebagai titik (S_sisa = S), 0,25 dan 0,75 sebagai kepekaan. **π adalah asumsi**; tidak ada harga pasar yang mengukurnya.
+4. **Saham → rupiah.** Δrupiah = λ × S_sisa untuk **seluruh selang λ [−0,035; 0,067]** (hasil instrumen EIDO, 2026-12-23), dilaporkan sebagai rentang. Titik 0,016 tidak dilaporkan sendiri. Koefisien `EQ_REL` di SVAR tidak dipakai.
+5. **Rupiah → makro.** Δrupiah masuk sebagai guncangan REER di 2027Q3, lewat `svar.scaled_response` di keempat `START_DATES`, h = 0..8, dengan aturan pelaporan skenario (b) dan (c). Akuntansi utang diskalakan dari skenario (c).
+6. **Kanal yang tidak tercakup λ:** arus keluar bertahap sesudah enam hari bursa. ▸ Tidak diubah menjadi angka rupiah atau yield, karena proyek ini tidak punya taksiran dampak arus ke harga. Ditampilkan dua hal:
+   (i) arus keluar US$5,6 mlr (F006) dan US$4,3–13,1 mlr (F156) terhadap cadangan devisa (F388); (ii) tabel satuan: dampak per 10% depresiasi (skenario c) dan per 50 bp (skenario b), supaya pembaca bisa memasukkan asumsinya.
+7. **Aturan pelaporan.** Arah disebut hanya bila tandanya sama di seluruh selang λ dan keempat awal sampel. **Selang λ memuat nol, jadi arah rupiah pasti dilaporkan "tidak teridentifikasi".** Nilai skenario ini adalah
+   *batas atas* dampak langsung, bukan ramalan. Bila batas itu kecil, kesimpulannya "dampak langsung lewat rupiah terbatas", bukan "Standalone tidak berbahaya".
+8. **Pembaruan sesudah keputusan:** CAR keputusan sebenarnya menggantikan S_sisa, aturan lain tetap. Hasil sebelum keputusan disimpan supaya bisa dinilai.
+
+***(d) Karhutla berkepanjangan***
+1. **Pertanyaan.** Bila musim kebakaran 2027 seberat 2026, berapa dampaknya ke PDB, inflasi, dan fiskal dibanding musim biasa?
+2. **Definisi** ▸ hotspot 2027Q3–Q4 = 2026Q3–Q4, dibanding median kuartal yang sama 2001–2025. Skenario ini gabungan El Niño dan kebakaran; keduanya tidak dipisahkan.
+3. **Seri hotspot** ▸ sambungan Terra (2000Q4–2011Q4) → S-NPP (2012Q1–1/11/2026) → NOAA-20 (rasio 1,003, F349), disambung pada tumpang tindih 2012–2021, sebelum pergeseran orbit Terra (F079). Variabel HOT = 100·log(n_veg), dikurangi
+   median kuartalnya. Alternatif: Terra dengan koreksi orbit.
+4. **Lapisan 1, kalibrasi (utama)** ▸ PDB 2027 −0,13 pp (Bank Dunia, F394) sebagai batas bawah yang bersumber; −0,25 dan −0,50 pp sebagai **asumsi**. Fiskal: belanja tambahan sampai Rp60 T (F262, batas atas karena mencakup banjir)
+   lewat `laut.dsa` tanpa guncangan. **Kerugian bukan penurunan PDB:** Rp440 T (F419) dan 1,9% PDB 2015 (Bank Dunia 2016, perlu ID ledger) hanya disebut sebagai pembanding.
+5. **Lapisan 2, uji ekonometrik.** HOT_t, HOT_{t−1}, HOT_{t−2} sebagai variabel eksogen di persamaan absorpsi, PDB, dan inflasi baseline 2026. Hasilnya menggantikan asumsi lapisan 1 hanya bila **ketiganya** terpenuhi:
+   (i) uji F gabungan tiga koefisien p < 0,05 setelah koreksi Holm untuk tiga persamaan, de-tren Hamilton; (ii) tanda dampak kumulatif PDB h = 4 sama di keempat awal sampel dan di minimal dua dari tiga de-tren;
+   (iii) tanda itu tidak berubah tanpa 2015Q3–Q4 dan tanpa 2026Q3. Bila gagal: dilaporkan sebagai "tidak terdeteksi", lapisan 1 tetap dipakai.
+6. **Daya uji dilaporkan sebelum koefisien dibaca:** simulasi dampak terkecil yang terdeteksi dengan peluang 80%. Hanya ada sekitar empat musim besar (2015, 2019, 2023, 2026) dan produksi kehutanan dan pertanian provinsi terdampak kecil terhadap PDB
+   nasional, jadi hasil "tidak terdeteksi" adalah dugaan awal saya dan tidak membuktikan dampaknya nol.
+7. **Kepekaan:** indeks ENSO (ONI, NOAA) sebagai kontrol; bila koefisien HOT hilang, hasilnya ditulis sebagai dampak El Niño. Di luar cakupan: kesehatan (F347), kerugian lingkungan, dan dampak ke negara tetangga.
+
+***Keputusan yang diperlukan*** (▸ = saran; cukup dijawab "setuju semua" atau nomor yang diubah)
+
+| No. | Hal | ▸ Saran | Alternatif |
+|---|---|---|---|
+| a1 | Guncangan saham | CAR 15/10: −5,1 dan −14,7 | rata-rata lima peristiwa instrumen; preseden Yordania −54% |
+| a2 | Antisipasi | π = 0,25 / 0,5 / 0,75 | dampak penuh tanpa koreksi antisipasi |
+| a3 | Arus keluar bertahap | tidak dikonversi, hanya tabel satuan | asumsikan depresiasi tertentu per US$1 mlr |
+| a4 | Waktu | 2027Q3 | 2027Q2 (kuartal keputusan) |
+| d1 | "Berkepanjangan" | 2027 mengulang 2026 | berlanjut sepanjang 2027Q1–Q4 |
+| d2 | Peran model | kalibrasi utama, SVAR sebagai uji | SVAR utama |
+| d3 | Besaran PDB | −0,13 (sumber), −0,25 dan −0,50 (asumsi) | hanya −0,13 |
+| d4 | Seri hotspot | sambungan Terra → S-NPP → NOAA-20 | Terra dengan koreksi orbit |
+
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
    level inflasi 2015Q4 di CPIPI (`baseline_2026()`), sampel 2003Q2–2026Q3, plus uji stabilitas (2005Q3,
