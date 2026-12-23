@@ -18409,205 +18409,204 @@ month,series,province_iso,province,n_veg,n_veg_high,frp_veg_mw
 2026-08,modis,ID-KU,North Kalimantan,215,57,5369.8
 2026-08,modis,ID-YO,Special Region of Yogyakarta,1,0,9.3
 2026-08,n20,ID-BA,Bali,18,0,70.6
-2026-08,n20,ID-NB,West Nusa Tenggara,1491,37,8936.2
-2026-08,n20,ID-BT,Banten,170,5,709.0
-2026-08,n20,ID-JT,Central Java,693,10,2291.9
-2026-08,n20,ID-JB,West Java,624,13,2909.2
-2026-08,n20,ID-KT,Central Kalimantan,32679,1001,243882.0
-2026-08,n20,ID-KS,South Kalimantan,7319,217,54451.0
-2026-08,n20,ID-KB,West Kalimantan,39898,1756,398744.9
-2026-08,n20,ID-ST,Central Sulawesi,1735,60,11727.3
-2026-08,n20,ID-GO,Gorontalo,376,4,2580.2
-2026-08,n20,ID-SA,North Sulawesi,402,1,2291.2
-2026-08,n20,ID-SN,South Sulawesi,1557,37,8875.2
-2026-08,n20,ID-SG,Southeast Sulawesi,873,23,6340.2
+2026-08,n20,ID-NB,West Nusa Tenggara,1550,39,9353.2
+2026-08,n20,ID-BT,Banten,184,5,728.9
+2026-08,n20,ID-JT,Central Java,703,10,2325.8
+2026-08,n20,ID-JB,West Java,642,13,2984.4
+2026-08,n20,ID-KT,Central Kalimantan,32706,1001,243956.5
+2026-08,n20,ID-KS,South Kalimantan,7583,217,55342.0
+2026-08,n20,ID-KB,West Kalimantan,39920,1756,399116.0
+2026-08,n20,ID-ST,Central Sulawesi,1744,60,11751.2
+2026-08,n20,ID-GO,Gorontalo,379,4,2584.9
+2026-08,n20,ID-SA,North Sulawesi,410,1,2321.7
+2026-08,n20,ID-SN,South Sulawesi,1589,37,8951.0
+2026-08,n20,ID-SG,Southeast Sulawesi,883,23,6382.1
 2026-08,n20,ID-SR,West Sulawesi,594,11,3810.2
-2026-08,n20,ID-AC,Aceh,425,8,3667.5
+2026-08,n20,ID-AC,Aceh,429,8,3675.2
 2026-08,n20,ID-BE,Bengkulu,183,8,1476.5
-2026-08,n20,ID-JA,Jambi,1445,63,10873.1
-2026-08,n20,ID-LA,Lampung,1361,54,8718.7
-2026-08,n20,ID-RI,Riau,1693,45,9851.5
-2026-08,n20,ID-SB,West Sumatra,163,5,1074.8
-2026-08,n20,ID-SS,South Sumatra,7461,310,58538.1
+2026-08,n20,ID-JA,Jambi,1407,63,10825.0
+2026-08,n20,ID-LA,Lampung,1360,54,8719.1
+2026-08,n20,ID-RI,Riau,1704,45,9861.5
+2026-08,n20,ID-SB,West Sumatra,175,5,1106.8
+2026-08,n20,ID-SS,South Sumatra,7490,312,58733.6
 2026-08,n20,ID-SU,North Sumatra,344,4,2288.1
-2026-08,n20,ID-NT,East Nusa Tenggara,3547,79,23379.3
-2026-08,n20,ID-MA,Maluku,3567,100,22504.9
-2026-08,n20,ID-MU,North Maluku,957,14,4745.6
-2026-08,n20,ID-JI,East Java,1989,38,9599.7
-2026-08,n20,ID-BB,Bangka-Belitung Islands,1891,58,14991.2
-2026-08,n20,ID-KR,Riau Islands,328,13,2418.5
-2026-08,n20,ID-PA,Papua,16137,522,133152.1
-2026-08,n20,ID-PB,West Papua,2169,79,23033.5
-2026-08,n20,ID-KI,East Kalimantan,8429,205,65460.1
-2026-08,n20,ID-KU,North Kalimantan,1570,80,21204.8
+2026-08,n20,ID-NT,East Nusa Tenggara,3652,82,24359.8
+2026-08,n20,ID-MA,Maluku,3586,100,22650.9
+2026-08,n20,ID-MU,North Maluku,976,14,4866.5
+2026-08,n20,ID-JI,East Java,2022,37,9736.1
+2026-08,n20,ID-BB,Bangka-Belitung Islands,1905,58,15154.3
+2026-08,n20,ID-KR,Riau Islands,323,13,2389.1
+2026-08,n20,ID-PA,Papua,16112,515,132893.8
+2026-08,n20,ID-PB,West Papua,2163,79,22999.0
+2026-08,n20,ID-KI,East Kalimantan,8537,206,65741.3
+2026-08,n20,ID-KU,North Kalimantan,1567,80,21194.8
 2026-08,n20,ID-YO,Special Region of Yogyakarta,27,0,85.1
 2026-08,n20,ID-JK,Jakarta Special Capital Region,11,0,52.1
 2026-08,viirs,ID-BA,Bali,14,0,52.2
-2026-08,viirs,ID-NB,West Nusa Tenggara,1308,30,7530.6
-2026-08,viirs,ID-BT,Banten,176,2,878.4
-2026-08,viirs,ID-JT,Central Java,544,8,1813.4
-2026-08,viirs,ID-JB,West Java,627,4,2832.5
-2026-08,viirs,ID-KT,Central Kalimantan,32859,1216,233958.0
-2026-08,viirs,ID-KS,South Kalimantan,7133,226,52040.0
-2026-08,viirs,ID-KB,West Kalimantan,40197,2084,388969.5
-2026-08,viirs,ID-ST,Central Sulawesi,1630,54,10988.6
-2026-08,viirs,ID-GO,Gorontalo,336,1,1904.2
-2026-08,viirs,ID-SA,North Sulawesi,430,4,2210.8
-2026-08,viirs,ID-SN,South Sulawesi,1528,42,8998.5
-2026-08,viirs,ID-SG,Southeast Sulawesi,836,26,6205.8
-2026-08,viirs,ID-SR,West Sulawesi,631,19,5011.5
-2026-08,viirs,ID-AC,Aceh,403,6,3203.9
-2026-08,viirs,ID-BE,Bengkulu,194,7,1295.0
-2026-08,viirs,ID-JA,Jambi,1365,52,10437.1
-2026-08,viirs,ID-LA,Lampung,1314,65,10007.8
-2026-08,viirs,ID-RI,Riau,1697,66,11803.2
-2026-08,viirs,ID-SB,West Sumatra,178,1,1324.8
-2026-08,viirs,ID-SS,South Sumatra,7145,437,55515.7
-2026-08,viirs,ID-SU,North Sumatra,373,5,2395.3
-2026-08,viirs,ID-NT,East Nusa Tenggara,3265,120,20448.6
-2026-08,viirs,ID-MA,Maluku,3463,94,22201.6
-2026-08,viirs,ID-MU,North Maluku,1085,23,5816.2
-2026-08,viirs,ID-JI,East Java,1836,33,8436.1
-2026-08,viirs,ID-BB,Bangka-Belitung Islands,1759,78,12907.5
-2026-08,viirs,ID-KR,Riau Islands,284,3,1935.8
-2026-08,viirs,ID-PA,Papua,16434,554,136257.0
-2026-08,viirs,ID-PB,West Papua,2177,107,24269.3
-2026-08,viirs,ID-KI,East Kalimantan,8395,302,58431.5
-2026-08,viirs,ID-KU,North Kalimantan,1611,62,18002.7
-2026-08,viirs,ID-YO,Special Region of Yogyakarta,9,0,26.6
+2026-08,viirs,ID-NB,West Nusa Tenggara,1275,32,7392.3
+2026-08,viirs,ID-BT,Banten,182,2,867.3
+2026-08,viirs,ID-JT,Central Java,498,8,1651.8
+2026-08,viirs,ID-JB,West Java,615,4,2738.3
+2026-08,viirs,ID-KT,Central Kalimantan,32281,1209,229404.0
+2026-08,viirs,ID-KS,South Kalimantan,7034,224,50308.6
+2026-08,viirs,ID-KB,West Kalimantan,38097,2059,362079.3
+2026-08,viirs,ID-ST,Central Sulawesi,1572,50,10515.0
+2026-08,viirs,ID-GO,Gorontalo,334,1,2013.7
+2026-08,viirs,ID-SA,North Sulawesi,431,4,2209.5
+2026-08,viirs,ID-SN,South Sulawesi,1473,38,8447.0
+2026-08,viirs,ID-SG,Southeast Sulawesi,810,23,6047.2
+2026-08,viirs,ID-SR,West Sulawesi,593,19,4714.1
+2026-08,viirs,ID-AC,Aceh,406,6,3207.9
+2026-08,viirs,ID-BE,Bengkulu,193,7,1330.8
+2026-08,viirs,ID-JA,Jambi,1299,47,10011.4
+2026-08,viirs,ID-LA,Lampung,1284,65,9944.2
+2026-08,viirs,ID-RI,Riau,1670,65,11711.8
+2026-08,viirs,ID-SB,West Sumatra,173,1,1270.6
+2026-08,viirs,ID-SS,South Sumatra,7046,429,54845.1
+2026-08,viirs,ID-SU,North Sumatra,350,3,2296.7
+2026-08,viirs,ID-NT,East Nusa Tenggara,3239,121,20340.9
+2026-08,viirs,ID-MA,Maluku,3342,89,21435.1
+2026-08,viirs,ID-MU,North Maluku,986,18,5386.7
+2026-08,viirs,ID-JI,East Java,1728,33,7987.5
+2026-08,viirs,ID-BB,Bangka-Belitung Islands,1722,77,12746.5
+2026-08,viirs,ID-KR,Riau Islands,270,3,1931.1
+2026-08,viirs,ID-PA,Papua,15474,547,130803.7
+2026-08,viirs,ID-PB,West Papua,2091,106,23475.7
+2026-08,viirs,ID-KI,East Kalimantan,8043,295,54734.5
+2026-08,viirs,ID-KU,North Kalimantan,1490,60,16713.0
+2026-08,viirs,ID-YO,Special Region of Yogyakarta,8,0,24.5
 2026-08,viirs,ID-JK,Jakarta Special Capital Region,4,0,4.8
-2026-09,modis,ID-BA,Bali,5,0,35.5
-2026-09,modis,ID-NB,West Nusa Tenggara,184,33,3332.4
-2026-09,modis,ID-BT,Banten,20,0,179.9
-2026-09,modis,ID-JT,Central Java,156,16,1737.9
-2026-09,modis,ID-JB,West Java,78,11,974.2
-2026-09,modis,ID-KT,Central Kalimantan,15720,6753,506393.2
-2026-09,modis,ID-KS,South Kalimantan,2137,627,52976.4
-2026-09,modis,ID-KB,West Kalimantan,6998,2795,187522.3
-2026-09,modis,ID-ST,Central Sulawesi,645,139,11898.6
-2026-09,modis,ID-GO,Gorontalo,109,17,1652.3
-2026-09,modis,ID-SA,North Sulawesi,207,41,3284.5
-2026-09,modis,ID-SN,South Sulawesi,581,100,9606.5
-2026-09,modis,ID-SG,Southeast Sulawesi,514,91,9693.3
-2026-09,modis,ID-SR,West Sulawesi,78,17,1005.3
+2026-09,modis,ID-BA,Bali,3,0,19.5
+2026-09,modis,ID-NB,West Nusa Tenggara,170,22,2902.5
+2026-09,modis,ID-BT,Banten,22,1,199.8
+2026-09,modis,ID-JT,Central Java,155,18,1922.1
+2026-09,modis,ID-JB,West Java,72,11,943.1
+2026-09,modis,ID-KT,Central Kalimantan,15752,6764,506732.4
+2026-09,modis,ID-KS,South Kalimantan,2165,630,53224.5
+2026-09,modis,ID-KB,West Kalimantan,7001,2797,187249.3
+2026-09,modis,ID-ST,Central Sulawesi,654,139,11970.4
+2026-09,modis,ID-GO,Gorontalo,110,17,1652.8
+2026-09,modis,ID-SA,North Sulawesi,205,39,3360.8
+2026-09,modis,ID-SN,South Sulawesi,582,99,9599.2
+2026-09,modis,ID-SG,Southeast Sulawesi,516,91,9707.6
+2026-09,modis,ID-SR,West Sulawesi,79,17,1026.2
 2026-09,modis,ID-AC,Aceh,6,0,54.3
-2026-09,modis,ID-BE,Bengkulu,39,3,523.6
-2026-09,modis,ID-JA,Jambi,853,287,20836.0
-2026-09,modis,ID-LA,Lampung,533,140,12928.0
-2026-09,modis,ID-RI,Riau,349,130,7814.2
-2026-09,modis,ID-SB,West Sumatra,37,5,487.6
-2026-09,modis,ID-SS,South Sumatra,5605,2243,183943.6
+2026-09,modis,ID-BE,Bengkulu,39,3,523.8
+2026-09,modis,ID-JA,Jambi,852,287,20828.9
+2026-09,modis,ID-LA,Lampung,533,140,12914.7
+2026-09,modis,ID-RI,Riau,349,131,7814.6
+2026-09,modis,ID-SB,West Sumatra,37,5,487.7
+2026-09,modis,ID-SS,South Sumatra,5580,2235,183719.9
 2026-09,modis,ID-SU,North Sumatra,30,6,481.2
-2026-09,modis,ID-NT,East Nusa Tenggara,464,50,8111.4
-2026-09,modis,ID-MA,Maluku,1479,327,26142.9
-2026-09,modis,ID-MU,North Maluku,565,96,9621.4
-2026-09,modis,ID-JI,East Java,496,85,7311.6
-2026-09,modis,ID-BB,Bangka-Belitung Islands,813,192,14173.6
-2026-09,modis,ID-KR,Riau Islands,82,22,2102.7
-2026-09,modis,ID-PA,Papua,4986,1246,128821.3
-2026-09,modis,ID-PB,West Papua,1200,331,25810.2
-2026-09,modis,ID-KI,East Kalimantan,3266,936,72655.6
-2026-09,modis,ID-KU,North Kalimantan,156,59,3359.9
+2026-09,modis,ID-NT,East Nusa Tenggara,474,51,8318.3
+2026-09,modis,ID-MA,Maluku,1484,328,26191.7
+2026-09,modis,ID-MU,North Maluku,554,93,9054.7
+2026-09,modis,ID-JI,East Java,506,92,8263.8
+2026-09,modis,ID-BB,Bangka-Belitung Islands,811,192,14120.0
+2026-09,modis,ID-KR,Riau Islands,82,23,2094.1
+2026-09,modis,ID-PA,Papua,5011,1257,129256.0
+2026-09,modis,ID-PB,West Papua,1223,342,26142.9
+2026-09,modis,ID-KI,East Kalimantan,3263,933,72563.5
+2026-09,modis,ID-KU,North Kalimantan,156,60,3358.2
 2026-09,modis,ID-YO,Special Region of Yogyakarta,2,0,15.4
-2026-09,modis,ID-JK,Jakarta Special Capital Region,2,0,40.6
 2026-09,n20,ID-BA,Bali,52,0,232.3
-2026-09,n20,ID-NB,West Nusa Tenggara,2567,89,21006.9
-2026-09,n20,ID-BT,Banten,206,4,1095.1
-2026-09,n20,ID-JT,Central Java,943,12,3693.7
-2026-09,n20,ID-JB,West Java,830,17,3856.9
-2026-09,n20,ID-KT,Central Kalimantan,64904,1894,504746.0
-2026-09,n20,ID-KS,South Kalimantan,9408,276,73276.4
-2026-09,n20,ID-KB,West Kalimantan,24175,588,195946.3
-2026-09,n20,ID-ST,Central Sulawesi,3556,95,26910.2
-2026-09,n20,ID-GO,Gorontalo,920,15,5371.0
-2026-09,n20,ID-SA,North Sulawesi,1691,33,9442.6
-2026-09,n20,ID-SN,South Sulawesi,3282,75,20232.1
-2026-09,n20,ID-SG,Southeast Sulawesi,2325,100,19245.4
-2026-09,n20,ID-SR,West Sulawesi,482,14,5142.6
+2026-09,n20,ID-NB,West Nusa Tenggara,2619,90,21442.9
+2026-09,n20,ID-BT,Banten,218,6,1129.8
+2026-09,n20,ID-JT,Central Java,958,12,3712.9
+2026-09,n20,ID-JB,West Java,846,15,3873.5
+2026-09,n20,ID-KT,Central Kalimantan,65275,1893,505893.6
+2026-09,n20,ID-KS,South Kalimantan,9565,277,73885.0
+2026-09,n20,ID-KB,West Kalimantan,24292,588,196283.7
+2026-09,n20,ID-ST,Central Sulawesi,3614,96,27042.3
+2026-09,n20,ID-GO,Gorontalo,921,15,5361.6
+2026-09,n20,ID-SA,North Sulawesi,1704,33,9464.6
+2026-09,n20,ID-SN,South Sulawesi,3342,76,20606.3
+2026-09,n20,ID-SG,Southeast Sulawesi,2347,100,19298.2
+2026-09,n20,ID-SR,West Sulawesi,484,14,5144.4
 2026-09,n20,ID-AC,Aceh,91,0,827.5
-2026-09,n20,ID-BE,Bengkulu,183,7,1453.8
-2026-09,n20,ID-JA,Jambi,3115,130,23950.0
-2026-09,n20,ID-LA,Lampung,1881,78,15841.4
-2026-09,n20,ID-RI,Riau,1137,31,6971.8
-2026-09,n20,ID-SB,West Sumatra,193,4,1084.6
-2026-09,n20,ID-SS,South Sumatra,18922,639,146199.2
-2026-09,n20,ID-SU,North Sumatra,121,1,672.5
-2026-09,n20,ID-NT,East Nusa Tenggara,4282,147,27004.9
-2026-09,n20,ID-MA,Maluku,8168,196,44974.5
-2026-09,n20,ID-MU,North Maluku,3363,64,16591.8
-2026-09,n20,ID-JI,East Java,3011,74,16607.5
-2026-09,n20,ID-BB,Bangka-Belitung Islands,2891,68,19209.9
-2026-09,n20,ID-KR,Riau Islands,283,14,2977.6
-2026-09,n20,ID-PA,Papua,25342,843,204321.0
-2026-09,n20,ID-PB,West Papua,5771,57,24991.8
-2026-09,n20,ID-KI,East Kalimantan,11454,235,80567.0
-2026-09,n20,ID-KU,North Kalimantan,903,25,10540.1
-2026-09,n20,ID-YO,Special Region of Yogyakarta,36,2,102.9
-2026-09,n20,ID-JK,Jakarta Special Capital Region,12,0,85.1
+2026-09,n20,ID-BE,Bengkulu,187,7,1457.0
+2026-09,n20,ID-JA,Jambi,3141,130,24230.8
+2026-09,n20,ID-LA,Lampung,1823,78,15718.6
+2026-09,n20,ID-RI,Riau,1204,31,7137.9
+2026-09,n20,ID-SB,West Sumatra,209,4,1126.7
+2026-09,n20,ID-SS,South Sumatra,19272,641,147385.0
+2026-09,n20,ID-SU,North Sumatra,127,1,682.7
+2026-09,n20,ID-NT,East Nusa Tenggara,4381,147,27661.6
+2026-09,n20,ID-MA,Maluku,8246,196,45096.9
+2026-09,n20,ID-MU,North Maluku,3410,64,16615.7
+2026-09,n20,ID-JI,East Java,3103,78,17101.4
+2026-09,n20,ID-BB,Bangka-Belitung Islands,2939,68,19487.8
+2026-09,n20,ID-KR,Riau Islands,289,14,3028.3
+2026-09,n20,ID-PA,Papua,25413,840,204740.1
+2026-09,n20,ID-PB,West Papua,5761,59,24984.2
+2026-09,n20,ID-KI,East Kalimantan,11689,238,81364.1
+2026-09,n20,ID-KU,North Kalimantan,920,25,10662.6
+2026-09,n20,ID-YO,Special Region of Yogyakarta,37,2,103.6
+2026-09,n20,ID-JK,Jakarta Special Capital Region,11,0,83.7
 2026-09,viirs,ID-BA,Bali,44,2,176.3
-2026-09,viirs,ID-NB,West Nusa Tenggara,2611,115,20960.3
-2026-09,viirs,ID-BT,Banten,238,5,1423.7
-2026-09,viirs,ID-JT,Central Java,901,10,3910.5
-2026-09,viirs,ID-JB,West Java,742,7,3066.2
-2026-09,viirs,ID-KT,Central Kalimantan,67981,2537,520438.2
-2026-09,viirs,ID-KS,South Kalimantan,9475,272,76236.0
-2026-09,viirs,ID-KB,West Kalimantan,24841,706,197887.4
-2026-09,viirs,ID-ST,Central Sulawesi,3613,129,25893.5
-2026-09,viirs,ID-GO,Gorontalo,917,22,4836.2
-2026-09,viirs,ID-SA,North Sulawesi,1667,46,9245.5
-2026-09,viirs,ID-SN,South Sulawesi,3173,86,19883.5
-2026-09,viirs,ID-SG,Southeast Sulawesi,2366,92,20802.0
-2026-09,viirs,ID-SR,West Sulawesi,499,23,4595.8
+2026-09,viirs,ID-NB,West Nusa Tenggara,2675,120,21496.7
+2026-09,viirs,ID-BT,Banten,244,5,1409.1
+2026-09,viirs,ID-JT,Central Java,907,10,3912.4
+2026-09,viirs,ID-JB,West Java,751,7,3090.3
+2026-09,viirs,ID-KT,Central Kalimantan,68063,2532,520770.6
+2026-09,viirs,ID-KS,South Kalimantan,9721,272,77070.6
+2026-09,viirs,ID-KB,West Kalimantan,24815,705,197832.6
+2026-09,viirs,ID-ST,Central Sulawesi,3634,129,25944.2
+2026-09,viirs,ID-GO,Gorontalo,921,22,4856.9
+2026-09,viirs,ID-SA,North Sulawesi,1649,46,9039.3
+2026-09,viirs,ID-SN,South Sulawesi,3214,86,19954.9
+2026-09,viirs,ID-SG,Southeast Sulawesi,2374,92,20842.5
+2026-09,viirs,ID-SR,West Sulawesi,501,23,4605.8
 2026-09,viirs,ID-AC,Aceh,80,1,651.7
 2026-09,viirs,ID-BE,Bengkulu,197,1,1527.5
-2026-09,viirs,ID-JA,Jambi,3172,151,22333.3
-2026-09,viirs,ID-LA,Lampung,1979,70,14931.4
-2026-09,viirs,ID-RI,Riau,1285,34,8020.3
-2026-09,viirs,ID-SB,West Sumatra,194,7,1271.5
-2026-09,viirs,ID-SS,South Sumatra,19702,787,151749.6
+2026-09,viirs,ID-JA,Jambi,3146,151,22308.7
+2026-09,viirs,ID-LA,Lampung,1874,70,14672.2
+2026-09,viirs,ID-RI,Riau,1289,34,8035.5
+2026-09,viirs,ID-SB,West Sumatra,199,7,1313.8
+2026-09,viirs,ID-SS,South Sumatra,19725,786,151833.0
 2026-09,viirs,ID-SU,North Sumatra,135,5,893.9
-2026-09,viirs,ID-NT,East Nusa Tenggara,4482,112,28261.0
-2026-09,viirs,ID-MA,Maluku,8363,182,41226.1
-2026-09,viirs,ID-MU,North Maluku,3297,56,16747.0
-2026-09,viirs,ID-JI,East Java,2870,85,14536.5
-2026-09,viirs,ID-BB,Bangka-Belitung Islands,2998,109,21187.2
-2026-09,viirs,ID-KR,Riau Islands,265,13,2675.0
-2026-09,viirs,ID-PA,Papua,25914,932,224713.0
-2026-09,viirs,ID-PB,West Papua,4974,81,24878.7
-2026-09,viirs,ID-KI,East Kalimantan,11376,308,79330.0
-2026-09,viirs,ID-KU,North Kalimantan,860,35,9380.4
-2026-09,viirs,ID-YO,Special Region of Yogyakarta,38,1,121.3
+2026-09,viirs,ID-NT,East Nusa Tenggara,4553,117,28750.9
+2026-09,viirs,ID-MA,Maluku,8385,182,41433.7
+2026-09,viirs,ID-MU,North Maluku,3226,57,16434.8
+2026-09,viirs,ID-JI,East Java,2930,86,14821.5
+2026-09,viirs,ID-BB,Bangka-Belitung Islands,3026,112,21342.4
+2026-09,viirs,ID-KR,Riau Islands,263,13,2675.6
+2026-09,viirs,ID-PA,Papua,25877,933,224715.6
+2026-09,viirs,ID-PB,West Papua,4971,81,24866.1
+2026-09,viirs,ID-KI,East Kalimantan,11446,309,79529.2
+2026-09,viirs,ID-KU,North Kalimantan,859,35,9416.3
+2026-09,viirs,ID-YO,Special Region of Yogyakarta,39,1,122.4
 2026-09,viirs,ID-JK,Jakarta Special Capital Region,6,0,52.0
-2026-10,modis,ID-NB,West Nusa Tenggara,88,8,1405.1
-2026-10,modis,ID-BT,Banten,4,0,30.1
-2026-10,modis,ID-JT,Central Java,78,7,845.0
-2026-10,modis,ID-JB,West Java,50,1,483.2
-2026-10,modis,ID-KT,Central Kalimantan,13224,5810,332561.3
-2026-10,modis,ID-KS,South Kalimantan,1873,513,42385.6
-2026-10,modis,ID-KB,West Kalimantan,2235,979,88066.7
-2026-10,modis,ID-ST,Central Sulawesi,882,243,23429.6
-2026-10,modis,ID-GO,Gorontalo,171,29,2412.9
-2026-10,modis,ID-SA,North Sulawesi,106,13,1493.5
-2026-10,modis,ID-SN,South Sulawesi,806,153,12930.2
-2026-10,modis,ID-SG,Southeast Sulawesi,841,189,15399.1
-2026-10,modis,ID-SR,West Sulawesi,99,22,1769.0
+2026-10,modis,ID-NB,West Nusa Tenggara,90,8,1447.1
+2026-10,modis,ID-BT,Banten,5,0,38.1
+2026-10,modis,ID-JT,Central Java,81,9,998.4
+2026-10,modis,ID-JB,West Java,55,1,531.6
+2026-10,modis,ID-KT,Central Kalimantan,13230,5816,332770.5
+2026-10,modis,ID-KS,South Kalimantan,1883,511,42413.9
+2026-10,modis,ID-KB,West Kalimantan,2235,979,88064.6
+2026-10,modis,ID-ST,Central Sulawesi,893,245,23637.4
+2026-10,modis,ID-GO,Gorontalo,171,29,2413.4
+2026-10,modis,ID-SA,North Sulawesi,101,11,1400.9
+2026-10,modis,ID-SN,South Sulawesi,807,153,12913.5
+2026-10,modis,ID-SG,Southeast Sulawesi,843,188,15507.8
+2026-10,modis,ID-SR,West Sulawesi,99,22,1769.1
 2026-10,modis,ID-AC,Aceh,3,0,18.1
-2026-10,modis,ID-BE,Bengkulu,14,2,200.8
-2026-10,modis,ID-JA,Jambi,732,311,24524.9
-2026-10,modis,ID-LA,Lampung,588,145,11594.2
+2026-10,modis,ID-BE,Bengkulu,14,2,200.7
+2026-10,modis,ID-JA,Jambi,734,312,24551.1
+2026-10,modis,ID-LA,Lampung,587,144,11566.9
 2026-10,modis,ID-RI,Riau,4,1,46.1
 2026-10,modis,ID-SB,West Sumatra,1,0,10.1
-2026-10,modis,ID-SS,South Sumatra,5525,2569,203450.5
-2026-10,modis,ID-SU,North Sumatra,3,0,26.5
-2026-10,modis,ID-NT,East Nusa Tenggara,491,57,7258.3
-2026-10,modis,ID-MA,Maluku,774,157,12096.8
-2026-10,modis,ID-MU,North Maluku,569,100,6772.7
-2026-10,modis,ID-JI,East Java,562,137,11593.3
-2026-10,modis,ID-BB,Bangka-Belitung Islands,637,185,14692.1
-2026-10,modis,ID-PA,Papua,7630,2126,198807.0
-2026-10,modis,ID-PB,West Papua,1553,365,22992.7
-2026-10,modis,ID-KI,East Kalimantan,2299,630,53632.3
-2026-10,modis,ID-KU,North Kalimantan,38,5,593.3
+2026-10,modis,ID-SS,South Sumatra,5528,2571,203565.3
+2026-10,modis,ID-SU,North Sumatra,3,0,26.4
+2026-10,modis,ID-NT,East Nusa Tenggara,500,58,7448.0
+2026-10,modis,ID-MA,Maluku,794,157,12375.7
+2026-10,modis,ID-MU,North Maluku,560,99,6707.0
+2026-10,modis,ID-JI,East Java,550,135,11144.5
+2026-10,modis,ID-BB,Bangka-Belitung Islands,635,184,14724.8
+2026-10,modis,ID-PA,Papua,7730,2167,202128.8
+2026-10,modis,ID-PB,West Papua,1568,368,23852.2
+2026-10,modis,ID-KI,East Kalimantan,2287,631,53561.8
+2026-10,modis,ID-KU,North Kalimantan,37,5,577.1
 2026-10,n20,ID-BA,Bali,31,0,132.4
 2026-10,n20,ID-NB,West Nusa Tenggara,2538,121,22184.4
 2026-10,n20,ID-BT,Banten,120,2,520.0
@@ -18677,65 +18676,65 @@ month,series,province_iso,province,n_veg,n_veg_high,frp_veg_mw
 2026-10,viirs,ID-YO,Special Region of Yogyakarta,11,0,39.6
 2026-10,viirs,ID-JK,Jakarta Special Capital Region,4,0,10.7
 2026-11,modis,ID-BA,Bali,1,0,11.9
-2026-11,modis,ID-NB,West Nusa Tenggara,20,5,261.2
-2026-11,modis,ID-JT,Central Java,4,0,31.4
-2026-11,modis,ID-JB,West Java,2,0,12.9
-2026-11,modis,ID-KT,Central Kalimantan,568,176,13226.2
-2026-11,modis,ID-KS,South Kalimantan,52,7,765.9
-2026-11,modis,ID-KB,West Kalimantan,21,4,434.5
-2026-11,modis,ID-ST,Central Sulawesi,159,27,2463.9
-2026-11,modis,ID-GO,Gorontalo,14,2,187.0
-2026-11,modis,ID-SA,North Sulawesi,4,0,44.8
-2026-11,modis,ID-SN,South Sulawesi,92,19,1428.5
-2026-11,modis,ID-SG,Southeast Sulawesi,328,64,5912.4
-2026-11,modis,ID-SR,West Sulawesi,4,0,26.5
+2026-11,modis,ID-NB,West Nusa Tenggara,34,5,439.1
+2026-11,modis,ID-JT,Central Java,9,0,81.3
+2026-11,modis,ID-JB,West Java,10,0,67.0
+2026-11,modis,ID-KT,Central Kalimantan,609,180,14036.1
+2026-11,modis,ID-KS,South Kalimantan,92,9,1264.9
+2026-11,modis,ID-KB,West Kalimantan,38,4,684.1
+2026-11,modis,ID-ST,Central Sulawesi,269,48,4040.3
+2026-11,modis,ID-GO,Gorontalo,16,2,200.8
+2026-11,modis,ID-SA,North Sulawesi,5,0,51.8
+2026-11,modis,ID-SN,South Sulawesi,184,32,2761.3
+2026-11,modis,ID-SG,Southeast Sulawesi,753,133,12395.3
+2026-11,modis,ID-SR,West Sulawesi,6,0,43.0
 2026-11,modis,ID-BE,Bengkulu,1,0,13.0
-2026-11,modis,ID-JA,Jambi,76,30,1874.3
-2026-11,modis,ID-LA,Lampung,20,3,358.3
+2026-11,modis,ID-JA,Jambi,85,30,1972.3
+2026-11,modis,ID-LA,Lampung,47,6,658.0
 2026-11,modis,ID-RI,Riau,1,0,6.8
-2026-11,modis,ID-SB,West Sumatra,2,0,21.6
-2026-11,modis,ID-SS,South Sumatra,109,21,1681.0
-2026-11,modis,ID-NT,East Nusa Tenggara,64,6,740.7
-2026-11,modis,ID-MA,Maluku,73,9,1067.3
-2026-11,modis,ID-MU,North Maluku,24,6,352.3
-2026-11,modis,ID-JI,East Java,22,2,239.5
-2026-11,modis,ID-BB,Bangka-Belitung Islands,78,9,1423.8
-2026-11,modis,ID-PA,Papua,1050,295,21188.3
-2026-11,modis,ID-PB,West Papua,19,2,274.7
-2026-11,modis,ID-KI,East Kalimantan,275,62,4782.5
-2026-11,modis,ID-KU,North Kalimantan,34,3,559.5
-2026-11,n20,ID-BA,Bali,2,0,9.6
-2026-11,n20,ID-NB,West Nusa Tenggara,335,16,2519.9
-2026-11,n20,ID-BT,Banten,21,0,75.2
-2026-11,n20,ID-JT,Central Java,37,0,178.7
-2026-11,n20,ID-JB,West Java,54,0,211.2
-2026-11,n20,ID-KT,Central Kalimantan,3169,23,18153.6
-2026-11,n20,ID-KS,South Kalimantan,279,2,1342.0
-2026-11,n20,ID-KB,West Kalimantan,109,4,966.7
-2026-11,n20,ID-ST,Central Sulawesi,624,20,4493.6
-2026-11,n20,ID-GO,Gorontalo,165,2,876.6
-2026-11,n20,ID-SA,North Sulawesi,80,3,538.0
-2026-11,n20,ID-SN,South Sulawesi,385,12,2339.3
-2026-11,n20,ID-SG,Southeast Sulawesi,936,37,7096.9
-2026-11,n20,ID-SR,West Sulawesi,23,0,394.1
-2026-11,n20,ID-AC,Aceh,10,0,31.1
-2026-11,n20,ID-BE,Bengkulu,13,0,64.8
-2026-11,n20,ID-JA,Jambi,355,11,2484.4
-2026-11,n20,ID-LA,Lampung,112,4,556.4
-2026-11,n20,ID-RI,Riau,6,0,4.5
+2026-11,modis,ID-SB,West Sumatra,4,0,31.8
+2026-11,modis,ID-SS,South Sumatra,173,30,2650.8
+2026-11,modis,ID-NT,East Nusa Tenggara,111,9,1425.2
+2026-11,modis,ID-MA,Maluku,184,12,2186.5
+2026-11,modis,ID-MU,North Maluku,83,16,1384.9
+2026-11,modis,ID-JI,East Java,39,4,415.3
+2026-11,modis,ID-BB,Bangka-Belitung Islands,91,11,1694.6
+2026-11,modis,ID-PA,Papua,2289,562,42343.6
+2026-11,modis,ID-PB,West Papua,51,16,2282.9
+2026-11,modis,ID-KI,East Kalimantan,783,182,14476.1
+2026-11,modis,ID-KU,North Kalimantan,49,7,756.8
+2026-11,n20,ID-BA,Bali,8,0,25.3
+2026-11,n20,ID-NB,West Nusa Tenggara,604,21,4456.6
+2026-11,n20,ID-BT,Banten,41,0,130.4
+2026-11,n20,ID-JT,Central Java,74,0,327.4
+2026-11,n20,ID-JB,West Java,92,0,370.6
+2026-11,n20,ID-KT,Central Kalimantan,3495,32,20822.4
+2026-11,n20,ID-KS,South Kalimantan,571,4,2678.2
+2026-11,n20,ID-KB,West Kalimantan,229,5,2214.6
+2026-11,n20,ID-ST,Central Sulawesi,1355,32,10142.9
+2026-11,n20,ID-GO,Gorontalo,249,2,1508.2
+2026-11,n20,ID-SA,North Sulawesi,117,3,744.6
+2026-11,n20,ID-SN,South Sulawesi,914,21,5732.2
+2026-11,n20,ID-SG,Southeast Sulawesi,2682,75,20021.5
+2026-11,n20,ID-SR,West Sulawesi,50,2,539.1
+2026-11,n20,ID-AC,Aceh,18,0,82.0
+2026-11,n20,ID-BE,Bengkulu,19,0,101.7
+2026-11,n20,ID-JA,Jambi,387,11,2636.2
+2026-11,n20,ID-LA,Lampung,286,4,1683.2
+2026-11,n20,ID-RI,Riau,12,0,11.5
 2026-11,n20,ID-SB,West Sumatra,6,0,27.7
-2026-11,n20,ID-SS,South Sumatra,532,5,2856.4
-2026-11,n20,ID-SU,North Sumatra,3,0,15.8
-2026-11,n20,ID-NT,East Nusa Tenggara,773,19,4158.8
-2026-11,n20,ID-MA,Maluku,766,15,3342.0
-2026-11,n20,ID-MU,North Maluku,186,2,810.6
-2026-11,n20,ID-JI,East Java,124,1,408.0
-2026-11,n20,ID-BB,Bangka-Belitung Islands,187,0,1105.4
-2026-11,n20,ID-KR,Riau Islands,4,0,18.0
-2026-11,n20,ID-PA,Papua,3800,75,28357.8
-2026-11,n20,ID-PB,West Papua,133,3,555.7
-2026-11,n20,ID-KI,East Kalimantan,872,23,5200.7
-2026-11,n20,ID-KU,North Kalimantan,70,1,339.9
+2026-11,n20,ID-SS,South Sumatra,860,5,4386.3
+2026-11,n20,ID-SU,North Sumatra,9,0,36.5
+2026-11,n20,ID-NT,East Nusa Tenggara,1479,33,8614.1
+2026-11,n20,ID-MA,Maluku,1655,24,8041.5
+2026-11,n20,ID-MU,North Maluku,611,6,3406.6
+2026-11,n20,ID-JI,East Java,223,2,804.1
+2026-11,n20,ID-BB,Bangka-Belitung Islands,294,1,1849.1
+2026-11,n20,ID-KR,Riau Islands,7,0,32.8
+2026-11,n20,ID-PA,Papua,9536,143,70523.9
+2026-11,n20,ID-PB,West Papua,255,4,1380.3
+2026-11,n20,ID-KI,East Kalimantan,3060,48,19709.8
+2026-11,n20,ID-KU,North Kalimantan,113,4,564.9
 2026-11,n20,ID-YO,Special Region of Yogyakarta,1,0,0.7
 2026-11,n20,ID-JK,Jakarta Special Capital Region,2,0,6.8
 2026-11,viirs,ID-NB,West Nusa Tenggara,26,3,225.2
@@ -18767,3 +18766,55 @@ month,series,province_iso,province,n_veg,n_veg_high,frp_veg_mw
 2026-11,viirs,ID-PB,West Papua,16,0,22.8
 2026-11,viirs,ID-KI,East Kalimantan,93,0,345.6
 2026-11,viirs,ID-KU,North Kalimantan,1,0,0.5
+2026-12,modis,ID-JT,Central Java,3,0,46.9
+2026-12,modis,ID-KT,Central Kalimantan,16,1,246.7
+2026-12,modis,ID-KS,South Kalimantan,9,0,110.0
+2026-12,modis,ID-KB,West Kalimantan,8,3,266.3
+2026-12,modis,ID-ST,Central Sulawesi,27,6,884.2
+2026-12,modis,ID-SN,South Sulawesi,4,0,80.9
+2026-12,modis,ID-SG,Southeast Sulawesi,31,4,651.0
+2026-12,modis,ID-SR,West Sulawesi,1,0,7.2
+2026-12,modis,ID-LA,Lampung,1,0,5.0
+2026-12,modis,ID-RI,Riau,2,0,25.8
+2026-12,modis,ID-SS,South Sumatra,56,8,748.7
+2026-12,modis,ID-NT,East Nusa Tenggara,1,0,5.6
+2026-12,modis,ID-MA,Maluku,7,2,136.6
+2026-12,modis,ID-MU,North Maluku,10,1,125.8
+2026-12,modis,ID-BB,Bangka-Belitung Islands,7,1,111.8
+2026-12,modis,ID-PA,Papua,298,66,6352.2
+2026-12,modis,ID-PB,West Papua,29,6,838.5
+2026-12,modis,ID-KI,East Kalimantan,229,43,4776.4
+2026-12,modis,ID-KU,North Kalimantan,15,3,218.2
+2026-12,n20,ID-BA,Bali,1,0,2.0
+2026-12,n20,ID-NB,West Nusa Tenggara,52,0,271.1
+2026-12,n20,ID-BT,Banten,8,0,17.7
+2026-12,n20,ID-JT,Central Java,21,0,63.2
+2026-12,n20,ID-JB,West Java,21,0,46.8
+2026-12,n20,ID-KT,Central Kalimantan,133,0,900.9
+2026-12,n20,ID-KS,South Kalimantan,158,0,767.6
+2026-12,n20,ID-KB,West Kalimantan,85,0,553.4
+2026-12,n20,ID-ST,Central Sulawesi,354,3,2565.6
+2026-12,n20,ID-GO,Gorontalo,20,0,94.5
+2026-12,n20,ID-SA,North Sulawesi,11,0,35.6
+2026-12,n20,ID-SN,South Sulawesi,118,0,770.5
+2026-12,n20,ID-SG,Southeast Sulawesi,350,5,3083.2
+2026-12,n20,ID-SR,West Sulawesi,49,0,297.6
+2026-12,n20,ID-AC,Aceh,13,0,68.8
+2026-12,n20,ID-BE,Bengkulu,4,0,17.3
+2026-12,n20,ID-JA,Jambi,27,0,114.3
+2026-12,n20,ID-LA,Lampung,42,0,232.0
+2026-12,n20,ID-RI,Riau,5,0,4.5
+2026-12,n20,ID-SB,West Sumatra,3,0,8.6
+2026-12,n20,ID-SS,South Sumatra,255,1,1426.5
+2026-12,n20,ID-SU,North Sumatra,9,0,22.3
+2026-12,n20,ID-NT,East Nusa Tenggara,82,0,351.7
+2026-12,n20,ID-MA,Maluku,109,0,633.7
+2026-12,n20,ID-MU,North Maluku,70,1,382.7
+2026-12,n20,ID-JI,East Java,33,0,148.9
+2026-12,n20,ID-BB,Bangka-Belitung Islands,111,0,1180.8
+2026-12,n20,ID-KR,Riau Islands,6,0,27.9
+2026-12,n20,ID-PA,Papua,2155,36,15285.7
+2026-12,n20,ID-PB,West Papua,108,0,667.9
+2026-12,n20,ID-KI,East Kalimantan,1294,14,9121.0
+2026-12,n20,ID-KU,North Kalimantan,55,0,259.9
+2026-12,n20,ID-YO,Special Region of Yogyakarta,1,0,1.7
