@@ -1,0 +1,55 @@
+% =====================================================================
+%  Judul kerja  : lihat \title
+%  Status       : DRAF 2026-12-23. Terisi: Data, Methodology, Robustness.
+%                 Placeholder: Introduction, Literature, Results, Conclusion.
+%  Venue        : belum dipilih (research/kompetisi-venue.md); gaya diasumsikan
+%                 ejaan Inggris -ise, sitasi pengarang-tahun
+%  Kompilasi    : cd paper && latexmk -pdf main.tex
+%  Tabel        : PYTHONPATH=src .venv/bin/python -m laut.naskah
+%  Aturan angka : komentar "% Fxxx" di atas paragraf = ID di research/fakta-ledger.md
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+% hyperref sesudah natbib, cleveref paling akhir
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% Bagian yang belum ditulis harus terlihat di PDF, supaya tidak ikut terkirim
+\newcommand{\placeholder}[1]{\par\noindent\fbox{\parbox{0.97\linewidth}{\textbf{Placeholder.} #1}}\par}
+
+\title{Equity Reclassification Risk, the Rupiah and Government Interest Costs:\\ A Structural VAR Analysis of Indonesia}
+\author{[AUTHOR NAME]}
+\date{Draft of 23 December 2026. Not for circulation.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\placeholder{To be written after the MSCI decision and the final results.}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/data}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/robustness}
+\input{sections/conclusion}
+
+\section*{Acknowledgements}
+% Atas permintaan yang bersangkutan: disebut di sini, bukan sebagai penulis. Kalimatnya perlu disetujui penulis.
+I thank my father, Rahadian Zulfadin, whose doctoral thesis is the starting point of this paper. He did not take part in the research, and all errors are mine.
+
+\section*{Statement on the use of AI}
+\placeholder{To be completed under the policy of the target journal: tools and versions, what they were used for (code, text), and how the author checked the output.}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

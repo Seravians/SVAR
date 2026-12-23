@@ -1,0 +1,106 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Structural VAR}
+\label{sec:svar}
+
+The model is a structural VAR with two lags,
+\begin{equation}
+  \label{eq:svar}
+  A_0 z_t = c + A_1 z_{t-1} + A_2 z_{t-2} + D d_t + \varepsilon_t ,
+\end{equation}
+where~$z_t$ contains the ten variables in the order of \cref{tab:data}, $c$ is a vector of constants, $d_t$ contains dummy variables and $\varepsilon_t$ is a vector of mutually uncorrelated structural shocks. The matrix $A_0$ has ones on its diagonal and describes effects within the quarter. The matrices $A_1$ and $A_2$ describe effects after one and two quarters.
+
+\Cref{tab:identification} gives the restrictions, which are those of \citet{zulfadin2015}. They combine two ideas. First, Indonesia is a small economy, so domestic variables do not enter the equations of the foreign block at any lag. This is the block exogeneity assumption of \citet{cushman1997} and \citet{dungey2000}. Second, the domestic equations follow a New Keynesian model of an open economy \citep{gali2008}: an equation for absorption, a Phillips curve, an interest rate rule and an equation for the real exchange rate.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Identifying restrictions}
+\label{tab:identification}
+\small
+\input{tables/identification}
+\begin{tablenotes}\footnotesize
+\item Each equation also contains a constant and two lags of its own dependent variable. Lagged regressors enter at lags one and two. The upper panel is the foreign block.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The contemporaneous restrictions make $A_0$ lower triangular. With uncorrelated shocks, ordinary least squares applied to each equation is then consistent, and we estimate the model in this way.
+
+\subsection{Extension to 2026}
+\label{sec:extension}
+
+% docs/metode-fase3.md "Jembatan diselesaikan", "Penanganan COVID", "Persamaan inflasi"
+The thesis removed linear trends from data for 2000--2011. A linear trend is not suitable for 2000--2026, because growth slowed in Indonesia and in China. We use the filter of \citet{hamilton2018}: the cycle is the residual from a regression of each trending variable on a constant and four of its own values, dated eight to eleven quarters earlier. The filter uses only past data at each date, but its coefficients are estimated on the full sample.
+
+The pandemic needs separate treatment. The filter reproduces the fall in output of 2020 eight quarters later, as a spurious increase in 2022. We therefore exclude the four quarters of 2020 from the filter regressions and replace them by linear interpolation when they appear as regressors. The observations themselves remain in the VAR, with dummy variables for 2020Q2 and 2020Q3 in every equation. This is close in spirit to \citet{lenza2022}, who scale the variance of the pandemic observations.
+
+% F463: QLR dan besar pergeseran
+Four other dummy variables remain. Three are impulse dummies: one for the fall in commodity prices in 2008Q4, and two for the fuel price increases of 2005Q4 and 2013Q3 in the inflation equation. The fourth is a permanent shift in the inflation equation from 2015Q4. Its date was estimated, not imposed: the test of \citet{andrews1993} gives a maximum statistic of 16.6 at that date. The estimated shift is $-2.8$ percentage points of annualised quarterly inflation. It is consistent with the end of large increases in subsidised fuel prices, but the test does not identify the cause.
+
+% docs/metode-fase3.md "Baseline Fase 3 dipilih": pemilihan memakai tanda respons moneter
+One feature of this specification search must be stated openly. We chose the Hamilton filter partly because, among the combinations we compared in October 2026, it was the only one in which absorption, output, inflation and the real exchange rate all responded to the policy rate with the signs that theory predicts. The signs of these responses are therefore not independent evidence for the theory. \Cref{sec:robustness} shows how they change with other filters and samples.
+
+\subsection{Inference and reporting rules}
+\label{sec:inference}
+
+% src/laut/svar.py bootstrap_irf: 500 ulangan, persentil 5/95
+Confidence bands come from a residual bootstrap with 500 replications. Residuals of all equations are drawn together for each quarter, the data are rebuilt recursively, and the model is estimated again. The bands are the 5th and 95th percentiles. We also report the bias-corrected bands of \citet{kilian1998}, for a reason given in \cref{sec:rob_bands}.
+
+% docs/metode-fase3.md "Aturan skenario Fase 4 (b) dan (c)"
+The response of the real exchange rate to the policy rate changes with the first quarter of the sample. Scenarios are therefore computed for four starting quarters: 2003Q2, 2005Q3, 2006Q1 and 2007Q4. We report the range of the four estimates and the band for each. We state the direction of an effect only when all four estimates have the same sign at that horizon. These rules were fixed before the scenarios were computed.
+
+\subsection{Tests for additional channels}
+\label{sec:channels}
+
+% docs/metode-fase3.md: aturan 1/4 dan syarat lain, ditulis sebelum tiap estimasi. F461: galat REER 2024Q1-2026Q3
+The model leaves much of the recent real depreciation unexplained. Relative to the path implied by data up to 2023Q4, the REER was 10.3 log points lower in 2026Q3, and 7.6 of these points are attributed to the shock of the REER equation itself. That shock is a residual. It shows what the model does not explain, and it is not evidence of a domestic cause.
+
+We tested five variables that might explain it: global risk (the VIX), the oil price, the spread of Indonesian over US ten-year bonds, Indonesian equity prices relative to four Asian markets, and the ratio of government interest payments to revenue. A variable is accepted only if, under all three filters (Hamilton, Hodrick--Prescott and a linear trend with one break), its shocks explain at least one quarter of the REER error, with the same sign as the error. We wrote this rule before estimation for the last four variables. For the VIX, which was tested first, only the design was fixed in advance, and we apply the rule to it afterwards. The designs for equity prices and interest payments also required a stable system, and the design for interest payments added a check on the signs of other responses.
+
+\subsection{Government debt}
+\label{sec:debt}
+
+Government debt is linked to the VAR by an accounting identity,
+\begin{equation}
+  \label{eq:debt}
+  D_t = D_{t-1} + I_t - P_t + \left( \frac{E_t}{E_{t-1}} - 1 \right) D^{f}_{t-1} + S_t ,
+\end{equation}
+where $D_t$ is the stock of central government debt in rupiah, $I_t$ interest payments, $P_t$ the primary balance, $E_t$ the rupiah price of one US dollar at the end of the quarter, $D^{f}_t$ debt in foreign currency and $S_t$ a stock-flow adjustment. In historical data $S_t$ is the residual, so the identity holds exactly. Interest payments adjust gradually to market yields, according to the share of debt whose interest rate is reset within a year.
+
+% F434: metode IMF; docs/metode-fase3.md "Bagian B: rincian mekanis"
+We simulate this identity around official projections, with 10,000 paths. The projections supply the centre of the distribution, and the shocks supply only its width. We use two sets of shocks. The first draws residuals of the structural VAR. The second draws blocks of eight consecutive quarters of the historical drivers of debt, similar to the method of the \citet{imf2022}. As an alternative to the official primary balance, a reaction rule in the spirit of \citet{bohn1998} lets the primary balance respond to debt.
+
+% F452; docs/metode-fase3.md "Bagian B: stochastic DSA"
+Before running any simulation, we set a test. From each of nine year-ends, 2015Q4--2023Q4, we simulated the next four and eight quarters with the official projections and the debt structure of that date. The 80 per cent band had to contain the outcome in at least 11 of the 18 cases, separately for the ratio of debt to GDP and the ratio of interest to revenue. \Cref{sec:rob_debt} reports the outcome.
+
+\subsection{Event study}
+\label{sec:event}
+
+% docs/metode-fase3.md "Event study pengumuman MSCI": jendela 2024-10-01 s.d. 2025-09-30
+The event study measures the reaction of equities, foreign holdings of government bonds and the rupiah to announcements by MSCI on the status of Indonesia. Normal returns on EIDO come from a market model with an emerging market ETF as the factor, estimated on daily data from 1 October 2024 to 30 September 2025, before the first market reaction that we study. For the Jakarta index and for JISDOR we include the factor of the previous session as well \citep{dimson1979}, since Asian markets close before New York. Abnormal returns are tested with the statistic of \citet{brown1985} and by their rank among cumulated residuals in the estimation window. The same regressions for neighbouring markets serve as a placebo.
+
+\placeholder{Treatment of the final MSCI announcement and its event window, to be added after the decision.}
+
+\subsection{Replication of the thesis}
+\label{sec:replication}
+
+% F460; tests/test_svar.py: toleransi 85 per cent ditetapkan 2026-10-23
+We first checked our code and data against the published estimates. \Cref{tab:replication} compares 111 slope coefficients for the original sample, 2000Q4--2011Q3. With partner GDP in rupiah, as in the thesis, 91 per cent of our coefficients lie within two of its standard errors. With the volume index the share is 71 per cent. The thesis measure therefore matters: a shock to world GDP in rupiah is to a large extent a depreciation of the rupiah.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Replication of the thesis estimates, 2000Q4--2011Q3}
+\label{tab:replication}
+\footnotesize
+\input{tables/replication}
+\begin{tablenotes}\footnotesize
+\item Percentage of slope coefficients within two thesis standard errors, and with the same sign. The last two columns give the median absolute difference in thesis standard errors. ``Rupiah'' and ``Volume'' refer to the measure of world GDP.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% F460: tanda sama 71 per cent; korelasi absorpsi -0.77
+The match is good in the foreign block and weaker in two domestic equations. Two standard errors is also a lenient criterion when many coefficients are small relative to their standard errors: 71 per cent of the signs agree. In the absorption equation our coefficients are negatively correlated with those of the thesis ($-0.77$). A possible reason is the change of base year in the national accounts, from 2000 to 2010. We have not been able to test this, because the older quarterly series was not accessible to us.

@@ -176,6 +176,8 @@ dikurangi 1,25 pp karena BI rate 6,50% = BI-7DRR 5,25%). WRGDP volume, sampel s.
   0,97; tren patah 0,39–0,41; Hamilton 0,56; HP 0,38–0,39. Siklus PDB 2026Q2: linear −3,2%, metode lain +0,7 s.d.
   +2,7%. Siklus REER 2026Q2: linear −16,3%, lainnya −5,7 s.d. −11,9%. Patahan tren terpilih (SSR minimum): WRGDP
   2012Q2, COMM 2008Q1, TT 2013Q4, REXPORT 2011Q1, RGNESA 2016Q1, RGDPSA 2016Q2, EXRATE 2007Q2.
+- **Koreksi 2026-12-23 (F468): butir berikut tidak bertahan di vintage 22/12.** `IRATE_ADJ` kini tidak membalik tanda REER di de-tren mana pun (linear/patah/HP −0,67/−0,62/−0,69; seri sambungan −0,75/−0,64/−0,72).
+  `IRATE_ADJ` tetap dipakai karena alasan a priori (ganti instrumen tanpa perubahan sikap kebijakan), bukan karena memperbaiki tanda.
 - **Patahan level suku bunga Agu 2016 membalik transmisi ke kurs.** Respons puncak REER terhadap kenaikan suku bunga:
   dengan seri sambungan −0,57 s.d. −0,70 (depresiasi, *exchange-rate puzzle*) untuk de-tren linear/patah/HP; dengan
   `IRATE_ADJ` +0,60 s.d. +0,63 (apresiasi, sesuai teori). Dengan Hamilton keduanya positif (0,89; 1,10).
@@ -207,6 +209,8 @@ Sistem: LR = Σ df2·log(SSR_r/SSR_u) (struktur rekursif dengan shock ortogonal;
 eksternal berfungsi sebagai **plasebo** untuk patahan kebijakan domestik. OLS-CUSUM (Ploberger–Krämer) per persamaan
 untuk patahan dengan tanggal tak diketahui. Tiga de-tren (Hamilton = baseline, HP, tren patah) × dua sampel (penuh
 2003Q2–2026Q2; pra-COVID s.d. 2019Q4 tanpa dummy COVID). Nilai p per persamaan juga dilaporkan dengan koreksi Holm.
+- **Koreksi 2026-12-23 (vintage 22/12, F462):** di blok domestik saja, 2005Q3 **ditolak** dengan Hamilton (p 0,016 sampel penuh; 0,005 pra-COVID; pra-COVID sudah 0,003 pada run ini). Butir di bawah hanya
+  melihat sistem gabungan. Sumbernya persamaan PDB (Holm 0,066; 0,005), bukan persamaan IRATE (p 0,41; 0,34). Jadi kesimpulan "bukan patahan kebijakan" tetap, tetapi "tidak ada patahan" tidak.
 - **2005Q3 (SBI → BI rate): tidak ada patahan sistem** (p sistem 0,30–0,50). Persamaan IRATE stabil di semua varian.
   Dayanya rendah karena hanya 9 kuartal pra-patahan.
 - **2016Q3 (BI-7DRR): bukan patahan kebijakan.** Di sampel penuh LR sistem menolak (p 0,002–0,027), tetapi (a) blok

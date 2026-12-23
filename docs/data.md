@@ -105,7 +105,7 @@ SSR minimum), `hamilton` (Hamilton 2018, h = 8, p = 4; **baseline sampel diperpa
 5. **CPI** tidak disesuaikan musiman, sama seperti disertasi yang memakai IHK IMF.
 6. **Ekstensi ke 2026:** SBI 1 bulan berhenti relevan sejak BI rate (Jul 2005) dan BI-7DRR (Agu 2016). IRATE
    disambung, dan dummy D_BI7DRR menandai pergantian instrumen. **Sejak 2026-10-23 baseline memakai `IRATE_ADJ`**,
-   karena patahan level sambungan membalik tanda respons REER terhadap shock suku bunga (`metode-fase3.md`).
+   karena ganti instrumen itu bukan perubahan sikap kebijakan. Alasan semula (membalik tanda respons REER) tidak bertahan di vintage 22/12 (F468, `metode-fase3.md`).
 7. **Absorpsi (RGNESA) dari vintage tahun dasar 2010**, bukan 2000 seperti disertasi. Semua koefisien yang memuat
    absorpsi berbeda dari Lampiran 4.1. Seri pembanding tahun dasar 2000: tabel dinamis BPS 1634 (lihat "Belum
    tersedia").

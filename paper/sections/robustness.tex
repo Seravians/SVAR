@@ -1,0 +1,137 @@
+\section{Robustness}
+\label{sec:robustness}
+
+This section reports checks that support the baseline and checks that do not. Failures are included because they limit what the results can be used for.
+
+\subsection{Filter and interest rate series}
+\label{sec:rob_trend}
+
+% F468: vintage 2026-12-22 tanpa gap COVID; F464: baseline HP dan tren patah
+The sign of the monetary responses depends on the filter. With the Hamilton filter and the baseline sample, the largest response of the REER within eight quarters of an increase in the policy rate is an appreciation of 0.85 log points for a one standard deviation shock. With the Hodrick--Prescott filter \citep{hodrick1997} it is a depreciation of 0.74, and with a broken linear trend a depreciation of 0.68. Output, absorption and inflation also change sign.
+
+% F468
+The adjustment of the policy rate for the change of instrument in 2016 is less important than we first thought. In the October vintage of the data, the adjustment changed the sign of the REER response under three of four filters. In the December vintage it changes no sign. We keep the adjustment because the change of instrument was not a change of stance, and we do not claim that it resolves the exchange rate puzzle.
+
+\subsection{Start of the sample}
+\label{sec:rob_start}
+
+% F464; draf paragraf: docs/metode-fase3.md "Kepekaan awal sampel baseline"
+The response of the real exchange rate to a policy rate shock depends on the start of the sample. With Hamilton-filtered data, the largest response within eight quarters is an appreciation when estimation starts in 2003Q2 or 2005Q3, and a depreciation when it starts in 2006Q1 or 2007Q4. The shape of the response is more stable than its peak: across four starting quarters and three filters, the rupiah depreciates in real terms on impact and appreciates from the fifth to the eighth quarter. The timing of the reversal is not robust.
+
+% F464, F465 (tabel)
+\Cref{tab:start_dates} gives the response to an increase of 50 basis points. After four quarters the estimates range from 0.15 to 1.43 log points, and after eight quarters from 0.42 to 1.48.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Response of the REER to an increase of 50 basis points in the policy rate}
+\label{tab:start_dates}
+\small
+\input{tables/start_dates}
+\begin{tablenotes}\footnotesize
+\item Log points ($\times 100$); positive values are a real appreciation. Hamilton filter, samples ending in 2026Q3. Brackets are nominal 90 per cent bootstrap bands: simple percentiles and the bias-corrected bands of \citet{kilian1998}, which were computed for quarters one to eight.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Coverage of the confidence bands}
+\label{sec:rob_bands}
+
+% F465
+Simple percentile bands are too narrow at longer horizons. We generated 120 artificial data sets from the baseline model and counted how often the nominal 90 per cent band contained the true response, averaged over eight combinations of shock and variable (\cref{tab:coverage}). Coverage is 87 per cent after one quarter but only 73 per cent after eight. If the artificial data come from the bias-corrected model, which is more persistent, it falls to 64 per cent. The bias-corrected bands stay between 84 and 87 per cent.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Actual coverage of nominal 90 per cent bands (per cent)}
+\label{tab:coverage}
+\small
+\input{tables/coverage}
+\begin{tablenotes}\footnotesize
+\item Mean over eight combinations of shock and response. 120 simulated data sets, 200 bootstrap replications each.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% docs/metode-fase3.md "Pita bootstrap terkoreksi bias": F465, status 3 dari 4 menjadi 0 dari 4; suku bunga 4 dari 4
+The correction changes one conclusion. With simple percentile bands, the appreciation eight quarters after an increase in the policy rate is distinguishable from zero in three of the four samples. With bias-corrected bands it is not distinguishable from zero in any of them. The increase in the policy rate eight quarters after a real depreciation remains distinguishable from zero in all four samples under both methods.
+
+\subsection{Parameter stability}
+\label{sec:rob_stability}
+
+% F462
+\Cref{tab:stability} tests for breaks at four dates: the move to the BI rate in 2005Q3, the change of instrument in 2016Q3, the pandemic in 2020Q1 and the start of the tensions of 2026. The full test is that of \citet{chow1960}. When a subsample is short we use its predictive form, computed with dummy variables as in \citet{salkever1976}. Since Indonesian policy cannot affect the foreign block, that block is a placebo.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{System tests for parameter breaks ($p$-values)}
+\label{tab:stability}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\input{tables/stability}
+\begin{tablenotes}\footnotesize
+\item Likelihood ratio tests by block, summed over equations. The samples start in 2003Q2.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% F462: 2005Q3 domestik 0.016 dan 0.005; persamaan PDB Holm 0.066 dan 0.005; persamaan suku bunga 0.41 dan 0.34
+At the level of the block, there is no evidence of a domestic break in 2016, 2020 or 2026. The year 2005 is different. With the Hamilton filter, stability of the domestic block is rejected at the 5 per cent level in both samples, with $p$-values of 0.016 and 0.005. The rejection comes mainly from the output equation, which is the least stable of the ten. In the sample to 2019Q4 it rejects stability in 2005Q3 under all three filters, and with the Hamilton filter it also rejects in 2020Q1, after a correction for multiple tests ($p$-value of 0.034). The policy rate equation shows no break ($p$-values of 0.41 and 0.34), so the evidence does not point to a change in the policy rule. Only nine quarters precede the date, and this weakens any conclusion. For 2016Q3, one placebo test rejects at the 1 per cent level under the Hodrick--Prescott filter, which suggests that the foreign block is not fully stable either.
+
+% F463; output/2026-12-22/svar_stabilitas_cusum.csv: p terkecil di sampel penuh 0.236
+With the level shift of 2015Q4 in the inflation equation, the CUSUM test of \citet{ploberger1992} does not reject stability at the 10 per cent level for any equation in the full sample, under any of the three filters.
+
+\subsection{Additional channels}
+\label{sec:rob_channels}
+
+% F466
+None of the five additional variables met the rule of \cref{sec:channels} (\cref{tab:channels}). Global risk, the oil price, the bond spread and the interest-to-revenue ratio explain less than one quarter of the REER error under every filter. In several cases the contribution has the wrong sign.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Contribution of additional variables to the REER error since 2024Q1}
+\label{tab:channels}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\input{tables/channels}
+\begin{tablenotes}\footnotesize
+\item Log points ($\times 100$) in the last quarter of each sample. The error is the difference between the REER and the path implied by data up to 2023Q4. It differs across models, because each added variable changes that path. ``Largest root'' is the largest modulus of the companion matrix; a value above one means an explosive system.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% F466: 1.03 di tren patah; docs/metode-fase3.md "Hasil kanal premi ekuitas"
+Relative equity prices come closest. Their contribution exceeds one quarter of the error under all three filters, but with a broken trend the system is explosive (largest root 1.03), which counts as a failure under the rule. A variant that leaves out South Korea and Taiwan meets all conditions. We had defined it in advance as a sensitivity check and not as a second route to acceptance, so it does not change the decision. The result also depends on the ordering. If equity prices are placed after the exchange rate, their contribution falls below one quarter under every filter. Quarterly data cannot separate an effect of equities on the rupiah from an effect in the other direction. The baseline therefore keeps ten variables.
+
+\subsection{Debt projections}
+\label{sec:rob_debt}
+
+% F452
+The simulated debt distributions failed the test set in \cref{sec:debt} (\cref{tab:backtest}). With shocks from the VAR residuals, the 80 per cent band contained the outcome in 7 of 18 cases for debt and in 1 of 18 for the interest ratio. With the block bootstrap, the results were 14 and 9. The threshold was 11 for both ratios.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Outcomes inside the 80 per cent band, out of 18}
+\label{tab:backtest}
+\small
+\input{tables/backtest}
+\begin{tablenotes}\footnotesize
+\item Nine starting points, 2015Q4--2023Q4, at horizons of four and eight quarters. SFA is the stock-flow adjustment. The threshold is 11.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% F452: galat 2.05-4.21 (utang), 2.87-3.73 (bunga/pendapatan); penggerak nyata 0.62-1.14
+A diagnosis made after the test suggests that the official projections are the main source of error. With those projections, the mean absolute error of the central path is 2.05 percentage points of GDP for debt after four quarters and 4.21 after eight. When the actual values of growth, inflation, yields, the exchange rate, revenue and the primary balance are used instead, the errors fall to 0.62 and 0.98. We therefore do not report probabilities of crossing debt or interest thresholds. Such probabilities would require a model of errors in official revenue projections, which we leave for later work.
+
+\subsection{A smaller model with credit}
+\label{sec:rob_credit}
+
+% F467
+The thesis also estimates a smaller model with a credit equation, following \citet{catao2011}. We attempted to replicate its 47 coefficients for 2000Q4--2011Q3 with instrumental variables. The definition of the credit gap in the thesis allows two readings, and we estimated both. With our data, 60 and 62 per cent of the coefficients lie within two thesis standard errors, below the 85 per cent we required. With the data of the thesis itself, read from a published figure, the share is 94 per cent. The difference therefore comes from the data and not from the estimator. The largest differences are in the output and absorption gaps, computed with the decomposition of \citet{beveridge1981}.
+
+% F467: 1.22 vs 0.52
+One result of the thesis is not reproduced even with its own data. It reports a coefficient of 1.22 on expected inflation in the Phillips curve; we obtain 0.52. The instruments are weak in that equation, and the thesis does not list them in full. We do not use this model in the scenarios.

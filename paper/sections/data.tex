@@ -1,0 +1,67 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Quarterly data for the structural VAR}
+\label{sec:data_var}
+
+% docs/data.md, "Seri Bab 4": seluruh variabel tersedia 2000Q1--2026Q3 (vintage 2026-12-22). F461: n = 94.
+The model uses ten quarterly variables, listed in \cref{tab:data}. The data cover 2000Q1--2026Q3 and were downloaded on 22 December 2026. After filtering and lags, estimation starts in 2003Q2 and uses 94 observations. Five variables describe conditions abroad: output in Indonesia's main trading partners, commodity prices, the federal funds rate, the terms of trade and real exports. The other five describe the domestic economy: absorption, real GDP, inflation, the policy rate and the real effective exchange rate (REER). An increase in the REER is a real appreciation. The selection of variables follows \citet{zulfadin2015}, who adapted the model of \citet{dungey2000} to Indonesia.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Quarterly variables in the structural VAR}
+\label{tab:data}
+% Sumber tiap seri: docs/data.md dan data/raw/manifest.json
+\begin{tabular}{@{}lll@{}}
+\toprule
+Variable & Source & Unit in the model \\
+\midrule
+World GDP, eight partners & IMF; OECD (China) & $100\log$, filtered \\
+Commodity prices, all commodities & IMF & $100\log$, filtered \\
+Federal funds rate & Federal Reserve, via FRED & per cent \\
+Terms of trade, export over import deflator & IMF & $100\log$, filtered \\
+Real exports & IMF & $100\log$, filtered \\
+\addlinespace
+Real absorption, GDP less net exports & IMF & $100\log$, filtered \\
+Real GDP & IMF & $100\log$, filtered \\
+Inflation, consumer prices & IMF & $400\,\Delta\log$ \\
+Policy rate & IMF, via FRED; BIS & per cent \\
+REER, broad index & BIS & $100\log$, filtered \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item National accounts are seasonally adjusted at source. Consumer prices are not seasonally adjusted, as in \citet{zulfadin2015}. Interest rates and the REER are quarterly averages.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% Bobot: thesis hlm. 76 (BIS 2008-2010); src/laut/build.py PARTNER_WEIGHTS. Celah data: docs/data.md, deviasi #2.
+World GDP is an index of growth in China (weight 16.3), Japan (15.7), Singapore (13.7), the euro area (11.0), the United States (10.1), Thailand (5.3), South Korea (5.1) and Malaysia (4.1). The weights are those of the BIS for 2008--2010, as reported in the thesis, and are rescaled to sum to one. When a country has no data, its weight is redistributed: this affects Thailand before 2003, Malaysia before 2021 and Singapore after 2025Q4.
+
+We depart from the thesis in one respect that matters for interpretation. The thesis converted partner GDP into rupiah, so its measure of world output also moves with the exchange rate. We use that measure only to replicate the thesis. Elsewhere, world GDP is a volume index.
+
+% BIS WS_CBPOL (data/raw/idn_policy_rate.csv): Jul 2016 6.50, Agu 2016 5.25. Seri IRATE_ADJ: docs/data.md.
+The policy rate joins three instruments. We use the one-month Bank Indonesia certificate rate until 2005Q2, the BI rate until July 2016 and the seven-day reverse repo rate from August 2016. The last change lowered the published rate from 6.50 to 5.25 per cent without a change in the policy stance. We therefore subtract 1.25 percentage points from all months before August 2016. \Cref{sec:rob_trend} reports results without this adjustment.
+
+% docs/data.md, "Dua vintage data"
+Indonesian national accounts were revised by the IMF between our October and December 2026 downloads. The replication in \cref{sec:replication} uses the October vintage, which is kept unchanged. All other estimates use the December vintage.
+
+\subsection{Fiscal data}
+\label{sec:data_fiscal}
+
+% docs/data.md, "Blok fiskal"
+Fiscal data refer to the central government. Quarterly revenue, interest payments and the budget balance start in 2002Q1. They come from the IMF until 2023Q2 and from the monthly budget reports of the Ministry of Finance after that. Annual totals are scaled to the audited accounts published by Bank Indonesia. Figures for 2026 are not audited. Central government debt is available quarterly from 2010Q1, from the World Bank and Bank Indonesia.
+
+% F450: utang valas 2026Q3 = hitungan, bukan angka resmi
+The foreign currency share of debt in 2026Q3 is our own calculation, because the official breakdown had not been published. It adds foreign currency securities to foreign loans converted at the end-of-quarter exchange rate, and gives 30.6 per cent.
+
+% F435, F436; tanggal refixing: docs/data.md "Data bagian B"
+The maturity profile of government securities is built from the official list of outstanding series on 30 September 2026. Securities worth 17.2 per cent of the total either have a floating rate or mature within a year. No comparable schedule is published for loans, so the share for total debt depends on an assumption, which we vary.
+
+\subsection{Daily data}
+\label{sec:data_daily}
+
+% docs/metode-fase3.md, "Event study pengumuman MSCI" dan tahap 2; F458 untuk JISDOR
+The event study uses daily total returns on the iShares MSCI Indonesia ETF (EIDO), the Jakarta Composite Index, an emerging market ETF and four Asian country ETFs. The exchange rate is JISDOR, the reference rate of Bank Indonesia. Since April 2021 JISDOR has been the weighted average of interbank transactions between 09:00 and 15:00 Jakarta time, published at 15:15. % docs/data.md: kepemilikan SBN harian DJPPR
+Foreign holdings of government bonds are daily figures from the Ministry of Finance. The Asian currency basket is a simple average of six currencies against the dollar, taken from the H.10 release of the Federal Reserve. The H.10 rates are set at noon in New York, after JISDOR is published on the same date, and the regressions allow for this difference in timing.

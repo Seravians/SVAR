@@ -13,3 +13,12 @@ data/backup/
 data/raw/fiskal/kita_pdf/
 # Dokumen bagian B (Nota Keuangan, UU, posisi SBN): bisa diunduh ulang (`laut.profil_utang unduh`; sha256 di manifest.json)
 data/raw/fiskal/dsa_dok/
+# LaTeX: hasil kompilasi
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/main.pdf
