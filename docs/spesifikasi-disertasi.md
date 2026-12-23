@@ -437,6 +437,29 @@ di aturan Taylor 0,36 (4,35) Indonesia; 0,26 (3,20) Brasil; 0,14 (2,87) Chili.
   bukan output. Pengujinya menyarankan **variabel kelebihan likuiditas eksplisit** (catatan kaki 8) sebagai
   pengembangan berikutnya.
 
+### Replikasi Bab 5: rincian dan aturan (2026-12-23, ditulis sebelum persamaan diestimasi dengan data kita; `src/laut/bab5.py`)
+
+**Yang terbaca dari Gbr 5.2 (hlm. 124), hasil digitasi** (`docs/target-replikasi/digitasi_gbr52.py`; 15 seri × 44 titik, ketelitian ±1/94 rentang sumbu):
+- **Sampel efektif 2000Q4–2011Q3, 44 observasi** (puncak SBI di titik 5 = 2001Q4, puncak inflasi di titik 21 = 2005Q4). Ini 2000Q2–2011Q4 dikurangi dua lag dan satu lead.
+- **Inflasi = Δ4 log IHK** (log empat kuartal, desimal), bukan 400·Δlog seperti Bab 4. Korelasi dengan data kita 0,99. SBI dan T-bill dalam level.
+- **r = i − Eπ** (selisih ≤ 0,003), dan **ζ = z − E z₊₁ − (r − r\*)/4** (selisih ≤ 0,005). Pembagian 4 tidak disebut di teks; tanpa itu selisihnya sampai 0,07.
+- Regresi E(π), E(n), dan E(z) digitasi pada regresor (5.20)–(5.22) memberi koefisien yang mirip teks, jadi digitasi ini layak dipakai sebagai data pembanding.
+
+**Data kita.** Vintage beku 2026-10. n dan y: BN AR(4), pertumbuhan pra-sampel diisi rata-ratanya. z, d, y\*, t̂t: gap HP (λ 1600) atas 2000Q1–2011Q4. y\* memakai varian rupiah (varian replikasi Bab 4).
+**Kredit, dua bacaan:** (A) pertumbuhan tahunan kredit nominal dikurangi rata-ratanya (§3.5); (B) kredit/PDB dikurangi komponen permanen HP (catatan kaki 6). A versi kuartalan dilaporkan sebagai kepekaan.
+Satuan kredit disertasi tidak diketahui, jadi PC diskalakan ke simpangan baku PC di Gbr 5.2 sebelum koefisien dibandingkan.
+*Sudah terlihat sebelum estimasi:* **tidak satu pun bacaan mirip seri kredit di Gbr 5.2** (korelasi HP rasio +0,17; pertumbuhan level tahunan +0,09; pertumbuhan rasio −0,2).
+
+**Estimasi.** Regresor persis seperti (5.14)–(5.22), dengan konstanta (kepekaan: tanpa). Ekspektasi: OLS nilai t+1 pada regresor (5.20)–(5.22), nilai fitted-nya dipakai. Persamaan struktural: 2SLS berurutan (5.14) → (5.19) seperti teks §5.4.
+Instrumen tiap persamaan = regresor praditentukannya + nilai fitted persamaan sebelumnya + r\*, y\*, t̂t (dan d₋₁ di 5.19). Endogen: E n₊₁, PCₜ (5.16), Eπ₊₁, yₜ, iₜ, dₜ. Kepekaan: OLS, dan semua 15 variabel praditentukan sebagai instrumen.
+F tahap pertama dilaporkan.
+
+**Aturan pembanding.**
+1. *Cocok* bila ≥85% dari 47 koefisien berada dalam 2 SE disertasi (toleransi Bab 4). **Kriteria ini longgar:** 26 dari 47 koefisien disertasi punya |t| < 2, jadi rentang 2 SE-nya memuat nol. Karena itu tanda koefisien dan subset |t| ≥ 2 dilaporkan bersamanya.
+2. *Bacaan kredit yang lebih dekat* = pangsa dalam 2 SE lebih tinggi; bila sama, median selisih (dalam SE) lebih kecil.
+3. Estimator yang sama dijalankan pada data Gbr 5.2. Bila data itu cocok dan data kita tidak, penyebabnya data; bila keduanya tidak, penyebabnya estimator atau pilihan instrumen.
+4. IRF Gbr 5.3–5.4 dan ekstensi 2026 di luar cakupan tahap ini.
+
 ## Bab 6: kesimpulan, implikasi kebijakan, saran riset
 
 - **Implikasi kebijakan** (§6.2): BI menaruh bobot jauh lebih besar pada inflasi daripada output dan bereaksi terlalu
