@@ -27,6 +27,190 @@
     "sha256": "b59c99f8f586b6acdb2e3a924b9eff7ead0da56b3cb3788d2d3909fb47a593a8",
     "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/F420EAB5-E41A-4DDC-84E9-E17B7F9F262F"
   },
+  "dsa/ids/DT.AMT.OFFT.GG.CD": {
+    "sha256": "e3c64493690a9eda82101f0210c37ac1da840269ad6249a11430a99727659707",
+    "url": "https://api.worldbank.org/v2/sources/6/country/IDN/series/DT.AMT.OFFT.GG.CD/counterpart-area/WLD/time/all/data?format=json&per_page=200"
+  },
+  "dsa/ids/DT.AMT.PCBK.GG.CD": {
+    "sha256": "3d61bb7eff8cdeadbd93e691f7d627789ce31ea23acd255bbb6522aec2b2006c",
+    "url": "https://api.worldbank.org/v2/sources/6/country/IDN/series/DT.AMT.PCBK.GG.CD/counterpart-area/WLD/time/all/data?format=json&per_page=200"
+  },
+  "dsa/ids/DT.AMT.PROP.GG.CD": {
+    "sha256": "e4ca8999099dee88918b73800df23a9c4b48f37353062190accd2be7acda92c7",
+    "url": "https://api.worldbank.org/v2/sources/6/country/IDN/series/DT.AMT.PROP.GG.CD/counterpart-area/WLD/time/all/data?format=json&per_page=200"
+  },
+  "dsa/ids/DT.INT.OFFT.GG.CD": {
+    "sha256": "b656148daad9631a20a434a813354b7ce9e3e54dafd85b650fd0d87b2267fd7d",
+    "url": "https://api.worldbank.org/v2/sources/6/country/IDN/series/DT.INT.OFFT.GG.CD/counterpart-area/WLD/time/all/data?format=json&per_page=200"
+  },
+  "dsa/ids/DT.INT.PCBK.GG.CD": {
+    "sha256": "81fa80c68946a638b22ab56774c08ec427347798f2f92bb947a0fa766b7c5701",
+    "url": "https://api.worldbank.org/v2/sources/6/country/IDN/series/DT.INT.PCBK.GG.CD/counterpart-area/WLD/time/all/data?format=json&per_page=200"
+  },
+  "dsa/kem2020": {
+    "sha256": "72fa858623932a8df800da5ca85f5892ef340df823bc00067827c6bc308bd23a",
+    "url": "https://fiskal.kemenkeu.go.id/files/kemppkf/file/kem_ppkf_2020.pdf"
+  },
+  "dsa/kem2021": {
+    "sha256": "e91743b30ead4acdd21d4651020f0a3b6a4421f3ad1075ec558e49a731b2ad52",
+    "url": "https://fiskal.kemenkeu.go.id/files/kemppkf/file/kem_ppkf_2021.pdf"
+  },
+  "dsa/kem2022": {
+    "sha256": "82249a435b65c8592733d237c38388071671092ffbff71b7c2b0b330654d586f",
+    "url": "https://fiskal.kemenkeu.go.id/files/kemppkf/file/kem_ppkf_2022.pdf"
+  },
+  "dsa/kem2023": {
+    "sha256": "3e4921d14df3e03b98eedab72a8ccc4db25cab64364f51423973bf6851668d76",
+    "url": "https://fiskal.kemenkeu.go.id/files/kemppkf/file/1684478331_kem_ppkf_2023.pdf"
+  },
+  "dsa/kem2024": {
+    "sha256": "f1e1dfd4e1835c020fc2c14e6e2fbdeb541f9e52c6e3304fc7f02b55cc421122",
+    "url": "https://fiskal.kemenkeu.go.id/files/kemppkf/file/1688712874_dokumen_kem_ppkf_tahun_2024_pemutakhiran-.pdf"
+  },
+  "dsa/kem2027": {
+    "sha256": "6cc186ab6187f85db33f3a2bc037068e75636c689f1ce23a634c57757f640cf0",
+    "url": "https://fiskal.kemenkeu.go.id/files/kemppkf/file/1784516761_pemutakhiran_kem_ppkf_tahun_2027.pdf"
+  },
+  "dsa/lkpk2023": {
+    "sha256": "3e75288cc44518a3d122e28b69305fc7fa205e1f407950d5b3e54dbedbf618ce",
+    "url": "https://djpb.kemenkeu.go.id/portal/publikasi/data/gfs/LKPK/LKPK_2023.pdf"
+  },
+  "dsa/lkpk2024": {
+    "sha256": "58d4b42fdf0df584f25d8a4859200e3f28d4c94ccacdedb81ef583e6f9d0be7d",
+    "url": "https://djpb.kemenkeu.go.id/portal/publikasi/data/gfs/LKPK/LKPK_2024.pdf"
+  },
+  "dsa/nk2016": {
+    "sha256": "5331fcfea13dbed5ee5b6370a39241d734a76921a98996c524f514347c2c4ae2",
+    "url": "http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/NK%20APBN%202016.pdf"
+  },
+  "dsa/nk2017": {
+    "sha256": "30de991792df318c0b712cdcf82852b095fce33a358a4e6a63afca6aaab9084d",
+    "url": "http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/2016%20NK%20APBN%202017.pdf"
+  },
+  "dsa/nk2018": {
+    "sha256": "f21694fb3ae0e9c0120cecb1b0b1784102122b2e62e15b305e220405dbfa4e71",
+    "url": "http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/2017%20Buku%20II%20Nota%20Keuangan%20beserta%20APBN%20TA%202018.pdf"
+  },
+  "dsa/nk2019": {
+    "sha256": "97690135f8dfe22bc7829812598778cc100978463b749c6871302e380dc55e9d",
+    "url": "http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/2018%20Buku%20II%20Nota%20Keuangan%20Beserta%20APBN%20TA%202019.pdf"
+  },
+  "dsa/nk2020": {
+    "sha256": "60fac0477bac53efd7295d34257f0075a63e2fb7f2290996a4483b99e0be320c",
+    "url": "http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/Buku%20II%20Nota%20Keuangan%202020.pdf"
+  },
+  "dsa/nk2021": {
+    "sha256": "3707cc4d746328bbb0cc09c36944f067576ccee5016c2c00245824a571c190bb",
+    "url": "https://anggaran.kemenkeu.go.id/api/Medias/e87a4a65-f17d-4064-9719-4c3fe423b577"
+  },
+  "dsa/nk2022": {
+    "sha256": "09883a993f55783e0684cc75185289aa74ac79fc529c1127de688d5d4c93357d",
+    "url": "https://anggaran.kemenkeu.go.id/api/Medias/138a7f8c-80b0-48d1-b8b5-11da4ae99a41"
+  },
+  "dsa/nk2023": {
+    "sha256": "bf358d8db48566bc3e9e3db54a58a934efbee8ee1fc21e6101a8d54659b7d50a",
+    "url": "https://media.kemenkeu.go.id/getmedia/4d726514-8416-47db-ab51-49506bbcdaaa/Buku-II-Nota-Keuangan-APBN-2023.pdf?ext=.pdf"
+  },
+  "dsa/nk2024": {
+    "sha256": "68618007e540257ea5d56361b7dd733b50a78199505a5592350c050a20a3efe1",
+    "url": "https://media.kemenkeu.go.id/getmedia/833bd326-7056-486f-89b7-9b79855ff545/BUKU-II-NOTA-KEUANGAN-APBN-TA-2024_2.pdf"
+  },
+  "dsa/nk2025": {
+    "sha256": "5022af9494d8790338b7913f323b0fd9c66cabaa749d800ce5bbc9684e1e44e4",
+    "url": "https://media.kemenkeu.go.id/getmedia/84501460-c812-45dd-9bc7-25185df35160/Buku-II-Nota-Keuangan-APBN-TA-2025.pdf?ext=.pdf"
+  },
+  "dsa/nk2026": {
+    "sha256": "5ef11e3df4ca8d30a3b3ecb8d4678530b69c04bc541f953d0317ca55e0b4de94",
+    "url": "https://anggaran.kemenkeu.go.id/api/Medias/4069fa26-57a7-4234-9307-c27124737af0"
+  },
+  "dsa/pp23_2003": {
+    "sha256": "0c3acfcb37948d038816f57f1765f2acc3deef621fdc71b7535c67cc1aa03252",
+    "url": "https://peraturan.bpk.go.id/Download/41494/PP%20No.23%20TH%202003.pdf"
+  },
+  "dsa/ptbi2022": {
+    "sha256": "c89d7b913bf3cce490977f0ffe3b09e6d4d04738f582b35dd6c971592e30f06e",
+    "url": "https://www.bi.go.id/id/publikasi/ruang-media/pidato-dewan-gubernur/Documents/BUKU_PTBI-2022.pdf"
+  },
+  "dsa/roi202502": {
+    "sha256": "cee77b5dd3feecac7ff4d27412f2e66e94ba2728241804f7ce4250fcdfdc0315",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/863F0558-A699-4439-8F8C-0046AAD9E933"
+  },
+  "dsa/rpjmn2025": {
+    "sha256": "abf7c07dbf7e28c650aaf289279f5bea1205f3449ca8cf1cdea267946577b2b8",
+    "url": "https://peraturan.bpk.go.id/Download/375624/Perpres%20Nomor%2012%20Tahun%202025%20-%20Lampiran%20I.pdf"
+  },
+  "dsa/sbn2015": {
+    "sha256": "7fc3fd0c75bc9c427001bcf9f86c52cf619bf9755618a4ad7ecbee202dd37b93",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/2F6C2E30-17CE-4DB8-9D9F-FB607998DA14"
+  },
+  "dsa/sbn2016": {
+    "sha256": "fba5cb19b468483734ad56d0d493a2a38a0e023208e5a7d1dbd3366b2ee1bd3c",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/CDBF15F2-B250-4B86-B222-8C7BF17F11B0"
+  },
+  "dsa/sbn2017": {
+    "sha256": "763a469a92f55e6e53066734351981d52f91dcd41a36c2ce8974fd316f746568",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/99C3EF6B-A68B-4E95-9A98-3C77595B0D20"
+  },
+  "dsa/sbn2018": {
+    "sha256": "ba2408b7b5717a313636425f576a3b0eed42c037748d3363b8b3bf8e4a86b2e0",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/A3B46390-C289-435D-87BA-CBA56CBACBCF"
+  },
+  "dsa/sbn2019": {
+    "sha256": "c8c350517ed713b37c5de1f3862fca434d63e9ff6c1a5ecf1f32c4a21b66747f",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/13467464-2BCC-43A7-B3A0-A2AD92B7E857"
+  },
+  "dsa/sbn2020": {
+    "sha256": "e86724e227834894a1c4a143381db3fdc0762f1afdefb36a0693fee3c61007e0",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/F8AE8BE3-FAF7-4963-A91A-DA9A026E9E75"
+  },
+  "dsa/sbn2021": {
+    "sha256": "31bcb914ff20910b1a8dc454ae561a92ef3c44ead44b48c089c88b37a39c0993",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/FC62E81B-8BFA-4DBA-B46E-AF10A50D7CD9"
+  },
+  "dsa/sbn2022": {
+    "sha256": "99524918a6334e4302fb13fbe0a2c5da37c82520d78c6cd1a9e93420138cc2fd",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/C80D9C91-6BA4-423C-9B18-1FA2ABAB6247"
+  },
+  "dsa/sbn2023": {
+    "sha256": "82a50ae18dab39eabc853006572159219f3c1dc7e244df45a2cf7dfcc9f9ba28",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/FF7B4CF4-DC63-48D2-9C5F-37F91ACD94E1"
+  },
+  "dsa/sbn2024": {
+    "sha256": "f34c31de8918b7a1d7464a2fb969d1cf8169f74b6b195df65a9fea445f828d15",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/E2C3E56F-5F79-4142-8BC2-2791370057BF"
+  },
+  "dsa/sbn202512": {
+    "sha256": "498cbb78b4272a604ae9970aa86d0ffb82b3574bc0de36e8e2f54feec48eb410",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/25E32528-88B3-4C03-805A-1CE5C3200152"
+  },
+  "dsa/sbn202606": {
+    "sha256": "35dffecc18a1270489c76b493990c3924f62d39c43be3c5297c8b5d596c9ce08",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/0426D99B-F60C-4EB0-9AD9-CEC5B2F2F715"
+  },
+  "dsa/sbn202609": {
+    "sha256": "68073d91527e8a953985dff1a0a5dd2815532db7b67cd9bb414aa03fbeedaa8d",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/88B995F3-7D1D-4896-BD04-2E343D85A7E6"
+  },
+  "dsa/sulni202612": {
+    "sha256": "6eec6855880c4408b0f189463f0c0401f5e4c86d6937bc98f88ab25af20b90ef",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/8D7A9C5F-92CD-4780-A416-82FA257606C9"
+  },
+  "dsa/suspi2026q2": {
+    "sha256": "6b7afdddb1d77ca029dc055f19f6f7dd72fcef1d4110ec72544908691e725d3f",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/DFF63D82-9660-45BA-8DBD-F6170C8FFC35"
+  },
+  "dsa/uu17_2003": {
+    "sha256": "95dbbfa55cde3799d3c8ab537d2d6c5f8807a2edc2f35a79c37792d99efc1c5f",
+    "url": "https://peraturan.bpk.go.id/Download/31132/UU%20Nomor%2017%20Tahun%202003.pdf"
+  },
+  "dsa/uu26_2026": {
+    "sha256": "9965743a5e4d0cf4874c3eaa117176d40f6f9b54db86fcf031cc7c59f63a5641",
+    "url": "https://peraturan.bpk.go.id/Download/427685/UU%20Nomor%2026%20Tahun%202026.pdf"
+  },
+  "dsa/uu2_2020": {
+    "sha256": "c695529b6149b262dcbd70a9a504418d876b88a4b9e7dded9bea4487d0939a4d",
+    "url": "https://peraturan.bpk.go.id/Download/128214/UU%20Nomor%202%20Tahun%202020.pdf"
+  },
   "seki_4_1.xls": {
     "fetched_utc": "2026-12-23T14:43:56+00:00",
     "sha256": "b7652b46a7da53f9b72dcf221fca8718d3e5cda7434a95c289c5d20b59f7b8a8",

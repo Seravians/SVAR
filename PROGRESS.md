@@ -9,7 +9,36 @@ peristiwa November ditambahkan 2026-12-23. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). Blok fiskal: tahap 1
 (data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) diestimasi 2026-12-23 (persamaan fiskal tidak
-teridentifikasi, baseline tetap); bagian B disetujui, menunggu data. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+teridentifikasi, baseline tetap); data bagian B dikumpulkan 2026-12-23, menunggu keputusan pengguna (jalur 2030–2031, *refixing* pinjaman). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-23 (sesi kelima): data prasyarat bagian B (stochastic DSA)
+- **Lingkup:** permintaan pengguna: kumpulkan data saja. **Tidak ada simulasi, estimasi, atau fan chart.** Desain B tidak diubah.
+- **Kode dan data:** `laut.profil_utang` (olah tanpa jaringan; `unduh` = 42 dokumen + cek transkripsi), 5 kelompok data di `data/raw/fiskal/`, 4 berkas olahan. Sumber,
+  definisi, tabel, dan celah: `docs/data.md` "Data bagian B". Ledger F435–F451.
+- **Hasil:**
+  - (1) Profil jatuh tempo: SBN lengkap per seri, 8.962,40 T = stok resmi. Pinjaman (1.364,53 T, 13,2% utang) belum punya jadwal resmi per tahun; World Bank IDS hanya batas atas.
+  - (1) *Refixing* resmi ada untuk 9 titik awal uji mundur. Akhir 2025 dan 2026 tidak terbit: SBN dihitung 17,2%; utang total 14,9–28,1%, atau ≈25,3% bila porsi pinjaman tetap.
+  - (2) Jalur resmi ada sampai **2029**, bukan 2031. Bunga UU APBN 2027 Rp650,31 T (sama dengan RAPBN). Proyeksi lama tersedia untuk 9 titik awal.
+  - (3) Batas 60% dan 3% terkonfirmasi: UU 17/2003 untuk pusat, PP 23/2003 untuk kumulatif pusat + daerah.
+  - (4) Bunga/pendapatan konsolidasian LKPK 2024 = 15,0% (pusat 17,1%).
+- **Verifikasi:** test **216/216 lolos** (+18). 599 baris transkripsi dan 8 kutipan hukum dicek mesin di halaman yang dikutip; 86 baris tidak bisa dicek mesin (46 gambar, 40 IMF dari salinan teks).
+  Jumlah per seri = total tercetak di 13/13 tanggal.
+- **Status B:** uji mundur bisa dimulai. Fan chart 2026Q4–2031Q4 **menunggu dua keputusan** (butir 1 dan 2 di bawah).
+- **Masalah terbuka:** Buku II Nota Keuangan 2027 dan lampiran Perpres 115/2026 tidak ditemukan; LKPK 2025 belum bisa diunduh; perlakuan APBN atas kupon SKB yang
+  dikembalikan BI belum jelas.
+
+**Keputusan pengguna yang ditunggu:**
+1. Jalur 2030–2031: tahan nilai 2029, pakai IMF, atau pendekkan horizon ke 2029Q4.
+2. *Refixing* pinjaman 2026Q3: porsi akhir 2024 (78,8%), dengan batas 14,9–28,1% sebagai kepekaan?
+3. Titik di dalam rentang KEM-PPKF: titik tengah, atau angka UU untuk 2027?
+4. Isi `DEBT_NEW` 2026Q3 dengan utang valas turunan Rp3.160,7 T?
+5. Fase 4 (b): SKB berbeban nol dikeluarkan dari paparan?
+
+**Tugas berikutnya (24/12 →):**
+1. Setelah keputusan 1–3: **bagian B**, mulai dari uji mundur 2015Q4–2023Q4. Setelah keputusan 5: Fase 4 (b) lewat akuntansi *refixing*.
+2. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
+3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
+4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
 
 ## 2026-12-23 (sesi keempat): estimasi kanal fiskal di SVAR (bagian A)
 - **Lingkup:** permintaan pengguna: estimasi bagian A. Pengguna juga menyetujui bagian B ("chart design in part B", dibaca sebagai desain
@@ -27,11 +56,7 @@ teridentifikasi, baseline tetap); bagian B disetujui, menunggu data. FIRMS: S-NP
 - **Masalah terbuka:** cek validitas memakai rata-rata h = 0..4, pilihan yang ditetapkan sebelum hasil
   tetapi tidak tertulis di desain yang disetujui (dua bacaan lain memberi putusan yang sama).
 
-**Tugas berikutnya (24/12 →):**
-1. **Tugas pengembangan:** prasyarat bagian B: profil jatuh tempo dan *refixing* DJPPR, jalur resmi 2027–2031, sumber resmi batas 60% dan 3% PDB.
-2. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
-3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
-4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
+**Tugas berikutnya:** lihat sesi kelima 23/12 di atas (prasyarat bagian B sudah dikumpulkan).
 
 ## 2026-12-23 (sesi ketiga): blok fiskal tahap 1
 - **Lingkup:** permintaan pengguna "Start fiscal block". Data, akuntansi utang, dan desain tahap 2. **Tidak ada estimasi.**

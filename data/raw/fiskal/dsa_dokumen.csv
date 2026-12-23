@@ -1,0 +1,43 @@
+kode,judul,terbit,format,url
+sbn2015,"DJPPR, Posisi SBN per seri, 2015-12-30",2015-12-30,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/2F6C2E30-17CE-4DB8-9D9F-FB607998DA14
+sbn2016,"DJPPR, Posisi SBN per seri, 2016-12-31",2016-12-31,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/CDBF15F2-B250-4B86-B222-8C7BF17F11B0
+sbn2017,"DJPPR, Posisi SBN per seri, 2017-12-29",2017-12-29,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/99C3EF6B-A68B-4E95-9A98-3C77595B0D20
+sbn2018,"DJPPR, Posisi SBN per seri, 2018-12-12",2018-12-12,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/A3B46390-C289-435D-87BA-CBA56CBACBCF
+sbn2019,"DJPPR, Posisi SBN per seri, 2019-12-31",2019-12-31,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/13467464-2BCC-43A7-B3A0-A2AD92B7E857
+sbn2020,"DJPPR, Posisi SBN per seri, 2020-12-28",2020-12-28,xls,https://api-djppr.kemenkeu.go.id/web/api/v1/media/F8AE8BE3-FAF7-4963-A91A-DA9A026E9E75
+sbn2021,"DJPPR, Posisi SBN per seri, 2021-12-31",2021-12-31,xls,https://api-djppr.kemenkeu.go.id/web/api/v1/media/FC62E81B-8BFA-4DBA-B46E-AF10A50D7CD9
+sbn2022,"DJPPR, Posisi SBN per seri, 2022-12-30",2022-12-30,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/C80D9C91-6BA4-423C-9B18-1FA2ABAB6247
+sbn2023,"DJPPR, Posisi SBN per seri, 2023-12-28",2023-12-28,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/FF7B4CF4-DC63-48D2-9C5F-37F91ACD94E1
+sbn2024,"DJPPR, Posisi SBN per seri, 2024-12-24",2024-12-24,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/E2C3E56F-5F79-4142-8BC2-2791370057BF
+sbn202512,"DJPPR, Posisi SBN per seri, 2025-12-31",2025-12-31,pdf,https://api-djppr.kemenkeu.go.id/web/api/v1/media/25E32528-88B3-4C03-805A-1CE5C3200152
+sbn202606,"DJPPR, Posisi SBN per seri, 2026-06-30",2026-06-30,pdf,https://api-djppr.kemenkeu.go.id/web/api/v1/media/0426D99B-F60C-4EB0-9AD9-CEC5B2F2F715
+sbn202609,"DJPPR, Posisi SBN per seri, 2026-09-30",2026-09-30,pdf,https://api-djppr.kemenkeu.go.id/web/api/v1/media/88B995F3-7D1D-4896-BD04-2E343D85A7E6
+nk2016,Nota Keuangan APBN 2016,2015,pdf,http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/NK%20APBN%202016.pdf
+nk2017,Nota Keuangan APBN 2017,2016,pdf,http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/2016%20NK%20APBN%202017.pdf
+nk2018,Nota Keuangan APBN 2018,2017,pdf,http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/2017%20Buku%20II%20Nota%20Keuangan%20beserta%20APBN%20TA%202018.pdf
+nk2019,Nota Keuangan APBN 2019,2018,pdf,http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/2018%20Buku%20II%20Nota%20Keuangan%20Beserta%20APBN%20TA%202019.pdf
+nk2020,Nota Keuangan APBN 2020,2019,pdf,http://anggaran.kemenkeu.go.id/assets/FTPPortal/Peraturan/NK%20UU%20APBN%20Lapsem/Buku%20II%20Nota%20Keuangan%202020.pdf
+nk2021,Nota Keuangan APBN 2021,2020,pdf,https://anggaran.kemenkeu.go.id/api/Medias/e87a4a65-f17d-4064-9719-4c3fe423b577
+nk2022,Nota Keuangan APBN 2022,2021,pdf,https://anggaran.kemenkeu.go.id/api/Medias/138a7f8c-80b0-48d1-b8b5-11da4ae99a41
+nk2023,Nota Keuangan APBN 2023,2022,pdf,https://media.kemenkeu.go.id/getmedia/4d726514-8416-47db-ab51-49506bbcdaaa/Buku-II-Nota-Keuangan-APBN-2023.pdf?ext=.pdf
+nk2024,Nota Keuangan APBN 2024,2023,pdf,https://media.kemenkeu.go.id/getmedia/833bd326-7056-486f-89b7-9b79855ff545/BUKU-II-NOTA-KEUANGAN-APBN-TA-2024_2.pdf
+nk2025,Nota Keuangan APBN 2025,2024,pdf,https://media.kemenkeu.go.id/getmedia/84501460-c812-45dd-9bc7-25185df35160/Buku-II-Nota-Keuangan-APBN-TA-2025.pdf?ext=.pdf
+nk2026,Nota Keuangan APBN 2026,2025,pdf,https://anggaran.kemenkeu.go.id/api/Medias/4069fa26-57a7-4234-9307-c27124737af0
+roi202502,"DJPPR, Republic of Indonesia Presentation Book, Februari 2025",2025-02,pdf,https://api-djppr.kemenkeu.go.id/web/api/v1/media/863F0558-A699-4439-8F8C-0046AAD9E933
+suspi2026q2,"BI/DJPPR, SUSPI Q3 2026 (posisi utang sektor publik s.d. 2026Q2)",2026-09,xlsx,https://api-djppr.kemenkeu.go.id/web/api/v1/media/DFF63D82-9660-45BA-8DBD-F6170C8FFC35
+sulni202612,"BI/Kemenkeu, SULNI Desember 2026, lampiran",2026-12,zip,https://api-djppr.kemenkeu.go.id/web/api/v1/media/8D7A9C5F-92CD-4780-A416-82FA257606C9
+kem2027,KEM-PPKF 2027 (Pemutakhiran),2026-07,pdf,https://fiskal.kemenkeu.go.id/files/kemppkf/file/1784516761_pemutakhiran_kem_ppkf_tahun_2027.pdf
+kem2020,KEM-PPKF 2020,2019-05,pdf,https://fiskal.kemenkeu.go.id/files/kemppkf/file/kem_ppkf_2020.pdf
+kem2021,KEM-PPKF 2021,2020-05,pdf,https://fiskal.kemenkeu.go.id/files/kemppkf/file/kem_ppkf_2021.pdf
+kem2022,KEM-PPKF 2022,2021-05,pdf,https://fiskal.kemenkeu.go.id/files/kemppkf/file/kem_ppkf_2022.pdf
+kem2023,KEM-PPKF 2023,2022-05,pdf,https://fiskal.kemenkeu.go.id/files/kemppkf/file/1684478331_kem_ppkf_2023.pdf
+kem2024,KEM-PPKF 2024 (Pemutakhiran),2023-07,pdf,https://fiskal.kemenkeu.go.id/files/kemppkf/file/1688712874_dokumen_kem_ppkf_tahun_2024_pemutakhiran-.pdf
+uu26_2026,UU 26/2026 tentang APBN 2027,2026-10-28,pdf,https://peraturan.bpk.go.id/Download/427685/UU%20Nomor%2026%20Tahun%202026.pdf
+rpjmn2025,"Perpres 12/2025, RPJMN 2025-2029, Lampiran I",2025-02,pdf,https://peraturan.bpk.go.id/Download/375624/Perpres%20Nomor%2012%20Tahun%202025%20-%20Lampiran%20I.pdf
+uu17_2003,UU 17/2003 tentang Keuangan Negara,2003-04-05,pdf,https://peraturan.bpk.go.id/Download/31132/UU%20Nomor%2017%20Tahun%202003.pdf
+pp23_2003,PP 23/2003 tentang pengendalian jumlah kumulatif defisit dan pinjaman,2003,pdf,https://peraturan.bpk.go.id/Download/41494/PP%20No.23%20TH%202003.pdf
+uu2_2020,UU 2/2020 (penetapan Perppu 1/2020),2020-05,pdf,https://peraturan.bpk.go.id/Download/128214/UU%20Nomor%202%20Tahun%202020.pdf
+lkpk2023,"DJPb Kemenkeu, Laporan Keuangan Pemerintah Konsolidasian 2023",2024,pdf,https://djpb.kemenkeu.go.id/portal/publikasi/data/gfs/LKPK/LKPK_2023.pdf
+lkpk2024,"DJPb Kemenkeu, Laporan Keuangan Pemerintah Konsolidasian 2024",2025,pdf,https://djpb.kemenkeu.go.id/portal/publikasi/data/gfs/LKPK/LKPK_2024.pdf
+ptbi2022,"BI, Pertemuan Tahunan Bank Indonesia 2022",2022-11,pdf,https://www.bi.go.id/id/publikasi/ruang-media/pidato-dewan-gubernur/Documents/BUKU_PTBI-2022.pdf
+imf_cr26010,"IMF Country Report 26/10, Article IV 2025 (staf, 16 Des 2025)",2026-01,web,https://www.imf.org/-/media/files/publications/cr/2026/english/1idnea2026001-source-pdf.pdf

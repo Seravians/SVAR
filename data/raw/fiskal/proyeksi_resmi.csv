@@ -1,0 +1,424 @@
+dok,peran,tahun,variabel,min,maks,satuan,tercetak,halaman,cek,catatan
+uu26_2026,utama,2027,kurs,17500.0,17500.0,Rp/US$,"17.500,00",56,teks,
+uu26_2026,utama,2027,sbn10y,6.9,6.9,%,"6,9",57,teks,
+uu26_2026,utama,2027,inflasi,2.5,2.5,% yoy,"2,5",56,ocr,
+uu26_2026,utama,2027,pdb_riil,6.0,6.0,% yoy,"6,0",56,ocr,
+uu26_2026,utama,2027,pendapatan_rp,3435102.736963,3435102.736963,miliar Rp,3.435.102.736.963,105,ocr,
+uu26_2026,utama,2027,primer_rp,-20850.196179,-20850.196179,miliar Rp,(20.850.196.179),105,ocr,
+uu26_2026,utama,2027,saldo_rp,-671160.196179,-671160.196179,miliar Rp,(671.160.196.179),105,ocr,
+uu26_2026,utama,2027,bunga_rp,650310.0,650310.0,miliar Rp,(20.850.196.179)+(671.160.196.179),105,ocr,keseimbangan primer − saldo (cara F396)
+uu26_2026,utama,2027,saldo,-2.4,-2.4,% PDB,"(2,40)",105,ocr,
+uu26_2026,utama,2027,pokok_pinjaman_ln,139361.968361,139361.968361,miliar Rp,(139.361.968.361),104,ocr,pembayaran cicilan pokok
+uu26_2026,utama,2027,pokok_pinjaman_dn,13946.4424,13946.4424,miliar Rp,(13.946.442.400),104,ocr,pembayaran cicilan pokok
+uu26_2026,utama,2027,sbn_neto,833697.918006,833697.918006,miliar Rp,833.697.918.006,104,ocr,
+nk2026,utama,2026,pokok_pinjaman_ln,105300.0,105300.0,miliar Rp,"(105,3)",246,baris,"APBN 2026, pembayaran cicilan pokok"
+nk2026,utama,2026,pokok_pinjaman_dn,13900.0,13900.0,miliar Rp,"(13,9)",246,baris,"APBN 2026, pembayaran cicilan pokok"
+kem2027,utama,2027,pdb_riil,5.8,6.5,% yoy,"5,8-6,5",95,baris,
+kem2027,utama,2028,pdb_riil,5.9,7.5,% yoy,"5,9-7,5",95,baris,
+kem2027,utama,2029,pdb_riil,6.0,8.0,% yoy,"6,0-8,0",95,baris,
+kem2027,utama,2027,inflasi,1.5,3.5,% yoy,"1,5-3,5",95,baris,
+kem2027,utama,2028,inflasi,1.5,3.5,% yoy,"1,5-3,5",95,baris,
+kem2027,utama,2029,inflasi,1.5,3.5,% yoy,"1,5-3,5",95,baris,
+kem2027,utama,2027,sbn10y,6.5,7.3,%,"6,5-7,3",95,baris,
+kem2027,utama,2028,sbn10y,5.9,6.9,%,"5,9-6,9",95,baris,
+kem2027,utama,2029,sbn10y,5.9,6.9,%,"5,9-6,9",95,baris,
+kem2027,utama,2027,kurs,16800.0,17500.0,Rp/US$,16.800+17.500,95,teks,
+kem2027,utama,2028,kurs,16800.0,17500.0,Rp/US$,16.800+17.500,95,teks,
+kem2027,utama,2029,kurs,16800.0,17500.0,Rp/US$,16.800+17.500,95,teks,
+kem2027,utama,2027,pendapatan,12.01,12.4,% PDB,"12,01+12,40",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2028,pendapatan,12.26,13.27,% PDB,"12,26+13,27",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2029,pendapatan,12.62,14.18,% PDB,"12,62+14,18",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2027,saldo,-2.4,-1.8,% PDB,"-1,80+-2,40",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2028,saldo,-2.36,-1.78,% PDB,"-1,78+-2,36",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2029,saldo,-2.33,-1.76,% PDB,"-1,76+-2,33",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2027,primer,-0.14,0.45,% PDB,"0,45+-0,14",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2028,primer,-0.1,0.41,% PDB,"0,41+-0,10",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2029,primer,-0.09,0.38,% PDB,"0,38+-0,09",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2027,utang,40.31,40.64,% PDB,"40,31+40,64",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2028,utang,39.9,40.36,% PDB,"39,90+40,36",96,teks,"Grafik 22, batas bawah dan batas atas"
+kem2027,utama,2029,utang,39.43,40.11,% PDB,"39,43+40,11",96,teks,"Grafik 22, batas bawah dan batas atas"
+nk2026,pembanding,2026,pdb_riil,5.4,5.4,% yoy,"5,4",350,gambar,
+nk2026,pembanding,2027,pdb_riil,5.3,5.9,% yoy,"5,3-5,9",350,gambar,
+nk2026,pembanding,2028,pdb_riil,5.6,7.0,% yoy,"5,6-7,0",350,gambar,
+nk2026,pembanding,2029,pdb_riil,5.8,8.0,% yoy,"5,8-8,0",350,gambar,
+nk2026,pembanding,2026,inflasi,2.5,2.5,% yoy,"2,5",350,gambar,
+nk2026,pembanding,2027,inflasi,1.5,3.5,% yoy,"1,5-3,5",350,gambar,
+nk2026,pembanding,2028,inflasi,1.5,3.5,% yoy,"1,5-3,5",350,gambar,
+nk2026,pembanding,2029,inflasi,1.5,3.5,% yoy,"1,5-3,5",350,gambar,
+nk2026,pembanding,2026,kurs,16500.0,16500.0,Rp/US$,16.500,350,gambar,
+nk2026,pembanding,2027,kurs,15700.0,16900.0,Rp/US$,15.700-16.900,350,gambar,
+nk2026,pembanding,2028,kurs,15700.0,16900.0,Rp/US$,15.700-16.900,350,gambar,
+nk2026,pembanding,2029,kurs,15700.0,16900.0,Rp/US$,15.700-16.900,350,gambar,
+nk2026,pembanding,2026,sbn10y,6.9,6.9,%,"6,9",350,gambar,
+nk2026,pembanding,2027,sbn10y,6.3,7.0,%,"6,3-7,0",350,gambar,
+nk2026,pembanding,2028,sbn10y,6.0,7.0,%,"6,0-7,0",350,gambar,
+nk2026,pembanding,2029,sbn10y,6.0,7.0,%,"6,0-7,0",350,gambar,
+nk2025,pembanding,2025,pdb_riil,5.2,5.2,% yoy,"5,2",383,baris,
+nk2025,pembanding,2026,pdb_riil,5.4,6.0,% yoy,"5,4-6,0",383,baris,
+nk2025,pembanding,2027,pdb_riil,5.5,6.1,% yoy,"5,5-6,1",383,baris,
+nk2025,pembanding,2028,pdb_riil,5.6,6.2,% yoy,"5,6-6,2",383,baris,
+nk2025,pembanding,2029,pdb_riil,5.8,6.6,% yoy,"5,8-6,6",383,baris,
+nk2025,pembanding,2025,inflasi,2.5,2.5,% yoy,"2,5",383,baris,
+nk2025,pembanding,2026,inflasi,1.5,3.5,% yoy,"1,5-3,5",383,baris,
+nk2025,pembanding,2027,inflasi,1.5,3.5,% yoy,"1,5-3,5",383,baris,
+nk2025,pembanding,2028,inflasi,1.5,3.5,% yoy,"1,5-3,5",383,baris,
+nk2025,pembanding,2029,inflasi,1.5,3.5,% yoy,"1,5-3,5",383,baris,
+nk2025,pembanding,2025,kurs,16000.0,16000.0,Rp/US$,16.000,383,baris,
+nk2025,pembanding,2026,kurs,15200.0,15700.0,Rp/US$,15.200-15.700,383,baris,
+nk2025,pembanding,2027,kurs,15100.0,15600.0,Rp/US$,15.100-15.600,383,baris,
+nk2025,pembanding,2028,kurs,14900.0,15400.0,Rp/US$,14.900-15.400,383,baris,
+nk2025,pembanding,2029,kurs,14800.0,15400.0,Rp/US$,14.800-15.400,383,baris,
+nk2025,pembanding,2025,sbn10y,7.0,7.0,%,"7,0",383,baris,
+nk2025,pembanding,2026,sbn10y,6.3,7.3,%,"6,3-7,3",383,baris,
+nk2025,pembanding,2027,sbn10y,6.3,7.3,%,"6,3-7,3",383,baris,
+nk2025,pembanding,2028,sbn10y,6.0,7.0,%,"6,0-7,0",383,baris,
+nk2025,pembanding,2029,sbn10y,6.0,7.0,%,"6,0-7,0",383,baris,
+nk2025,pembanding,2025,pendapatan,12.36,12.36,% PDB,"12,36",388,baris,
+nk2025,pembanding,2026,pendapatan,12.19,12.49,% PDB,"12,19-12,49",388,baris,
+nk2025,pembanding,2027,pendapatan,12.27,12.82,% PDB,"12,27-12,82",388,baris,
+nk2025,pembanding,2028,pendapatan,12.47,13.25,% PDB,"12,47-13,25",388,baris,
+nk2025,pembanding,2029,pendapatan,12.68,13.68,% PDB,"12,68-13,68",388,baris,
+nk2025,pembanding,2025,primer,-0.26,-0.26,% PDB,"(0,26)",388,baris,
+nk2025,pembanding,2026,primer,-0.52,-0.26,% PDB,"(0,26)-(0,52)",388,baris,
+nk2025,pembanding,2027,primer,-0.39,-0.16,% PDB,"(0,16)-(0,39)",388,baris,
+nk2025,pembanding,2028,primer,-0.25,-0.07,% PDB,"(0,07)-(0,25)",388,baris,
+nk2025,pembanding,2029,primer,-0.15,0.01,% PDB,"0,01-(0,15)",388,baris,
+nk2025,pembanding,2025,saldo,-2.53,-2.53,% PDB,"(2,53)",388,baris,
+nk2025,pembanding,2026,saldo,-2.7,-2.36,% PDB,"(2,36)-(2,70)",388,baris,
+nk2025,pembanding,2027,saldo,-2.57,-2.26,% PDB,"(2,26)-(2,57)",388,baris,
+nk2025,pembanding,2028,saldo,-2.43,-2.17,% PDB,"(2,17)-(2,43)",388,baris,
+nk2025,pembanding,2029,saldo,-2.33,-2.09,% PDB,"(2,09)-(2,33)",388,baris,
+nk2025,pembanding,2025,utang,37.82,38.71,% PDB,"37,82-38,71",388,baris,
+nk2025,pembanding,2026,utang,37.59,38.45,% PDB,"37,59-38,45",388,baris,
+nk2025,pembanding,2027,utang,37.12,38.09,% PDB,"37,12-38,09",388,baris,
+nk2025,pembanding,2028,utang,36.73,37.92,% PDB,"36,73-37,92",388,baris,
+nk2025,pembanding,2029,utang,36.26,37.53,% PDB,"36,26-37,53",388,baris,
+rpjmn2025,pembanding,2027,pdb_riil,7.5,7.5,% yoy,"7,5",84,gambar,"sasaran, Gambar 2.18"
+rpjmn2025,pembanding,2028,pdb_riil,7.7,7.7,% yoy,"7,7",84,gambar,"sasaran, Gambar 2.18"
+rpjmn2025,pembanding,2029,pdb_riil,8.0,8.0,% yoy,"8,0",84,gambar,"sasaran, Gambar 2.18"
+rpjmn2025,pembanding,2029,pendapatan,13.75,18.0,% PDB,"13,75-18,00",92,ocr,"sasaran, Tabel 2.5"
+rpjmn2025,pembanding,2029,primer,-0.2,-0.15,% PDB,"(0,15)-(0,20)",92,ocr,"sasaran, Tabel 2.5"
+rpjmn2025,pembanding,2029,utang,39.01,39.1,% PDB,"39,01-39,10",92,ocr,"sasaran, Tabel 2.5"
+rpjmn2025,pembanding,2029,saldo,-2.5,-2.45,% PDB,"(2,45)-(2,50)",92,gambar,"sasaran, Tabel 2.5; OCR kehilangan satu tanda kurung"
+nk2016,mundur,2016,pdb_riil,5.3,5.3,% yoy,"5,3",434,baris,
+nk2016,mundur,2016,inflasi,4.7,4.7,% yoy,"4,70",434,baris,
+nk2016,mundur,2016,kurs,13900.0,13900.0,Rp/US$,13.900,434,baris,
+nk2016,mundur,2016,spn3m,5.5,5.5,%,"5,50",434,baris,
+nk2016,mundur,2017,pdb_riil,6.0,7.2,% yoy,"6,0-7,2",74,baris,
+nk2016,mundur,2018,pdb_riil,6.2,7.8,% yoy,"6,2-7,8",74,baris,
+nk2016,mundur,2019,pdb_riil,6.5,8.2,% yoy,"6,5-8,2",74,baris,
+nk2016,mundur,2017,inflasi,3.0,5.0,% yoy,"3,0-5,0",74,baris,
+nk2016,mundur,2018,inflasi,2.5,4.5,% yoy,"2,5-4,5",74,baris,
+nk2016,mundur,2019,inflasi,2.5,4.5,% yoy,"2,5-4,5",74,baris,
+nk2016,mundur,2017,spn3m,4.0,6.0,%,"4,0-6,0",74,baris,
+nk2016,mundur,2018,spn3m,3.5,4.5,%,"3,5-4,5",74,baris,
+nk2016,mundur,2019,spn3m,3.5,4.5,%,"3,5-4,5",74,baris,
+nk2016,mundur,2017,kurs,13300.0,13700.0,Rp/US$,13.300-13.700,74,baris,
+nk2016,mundur,2018,kurs,13400.0,13800.0,Rp/US$,13.400-13.800,74,baris,
+nk2016,mundur,2019,kurs,13400.0,13800.0,Rp/US$,13.400-13.800,74,baris,
+nk2016,mundur,2017,pendapatan,14.9,14.9,% PDB,"14,9",55,baris,
+nk2016,mundur,2018,pendapatan,15.3,15.3,% PDB,"15,3",55,baris,
+nk2016,mundur,2019,pendapatan,15.7,15.7,% PDB,"15,7",55,baris,
+nk2016,mundur,2017,primer,-0.4,-0.4,% PDB,"(0,4)",55,baris,
+nk2016,mundur,2018,primer,-0.2,-0.2,% PDB,"(0,2)",55,baris,
+nk2016,mundur,2019,primer,0.2,0.2,% PDB,"0,2",55,baris,
+nk2016,mundur,2017,saldo,-1.8,-1.8,% PDB,"(1,8)",55,baris,
+nk2016,mundur,2018,saldo,-1.5,-1.5,% PDB,"(1,5)",55,baris,
+nk2016,mundur,2019,saldo,-1.2,-1.2,% PDB,"(1,2)",55,baris,
+nk2017,mundur,2017,pdb_riil,5.1,5.1,% yoy,"5,1",414,baris,
+nk2017,mundur,2017,inflasi,4.0,4.0,% yoy,"4,00",414,baris,
+nk2017,mundur,2017,kurs,13300.0,13300.0,Rp/US$,13.300,414,baris,
+nk2017,mundur,2017,spn3m,5.3,5.3,%,"5,30",414,baris,
+nk2017,mundur,2018,pdb_riil,5.4,6.0,% yoy,"5,4-6,0",69,baris,
+nk2017,mundur,2019,pdb_riil,5.6,6.4,% yoy,"5,6-6,4",69,baris,
+nk2017,mundur,2020,pdb_riil,5.9,6.9,% yoy,"5,9-6,9",69,baris,
+nk2017,mundur,2018,inflasi,2.5,4.5,% yoy,"2,5-4,5",69,baris,
+nk2017,mundur,2019,inflasi,2.5,4.5,% yoy,"2,5-4,5",69,baris,
+nk2017,mundur,2020,inflasi,2.0,4.0,% yoy,"2,0-4,0",69,baris,
+nk2017,mundur,2018,spn3m,4.6,5.4,%,"4,6-5,4",69,baris,
+nk2017,mundur,2019,spn3m,4.6,5.4,%,"4,6-5,4",69,baris,
+nk2017,mundur,2020,spn3m,4.6,5.4,%,"4,6-5,4",69,baris,
+nk2017,mundur,2018,kurs,13200.0,13900.0,Rp/US$,13.200-13.900,69,baris,
+nk2017,mundur,2019,kurs,13200.0,13900.0,Rp/US$,13.200-13.900,69,baris,
+nk2017,mundur,2020,kurs,13200.0,13900.0,Rp/US$,13.200-13.900,69,baris,
+nk2017,mundur,2018,pendapatan,12.6,13.3,% PDB,"12,6-13,3",51,baris,
+nk2017,mundur,2019,pendapatan,12.8,14.2,% PDB,"12,8-14,2",51,baris,
+nk2017,mundur,2020,pendapatan,13.4,14.8,% PDB,"13,4-14,8",51,baris,
+nk2017,mundur,2018,primer,-0.8,-0.5,% PDB,"(0,8)-(0,5)",51,baris,
+nk2017,mundur,2019,primer,-0.6,-0.3,% PDB,"(0,6)-(0,3)",51,baris,
+nk2017,mundur,2020,primer,-0.5,-0.2,% PDB,"(0,5)-(0,2)",51,baris,
+nk2017,mundur,2018,saldo,-2.4,-2.0,% PDB,"(2,4)-(2,0)",51,baris,
+nk2017,mundur,2019,saldo,-2.3,-1.9,% PDB,"(2,3)-(1,9)",51,baris,
+nk2017,mundur,2020,saldo,-2.0,-1.6,% PDB,"(2,0)-(1,6)",51,baris,
+nk2018,mundur,2018,pdb_riil,5.4,5.4,% yoy,"5,4",415,baris,
+nk2018,mundur,2018,inflasi,3.5,3.5,% yoy,"3,50",415,baris,
+nk2018,mundur,2018,kurs,13400.0,13400.0,Rp/US$,13.400,415,baris,
+nk2018,mundur,2018,spn3m,5.2,5.2,%,"5,20",415,baris,
+nk2018,mundur,2019,pdb_riil,5.5,6.5,% yoy,"5,5-6,5",72,baris,
+nk2018,mundur,2020,pdb_riil,5.7,6.7,% yoy,"5,7-6,7",72,baris,
+nk2018,mundur,2021,pdb_riil,5.9,6.9,% yoy,"5,9-6,9",72,baris,
+nk2018,mundur,2019,inflasi,2.5,4.5,% yoy,"2,5-4,5",72,baris,
+nk2018,mundur,2020,inflasi,2.0,4.0,% yoy,"2,0-4,0",72,baris,
+nk2018,mundur,2021,inflasi,2.0,4.0,% yoy,"2,0-4,0",72,baris,
+nk2018,mundur,2019,spn3m,4.6,5.4,%,"4,6-5,4",72,baris,
+nk2018,mundur,2020,spn3m,4.5,5.3,%,"4,5-5,3",72,baris,
+nk2018,mundur,2021,spn3m,4.5,5.3,%,"4,5-5,3",72,baris,
+nk2018,mundur,2019,kurs,13500.0,13900.0,Rp/US$,13.500-13.900,72,baris,
+nk2018,mundur,2020,kurs,13700.0,14000.0,Rp/US$,13.700-14.000,72,baris,
+nk2018,mundur,2021,kurs,13700.0,14000.0,Rp/US$,13.700-14.000,72,baris,
+nk2018,mundur,2019,pendapatan,12.8,13.9,% PDB,"12,8-13,9",52,baris,
+nk2018,mundur,2020,pendapatan,13.5,14.6,% PDB,"13,5-14,6",52,baris,
+nk2018,mundur,2021,pendapatan,14.2,15.2,% PDB,"14,2-15,2",52,baris,
+nk2018,mundur,2019,primer,-0.49,-0.19,% PDB,"(0,19)-(0,49)",52,baris,
+nk2018,mundur,2020,primer,-0.35,-0.11,% PDB,"(0,11)-(0,35)",52,baris,
+nk2018,mundur,2021,primer,-0.25,0.1,% PDB,"0,10-(0,25)",52,baris,
+nk2018,mundur,2019,saldo,-2.11,-1.8,% PDB,"(1,80)-(2,11)",52,baris,
+nk2018,mundur,2020,saldo,-2.0,-1.77,% PDB,"(1,77)-(2,00)",52,baris,
+nk2018,mundur,2021,saldo,-1.9,-1.58,% PDB,"(1,58)-(1,90)",52,baris,
+nk2019,mundur,2019,pdb_riil,5.3,5.3,% yoy,"5,3",69,baris,
+nk2019,mundur,2020,pdb_riil,5.5,6.2,% yoy,"5,5-6,2",69,baris,
+nk2019,mundur,2021,pdb_riil,5.5,6.4,% yoy,"5,5-6,4",69,baris,
+nk2019,mundur,2022,pdb_riil,5.8,6.5,% yoy,"5,8-6,5",69,baris,
+nk2019,mundur,2019,inflasi,3.5,3.5,% yoy,"3,5",69,baris,
+nk2019,mundur,2020,inflasi,2.0,4.0,% yoy,"2,0-4,0",69,baris,
+nk2019,mundur,2021,inflasi,2.0,4.0,% yoy,"2,0-4,0",69,baris,
+nk2019,mundur,2022,inflasi,2.0,4.0,% yoy,"2,0-4,0",69,baris,
+nk2019,mundur,2019,spn3m,5.3,5.3,%,"5,3",69,baris,
+nk2019,mundur,2020,spn3m,4.4,5.4,%,"4,4-5,4",69,baris,
+nk2019,mundur,2021,spn3m,4.4,5.3,%,"4,4-5,3",69,baris,
+nk2019,mundur,2022,spn3m,4.4,5.3,%,"4,4-5,3",69,baris,
+nk2019,mundur,2019,kurs,15000.0,15000.0,Rp/US$,15.000,69,baris,
+nk2019,mundur,2020,kurs,14200.0,14500.0,Rp/US$,14.200-14.500,69,baris,
+nk2019,mundur,2021,kurs,14200.0,14500.0,Rp/US$,14.200-14.500,69,baris,
+nk2019,mundur,2022,kurs,14200.0,14500.0,Rp/US$,14.200-14.500,69,baris,
+nk2019,mundur,2020,pendapatan,12.7,13.9,% PDB,"12,7-13,9",47,baris,
+nk2019,mundur,2021,pendapatan,12.5,14.0,% PDB,"12,5-14,0",47,baris,
+nk2019,mundur,2022,pendapatan,12.7,14.4,% PDB,"12,7-14,4",47,baris,
+nk2019,mundur,2020,primer,-0.01,0.08,% PDB,"(0,01)-0,08",47,baris,
+nk2019,mundur,2021,primer,-0.01,0.19,% PDB,"(0,01)-0,19",47,baris,
+nk2019,mundur,2022,primer,-0.05,0.08,% PDB,"(0,05)-0,08",47,baris,
+nk2019,mundur,2020,saldo,-1.7,-1.6,% PDB,"(1,6)-(1,7)",47,baris,
+nk2019,mundur,2021,saldo,-1.7,-1.5,% PDB,"(1,5)-(1,7)",47,baris,
+nk2019,mundur,2022,saldo,-1.6,-1.5,% PDB,"(1,5)-(1,6)",47,baris,
+nk2020,mundur,2020,pdb_riil,5.3,5.3,% yoy,"5,3",75,baris,
+nk2020,mundur,2021,pdb_riil,5.3,5.7,% yoy,"5,3-5,7",75,baris,
+nk2020,mundur,2022,pdb_riil,5.3,5.9,% yoy,"5,3-5,9",75,baris,
+nk2020,mundur,2023,pdb_riil,5.3,6.2,% yoy,"5,3-6,2",75,baris,
+nk2020,mundur,2020,inflasi,3.1,3.1,% yoy,"3,1",75,baris,
+nk2020,mundur,2021,inflasi,2.0,4.0,% yoy,"2,0-4,0",75,baris,
+nk2020,mundur,2022,inflasi,2.0,4.0,% yoy,"2,0-4,0",75,baris,
+nk2020,mundur,2023,inflasi,2.0,4.0,% yoy,"2,0-4,0",75,baris,
+nk2020,mundur,2020,spn3m,5.4,5.4,%,"5,4",75,baris,
+nk2020,mundur,2021,spn3m,4.5,5.5,%,"4,5-5,5",75,baris,
+nk2020,mundur,2022,spn3m,4.5,5.5,%,"4,5-5,5",75,baris,
+nk2020,mundur,2023,spn3m,4.5,5.5,%,"4,5-5,5",75,baris,
+nk2020,mundur,2020,kurs,14400.0,14400.0,Rp/US$,14.400,75,baris,
+nk2020,mundur,2021,kurs,13600.0,15000.0,Rp/US$,13.600-15.000,75,baris,
+nk2020,mundur,2022,kurs,13600.0,15000.0,Rp/US$,13.600-15.000,75,baris,
+nk2020,mundur,2023,kurs,13600.0,15000.0,Rp/US$,13.600-15.000,75,baris,
+nk2021,mundur,2021,pdb_riil,5.0,5.0,% yoy,"5,0",66,baris,
+nk2021,mundur,2021,inflasi,3.0,3.0,% yoy,"3,0",66,baris,
+nk2021,mundur,2021,kurs,14600.0,14600.0,Rp/US$,14.600,66,baris,
+nk2021,mundur,2021,sbn10y,7.3,7.3,%,"7,3",66,teks,
+nk2021,mundur,2022,pdb_riil,5.4,6.0,% yoy,"5,4-6,0",74,baris,
+nk2021,mundur,2023,pdb_riil,5.5,6.3,% yoy,"5,5-6,3",74,baris,
+nk2021,mundur,2024,pdb_riil,5.5,6.5,% yoy,"5,5-6,5",74,baris,
+nk2021,mundur,2022,inflasi,2.0,4.0,% yoy,"2,0-4,0",74,baris,
+nk2021,mundur,2023,inflasi,1.5,3.5,% yoy,"1,5-3,5",74,baris,
+nk2021,mundur,2024,inflasi,1.5,3.5,% yoy,"1,5-3,5",74,baris,
+nk2021,mundur,2022,sbn10y,5.98,8.07,%,"5,98-8,07",74,baris,
+nk2021,mundur,2023,sbn10y,5.82,8.16,%,"5,82-8,16",74,baris,
+nk2021,mundur,2024,sbn10y,5.67,8.24,%,"5,67-8,24",74,baris,
+nk2021,mundur,2022,kurs,13900.0,14700.0,Rp/US$,13.900-14.700,74,baris,
+nk2021,mundur,2023,kurs,13900.0,14850.0,Rp/US$,13.900-14.850,74,baris,
+nk2021,mundur,2024,kurs,13900.0,15000.0,Rp/US$,13.900-15.000,74,baris,
+nk2022,mundur,2022,pdb_riil,5.2,5.2,% yoy,"5,2",76,baris,
+nk2022,mundur,2022,inflasi,3.0,3.0,% yoy,"3,0",76,baris,
+nk2022,mundur,2022,kurs,14350.0,14350.0,Rp/US$,14.350,76,baris,
+nk2022,mundur,2022,sbn10y,6.8,6.8,%,"6,80",76,baris,
+nk2022,mundur,2023,pdb_riil,5.3,6.1,% yoy,"5,3-6,1",86,baris,
+nk2022,mundur,2024,pdb_riil,5.4,6.3,% yoy,"5,4-6,3",86,baris,
+nk2022,mundur,2025,pdb_riil,5.5,6.5,% yoy,"5,5-6,5",86,baris,
+nk2022,mundur,2023,inflasi,2.0,4.0,% yoy,"2,0-4,0",86,baris,
+nk2022,mundur,2024,inflasi,1.5,3.5,% yoy,"1,5-3,5",86,baris,
+nk2022,mundur,2025,inflasi,1.5,3.5,% yoy,"1,5-3,5",86,baris,
+nk2022,mundur,2023,sbn10y,6.32,7.48,%,"6,32-7,48",86,baris,
+nk2022,mundur,2024,sbn10y,6.32,7.63,%,"6,32-7,63",86,baris,
+nk2022,mundur,2025,sbn10y,6.3,7.72,%,"6,30-7,72",86,baris,
+nk2022,mundur,2023,kurs,13800.0,15000.0,Rp/US$,13.800-15.000,86,baris,
+nk2022,mundur,2024,kurs,13600.0,15000.0,Rp/US$,13.600-15.000,86,baris,
+nk2022,mundur,2025,kurs,13500.0,15000.0,Rp/US$,13.500-15.000,86,baris,
+nk2023,mundur,2023,pdb_riil,5.3,5.3,% yoy,"5,3",71,baris,
+nk2023,mundur,2023,inflasi,3.6,3.6,% yoy,"3,6",71,baris,
+nk2023,mundur,2023,kurs,14800.0,14800.0,Rp/US$,14.800,71,baris,
+nk2023,mundur,2023,sbn10y,7.9,7.9,%,"7,9",71,baris,
+nk2023,mundur,2024,pdb_riil,5.4,6.3,% yoy,"5,4-6,3",85,baris,
+nk2023,mundur,2025,pdb_riil,5.5,6.5,% yoy,"5,5-6,5",85,baris,
+nk2023,mundur,2026,pdb_riil,5.5,6.5,% yoy,"5,5-6,5",85,baris,
+nk2023,mundur,2024,inflasi,1.5,3.5,% yoy,"1,5-3,5",85,baris,
+nk2023,mundur,2025,inflasi,1.5,3.5,% yoy,"1,5-3,5",85,baris,
+nk2023,mundur,2026,inflasi,1.5,3.5,% yoy,"1,5-3,5",85,baris,
+nk2023,mundur,2024,sbn10y,6.24,7.9,%,"6,24-7,90",85,baris,
+nk2023,mundur,2025,sbn10y,6.25,8.1,%,"6,25-8,10",85,baris,
+nk2023,mundur,2026,sbn10y,6.27,8.29,%,"6,27-8,29",85,baris,
+nk2023,mundur,2024,kurs,14400.0,14800.0,Rp/US$,14.400-14.800,85,baris,
+nk2023,mundur,2025,kurs,14400.0,14800.0,Rp/US$,14.400-14.800,85,baris,
+nk2023,mundur,2026,kurs,14500.0,14900.0,Rp/US$,14.500-14.900,85,baris,
+nk2024,mundur,2024,pdb_riil,5.2,5.2,% yoy,"5,2",468,baris,
+nk2024,mundur,2025,pdb_riil,5.5,6.0,% yoy,"5,5-6,0",468,baris,
+nk2024,mundur,2026,pdb_riil,5.6,6.3,% yoy,"5,6-6,3",468,baris,
+nk2024,mundur,2027,pdb_riil,5.7,6.4,% yoy,"5,7-6,4",468,baris,
+nk2024,mundur,2024,inflasi,2.8,2.8,% yoy,"2,8",468,baris,
+nk2024,mundur,2025,inflasi,1.5,3.5,% yoy,"1,5-3,5",468,baris,
+nk2024,mundur,2026,inflasi,1.5,3.5,% yoy,"1,5-3,5",468,baris,
+nk2024,mundur,2027,inflasi,1.5,3.5,% yoy,"1,5-3,5",468,baris,
+nk2024,mundur,2024,sbn10y,6.7,6.7,%,"6,7",468,baris,
+nk2024,mundur,2025,sbn10y,6.3,7.5,%,"6,3-7,5",468,baris,
+nk2024,mundur,2026,sbn10y,6.3,7.5,%,"6,3-7,5",468,baris,
+nk2024,mundur,2027,sbn10y,6.3,7.5,%,"6,3-7,5",468,baris,
+nk2024,mundur,2024,kurs,15000.0,15000.0,Rp/US$,15.000,468,baris,
+nk2024,mundur,2025,kurs,14800.0,15200.0,Rp/US$,14.800-15.200,468,baris,
+nk2024,mundur,2026,kurs,14700.0,15100.0,Rp/US$,14.700-15.100,468,baris,
+nk2024,mundur,2027,kurs,14600.0,15000.0,Rp/US$,14.600-15.000,468,baris,
+nk2016,mundur,2016,pendapatan_rp,1822545.8,1822545.8,miliar Rp,"1.822.545,8",43,baris,
+nk2016,mundur,2016,primer_rp,-88238.2,-88238.2,miliar Rp,"(88.238,2)",43,baris,
+nk2016,mundur,2016,saldo_rp,-273178.9,-273178.9,miliar Rp,"(273.178,9)",43,baris,
+nk2016,mundur,2016,bunga_rp,184940.7,184940.7,miliar Rp,"(88.238,2)+(273.178,9)",43,teks,keseimbangan primer − saldo (cara F396)
+nk2016,mundur,2016,saldo,-2.15,-2.15,% PDB,"(2,15)",43,baris,
+nk2017,mundur,2017,pendapatan_rp,1750283.4,1750283.4,miliar Rp,"1.750.283,4",415,baris,
+nk2017,mundur,2017,primer_rp,-108973.2,-108973.2,miliar Rp,"(108.973,2)",415,baris,
+nk2017,mundur,2017,saldo_rp,-330167.8,-330167.8,miliar Rp,"(330.167,8)",415,baris,
+nk2017,mundur,2017,bunga_rp,221194.6,221194.6,miliar Rp,"(108.973,2)+(330.167,8)",415,teks,keseimbangan primer − saldo (cara F396)
+nk2018,mundur,2018,pendapatan_rp,1894720.3,1894720.3,miliar Rp,"1.894.720,3",416,baris,
+nk2018,mundur,2018,primer_rp,-87329.5,-87329.5,miliar Rp,"(87.329,5)",416,baris,
+nk2018,mundur,2018,saldo_rp,-325936.6,-325936.6,miliar Rp,"(325.936,6)",416,baris,
+nk2018,mundur,2018,bunga_rp,238607.1,238607.1,miliar Rp,"(87.329,5)+(325.936,6)",416,teks,keseimbangan primer − saldo (cara F396)
+nk2019,mundur,2019,pendapatan_rp,2165111.8,2165111.8,miliar Rp,"2.165.111,8",421,baris,
+nk2019,mundur,2019,primer_rp,-20115.0,-20115.0,miliar Rp,"(20.115,0)",421,baris,
+nk2019,mundur,2019,saldo_rp,-296000.2,-296000.2,miliar Rp,"(296.000,2)",421,baris,
+nk2019,mundur,2019,bunga_rp,275885.2,275885.2,miliar Rp,"(20.115,0)+(296.000,2)",421,teks,keseimbangan primer − saldo (cara F396)
+nk2020,mundur,2020,pendapatan_rp,2233196.7,2233196.7,miliar Rp,"2.233.196,7",388,baris,
+nk2020,mundur,2020,primer_rp,-12012.5,-12012.5,miliar Rp,"(12.012,5)",388,baris,
+nk2020,mundur,2020,saldo_rp,-307225.8,-307225.8,miliar Rp,"(307.225,8)",388,baris,
+nk2020,mundur,2020,bunga_rp,295213.3,295213.3,miliar Rp,"(12.012,5)+(307.225,8)",388,teks,keseimbangan primer − saldo (cara F396)
+nk2020,mundur,2020,saldo,-1.76,-1.76,% PDB,"(1,76)",388,baris,
+nk2021,mundur,2021,pendapatan_rp,1743648.5,1743648.5,miliar Rp,"1.743.648,5",443,baris,
+nk2021,mundur,2021,primer_rp,-633116.7,-633116.7,miliar Rp,"(633.116,7)",443,baris,
+nk2021,mundur,2021,saldo_rp,-1006379.5,-1006379.5,miliar Rp,"(1.006.379,5)",443,baris,
+nk2021,mundur,2021,bunga_rp,373262.8,373262.8,miliar Rp,"(633.116,7)+(1.006.379,5)",443,teks,keseimbangan primer − saldo (cara F396)
+nk2021,mundur,2021,saldo,-5.7,-5.7,% PDB,"(5,70)",443,baris,
+nk2022,mundur,2022,pendapatan_rp,1846136.7,1846136.7,miliar Rp,"1.846.136,7",442,baris,
+nk2022,mundur,2022,primer_rp,-462152.2,-462152.2,miliar Rp,"(462.152,2)",442,baris,
+nk2022,mundur,2022,saldo_rp,-868019.1,-868019.1,miliar Rp,"(868.019,1)",442,baris,
+nk2022,mundur,2022,bunga_rp,405866.9,405866.9,miliar Rp,"(462.152,2)+(868.019,1)",442,teks,keseimbangan primer − saldo (cara F396)
+nk2022,mundur,2022,saldo,-4.85,-4.85,% PDB,"(4,85)",442,baris,
+nk2023,mundur,2023,pendapatan_rp,2463024.9,2463024.9,miliar Rp,"2.463.024,9",458,baris,
+nk2023,mundur,2023,primer_rp,-156751.4,-156751.4,miliar Rp,"(156.751,4)",458,baris,
+nk2023,mundur,2023,saldo_rp,-598151.4,-598151.4,miliar Rp,"(598.151,4)",458,baris,
+nk2023,mundur,2023,bunga_rp,441400.0,441400.0,miliar Rp,"(156.751,4)+(598.151,4)",458,teks,keseimbangan primer − saldo (cara F396)
+nk2023,mundur,2023,saldo,-2.84,-2.84,% PDB,"(2,84)",458,baris,
+nk2024,mundur,2024,pendapatan_rp,2802294.3,2802294.3,miliar Rp,"2.802.294,3",491,baris,
+nk2024,mundur,2024,primer_rp,-25505.4,-25505.4,miliar Rp,"(25.505,4)",491,baris,
+nk2024,mundur,2024,saldo_rp,-522825.0,-522825.0,miliar Rp,"(522.825,0)",491,baris,
+nk2024,mundur,2024,bunga_rp,497319.6,497319.6,miliar Rp,"(25.505,4)+(522.825,0)",491,teks,keseimbangan primer − saldo (cara F396)
+nk2024,mundur,2024,saldo,-2.29,-2.29,% PDB,"(2,29)",491,baris,
+kem2020,mundur,2020,pendapatan,12.7,13.9,% PDB,"12,7-13,9",75,baris,
+kem2020,mundur,2021,pendapatan,13.0,14.0,% PDB,"13,0-14,0",75,baris,
+kem2020,mundur,2022,pendapatan,13.1,14.3,% PDB,"13,1-14,3",75,baris,
+kem2020,mundur,2020,primer,-0.0,0.23,% PDB,"(0,00)-0,23",75,baris,
+kem2020,mundur,2021,primer,0.15,0.31,% PDB,"0,15-0,31",75,baris,
+kem2020,mundur,2022,primer,0.18,0.33,% PDB,"0,18-0,33",75,baris,
+kem2020,mundur,2020,utang,29.4,30.1,% PDB,"30,10-29,40",75,baris,
+kem2020,mundur,2021,utang,28.78,29.68,% PDB,"29,68-28,78",75,baris,
+kem2020,mundur,2022,utang,28.45,29.36,% PDB,"29,36-28,45",75,baris,
+kem2020,mundur,2020,saldo,-1.75,-1.52,% PDB,"(1,75)+(1,52)",75,teks,
+kem2020,mundur,2021,saldo,-1.6,-1.42,% PDB,"(1.60)+(1,42)",75,teks,desimal titik dan titik ganda di sumber
+kem2020,mundur,2022,saldo,-1.55,-1.42,% PDB,(1.55)+(.1.42),75,teks,desimal titik dan titik ganda di sumber
+kem2021,mundur,2021,pendapatan,9.9,11.0,% PDB,"9,90-11,00",211,baris,
+kem2021,mundur,2022,pendapatan,10.32,11.3,% PDB,"10,32-11,30",211,baris,
+kem2021,mundur,2023,pendapatan,10.53,11.69,% PDB,"10,53-11,69",211,baris,
+kem2021,mundur,2021,primer,-2.07,-1.24,% PDB,"(1,24)-(2,07)",211,baris,
+kem2021,mundur,2022,primer,-1.7,-0.94,% PDB,"(0,94)-(1,70)",211,baris,
+kem2021,mundur,2023,primer,-0.87,-0.49,% PDB,"(0,49)-(0,87)",211,baris,
+kem2021,mundur,2021,saldo,-4.17,-3.21,% PDB,"(3,21)-(4,17)",211,baris,
+kem2021,mundur,2022,saldo,-3.55,-2.79,% PDB,"(2,79)-(3,55)",211,baris,
+kem2021,mundur,2023,saldo,-2.72,-2.35,% PDB,"(2,35)-(2,72)",211,baris,
+kem2021,mundur,2021,utang,36.67,37.97,% PDB,"36,67-37,97",211,baris,
+kem2021,mundur,2022,utang,36.65,37.39,% PDB,"36,65-37,39",211,baris,
+kem2021,mundur,2023,utang,36.45,37.36,% PDB,"36,45-37,36",211,baris,
+kem2022,mundur,2022,pendapatan,10.18,10.44,% PDB,"10,18+10,44",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2023,pendapatan,10.19,10.89,% PDB,"10,19+10,89",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2024,pendapatan,10.23,11.09,% PDB,"10,23+11,09",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2022,primer,-2.65,-2.31,% PDB,"(2,31)+(2,65)",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2023,primer,-0.64,-0.42,% PDB,"(0,42)+(0,64)",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2024,primer,-0.54,-0.42,% PDB,"(0,42)+(0,54)",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2022,saldo,-4.85,-4.51,% PDB,"(4,51)+(4,85)",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2023,saldo,-2.97,-2.71,% PDB,"(2,71)+(2,97)",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2024,saldo,-2.85,-2.69,% PDB,"(2,69)+(2,85)",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2022,utang,43.76,44.28,% PDB,"43,76+44,28",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2023,utang,43.21,43.99,% PDB,"43,21+43,99",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2022,mundur,2024,utang,42.8,43.59,% PDB,"42,80+43,59",125,gambar,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2023,pendapatan,11.19,11.7,% PDB,"11,19+11,70",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2024,pendapatan,11.39,11.98,% PDB,"11,39+11,98",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2025,pendapatan,11.74,12.63,% PDB,"11,74+12,63",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2023,primer,-0.65,-0.46,% PDB,"(0,46)+(0,65)",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2024,primer,-0.6,-0.4,% PDB,"(0,40)+(0,60)",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2025,primer,-0.45,-0.35,% PDB,"(0,35)+(0,45)",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2023,saldo,-2.9,-2.61,% PDB,"(2,61)+(2,90)",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2024,saldo,-2.85,-2.54,% PDB,"(2,54)+(2,85)",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2025,saldo,-2.68,-2.48,% PDB,"(2,48)+(2,68)",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2023,utang,40.58,42.42,% PDB,"40,58+42,42",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2024,utang,40.32,42.47,% PDB,"40,32+42,47",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2023,mundur,2025,utang,40.06,42.08,% PDB,"40,06+42,08",97,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2024,pendapatan,11.88,12.38,% PDB,"11,88+12,38",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2025,pendapatan,12.08,12.77,% PDB,"12,08+12,77",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2026,pendapatan,12.15,12.89,% PDB,"12,15+12,89",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2024,primer,-0.43,0.0,% PDB,"0,00+-0,43",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2025,primer,-0.4,0.07,% PDB,"0,07+-0,40",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2026,primer,-0.17,0.16,% PDB,"0,16+-0,17",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2024,saldo,-2.64,-2.16,% PDB,"-2,16+-2,64",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2025,saldo,-2.45,-2.13,% PDB,"-2,13+-2,45",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2026,saldo,-2.37,-2.04,% PDB,"-2,04+-2,37",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2024,utang,38.07,38.97,% PDB,"38,07+38,97",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2025,utang,37.83,38.82,% PDB,"37,83+38,82",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+kem2024,mundur,2026,utang,37.39,38.5,% PDB,"37,39+38,50",195,baris,"kerangka fiskal jangka menengah, batas bawah dan atas"
+imf_cr26010,cadangan,2027,pdb_riil,5.1,5.1,% yoy,5.1,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,pdb_riil,5.2,5.2,% yoy,5.2,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,pdb_riil,5.2,5.2,% yoy,5.2,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,pdb_riil,5.2,5.2,% yoy,5.2,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,pdb_riil,5.2,5.2,% yoy,5.2,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2027,inflasi,2.5,2.5,% yoy,2.5,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,inflasi,2.5,2.5,% yoy,2.5,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,inflasi,2.5,2.5,% yoy,2.5,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,inflasi,2.5,2.5,% yoy,2.5,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,inflasi,2.5,2.5,% yoy,2.5,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2027,deflator,2.5,2.5,% yoy,2.5,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,deflator,2.5,2.5,% yoy,2.5,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,deflator,2.5,2.5,% yoy,2.5,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,deflator,2.5,2.5,% yoy,2.5,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,deflator,2.5,2.5,% yoy,2.5,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2027,pendapatan,13.8,13.8,% PDB,13.8,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,pendapatan,13.9,13.9,% PDB,13.9,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,pendapatan,14.1,14.1,% PDB,14.1,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,pendapatan,14.2,14.2,% PDB,14.2,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,pendapatan,14.3,14.3,% PDB,14.3,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2027,saldo,-2.8,-2.8,% PDB,-2.8,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,saldo,-2.8,-2.8,% PDB,-2.8,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,saldo,-2.8,-2.8,% PDB,-2.8,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,saldo,-2.8,-2.8,% PDB,-2.8,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,saldo,-2.8,-2.8,% PDB,-2.8,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2027,primer,-0.6,-0.6,% PDB,-0.6,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,primer,-0.6,-0.6,% PDB,-0.6,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,primer,-0.6,-0.6,% PDB,-0.6,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,primer,-0.6,-0.6,% PDB,-0.6,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,primer,-0.6,-0.6,% PDB,-0.6,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2027,utang,41.6,41.6,% PDB,41.6,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,utang,41.7,41.7,% PDB,41.7,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,utang,41.8,41.8,% PDB,41.8,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,utang,41.9,41.9,% PDB,41.9,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,utang,41.9,41.9,% PDB,41.9,Tabel 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2027,bunga_efektif,5.9,5.9,%,5.9,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2028,bunga_efektif,5.9,5.9,%,5.9,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2029,bunga_efektif,5.8,5.8,%,5.8,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2030,bunga_efektif,5.8,5.8,%,5.8,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025
+imf_cr26010,cadangan,2031,bunga_efektif,5.7,5.7,%,5.7,DSA Gambar 4,exa,general government; estimasi staf 16 Des 2025

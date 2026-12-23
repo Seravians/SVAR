@@ -279,10 +279,116 @@ untuk 16 kuartal 2018–2023: selisih ≤0,15%, kecuali 2022Q2 (+1,4%) dan 2023Q
 
 **Batasan.** (1) APBN KiTa merevisi angka lama: keseimbangan primer Q1 2025 17,5 T di edisi TW III 2025, 21,9 T di edisi TW I 2026. Pendapatan, saldo, dan
 primer selalu diambil dari edisi yang sama. (2) Valuasi valas memakai US$ saja; bagian yen dan euro jatuh ke residu. (3) Belum ada utang kuartalan
-sebelum 2010. (4) Belum ada profil jatuh tempo dan *refixing*. (5) Angka 2026 belum diaudit.
+sebelum 2010. (4) Profil jatuh tempo dan *refixing* ada di bagian berikut. (5) Angka 2026 belum diaudit.
 
 **Menambah kuartal:** tulis baris di `apbn_kita.csv`, jalankan `laut.sources idn_debt_cg idn_debt_cg_fx`, `laut.fiskal unduh`, lalu `laut.fiskal`. Rincian valas
 2026Q3 harus terisi lebih dulu supaya dekomposisi 2026Q4 bisa dihitung.
+
+## Data bagian B: profil utang, proyeksi resmi, batas hukum (`laut.profil_utang`)
+
+Dikumpulkan 2026-12-23 untuk stochastic DSA (desain: `metode-fase3.md` "Bagian B"). Data saja, belum ada simulasi.
+
+| Berkas | Isi |
+|--------|-----|
+| `data/processed/sbn_seri.csv` | posisi SBN **per seri** di 13 tanggal: akhir 2015–2025, 30 Jun dan 30 Sep 2026 (DJPPR, halaman `posisisbn`) |
+| `data/processed/utang_refixing.csv` | porsi mengambang, jatuh tempo ≤1/3/5 tahun, *refixing*, ATM, ATR: SBN dihitung per seri; utang total = indikator resmi; `pinjaman_*` = selisihnya |
+| `data/processed/utang_jatuh_tempo.csv` | pokok jatuh tempo per tahun sejak 30 Sep 2026 |
+| `data/processed/sulni_pinjaman.csv` | posisi dan pokok terbayar pinjaman luar negeri pemerintah, bulanan 2015– (SULNI Tabel II.6/II.7, juta US$) |
+| `data/raw/fiskal/utang_transkripsi.csv` | indikator risiko resmi, SUSPI, LKPK. `pakai` = ya untuk angka terpilih; versi lain tetap disimpan |
+| `data/raw/fiskal/proyeksi_resmi.csv` | proyeksi per edisi (`min`–`maks`). `peran`: utama, pembanding, mundur (untuk uji mundur), cadangan (IMF) |
+| `data/raw/fiskal/batas_hukum.csv` | kutipan batas 60% dan 3% PDB |
+| `data/raw/fiskal/dsa_dokumen.csv` | 42 dokumen dan URL-nya; file di `dsa_dok/` (gitignored, ±580 MB), sha256 di `manifest.json` |
+
+**Cek.** `laut.profil_utang unduh` memeriksa tiap angka menurut kolom `cek`: `baris` (angka satu variabel berurutan di satu baris tabel), `teks`, `ocr`,
+`sel` (sel Excel). Kolom `gambar` (46 baris: NK 2026 Tabel 6.2 dan 7.1, KEM-PPKF 2022 Tabel 8, RPJMN Gambar 2.18 dan satu sel Tabel 2.5) dibaca mata dari gambar, dan `exa`
+(40 baris IMF; imf.org menolak unduhan) dibaca dari salinan teks. **Keduanya tidak dicek mesin.** Unduhan berhenti bila isi dokumen berubah.
+
+**Menambah tanggal posisi SBN:** baris `sbnYYYYMM` di `dsa_dokumen.csv` (URL dari halaman `posisisbn`), jalankan `unduh`, lalu ubah `POSISI` di `laut.profil_utang` bila tanggal awal
+simulasi bergeser. Berkas SULNI baru: ganti juga kode `sulni202612` di modul.
+
+**Definisi resmi** (Nota Keuangan 2016 hlm. PDF 280; NK 2018 hlm. PDF 251–252).
+- ***Refixing rate*:** "proporsi utang yang akan jatuh tempo dan/atau mengalami penyesuaian tingkat bunga dalam kurun waktu satu tahun terhadap total utang".
+- ***Variable rate* (VR):** porsi utang berbunga mengambang terhadap total utang. Sejak 2020 juga dicetak "di luar SBN SKB dengan BI".
+- **ATM:** rata-rata tertimbang jatuh tempo seluruh utang. **ATR** hanya ada di daftar istilah; nilainya tidak pernah ditemukan. Untuk SBN dihitung di sini (8,59 tahun).
+
+**Indikator resmi akhir tahun, pemerintah pusat** (% utang; ATM tahun).
+
+| | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | Sem I 2025 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| VR | 13,7 | 12,1 | 10,6 | 10,6 | 9,8 | 14,2 | 16,3 | 18,8 | 19,7 | 20,2 | 19,9 |
+| *Refixing* | 20,7 | 17,5 | 19,5 | 19,7 | 16,1 | 21,0 | 22,0 | 25,5 | 27,0 | 27,4 | tidak terbit |
+| Jatuh tempo <1 th | 8,4 | 6,5 | 9,9 | 10,6 | 8,1 | 7,8 | 6,4 | 7,5 | 8,3 | 9,7 | 9,3 |
+| Valas | 44,6 | 42,6 | 41,3 | 41,0 | 37,9 | 33,5 | 30,0 | 29,2 | 28,3 | 28,7 | 28,3 |
+| ATM | 9,4 | 9,1 | 8,7 | 8,4 | 8,5 | 8,5 | 8,6 | 8,3 | 7,9 | 7,9 | 7,8 |
+
+*Refixing* tidak lagi dicetak di Nota Keuangan sejak edisi 2024; 2022–2024 dari *Presentation Book* DJPPR Februari 2025 hlm. 42.
+
+**Profil 30 Sep 2026** (triliun Rp; kurs berkas Rp17.877/US$).
+
+| | 2026Q4 | 2027 | 2028 | 2029 | 2030 | 2031 | >2031 | Jumlah |
+|---|---|---|---|---|---|---|---|---|
+| SBN rupiah | 204,9 | 784,4 | 702,9 | 626,2 | 507,8 | 556,6 | 3.728,3 | 7.111,1 |
+| SBN valas | 0 | 148,8 | 149,3 | 143,0 | 166,6 | 147,6 | 1.096,0 | 1.851,3 |
+| Pinjaman LN, jadwal IDS | 46,8 | 164,0 | 172,7 | 174,7 | 173,6 | 169,1 | – | – |
+| Pinjaman LN, UU APBN | – | 139,4 | – | – | – | – | – | – |
+| Pinjaman DN, UU APBN | – | 13,9 | – | – | – | – | – | – |
+
+- **SBN = 8.962,40 T, sama dengan stok resmi** (F398); 345 seri, jumlahnya sama dengan total tercetak. Per 30 Jun 2026 sama dengan SUSPI (8.966,79).
+- **Pinjaman 1.364,53 T (13,2% utang) belum punya jadwal resmi per tahun.** Pengganti: World Bank IDS, yang basisnya *general government*, posisi akhir 2025, dan
+  tampaknya memuat pokok atas komitmen yang belum dicairkan (jumlah 2026Q4–2033 sudah US$65,9 mlr dari stok 73,2). Untuk 2025, IDS +1,7% di atas pembayaran nyata
+  SULNI, tetapi untuk 2027 sekitar 15% di atas UU APBN dalam US$ (9,17 terhadap 7,96 mlr di Rp17.500). Jadi IDS adalah batas atas. Kolom 2026Q4 = IDS setahun dikurangi US$5,08 mlr
+  yang sudah dibayar Jan–Sep.
+- **SBN mengambang 810,7 T; jatuh tempo ≤1 tahun 962,0 T; *refixing* 1.539,7 T (17,2% SBN).** ATM 8,73 tahun.
+- **SBN SKB (BI) 674,1 T**, kupon = *reverse repo* BI 3 bulan (PTBI 2022 hlm. 8), bukan BI Rate langsung. Dari situ **309,7 T berbeban nol bagi pemerintah**: BI
+  mengembalikan kuponnya (terbitan 2020 dan 2 Des 2021). Rp40 T terbitan 2022 juga berbeban nol, tetapi serinya tidak disebut di sumber.
+- **Paparan untuk skenario BI Rate +50 bp (Fase 4 b), 30 Sep 2026:** SBN mengambang yang bunganya ditanggung pemerintah **501,0 T** (SKB 364,4; FRS, SBR, ST, dan SWR 136,6),
+  atau 461,0 T bila Rp40 T terbitan 2022 dikeluarkan. SBN rupiah berkupon tetap/diskonto yang jatuh tempo ≤1 tahun 580,2 T; ini berganti ke yield pasar, bukan ke BI Rate. SBN
+  valas ≤1 tahun 148,8 T dan pinjaman luar negeri mengikuti bunga global. Belum jelas apakah kupon yang dikembalikan BI sudah dikurangkan dari pos bunga APBN.
+- **Pinjaman:** *refixing* tersirat 78,8% di akhir 2024 (53,3% di 2015). Bila porsi itu tetap, *refixing* utang total 30 Sep 2026 ≈25,3%; batas tanpa asumsi 14,9–28,1%.
+  Ini turunan, bukan angka resmi.
+
+**Utang valas 2026Q3** belum terbit (QPSD dan SUSPI berhenti di 2026Q2). Turunan: SBN valas 1.851,3 + pinjaman luar negeri SULNI US$73,24 mlr = **3.160,7 T (30,6%)**. Cara yang sama
+menghasilkan selisih di bawah 1% terhadap angka resmi di 2018Q4–2026Q2. Belum dipakai di `DEBT_NEW`.
+
+**Proyeksi resmi.** Jalur utama: UU 26/2026 (2027) dan KEM-PPKF 2027 Pemutakhiran (2027–2029, hlm. PDF 95–96). **Tidak ada jalur resmi untuk 2030–2031.**
+
+| | 2027 | 2028 | 2029 |
+|---|---|---|---|
+| PDB riil (%) | 5,8–6,5 (UU: 6,0) | 5,9–7,5 | 6,0–8,0 |
+| Inflasi (%) | 1,5–3,5 (UU: 2,5) | 1,5–3,5 | 1,5–3,5 |
+| Rp/US$ | 16.800–17.500 (UU: 17.500) | 16.800–17.500 | 16.800–17.500 |
+| SBN 10 th (%) | 6,5–7,3 (UU: 6,9) | 5,9–6,9 | 5,9–6,9 |
+| Pendapatan (% PDB) | 12,01–12,40 | 12,26–13,27 | 12,62–14,18 |
+| Primer (% PDB) | −0,14 s.d. 0,45 | −0,10 s.d. 0,41 | −0,09 s.d. 0,38 |
+| Saldo (% PDB) | −2,40 s.d. −1,80 | −2,36 s.d. −1,78 | −2,33 s.d. −1,76 |
+| Utang (% PDB) | 40,31–40,64 | 39,90–40,36 | 39,43–40,11 |
+
+- **Bunga 2027 menurut UU: Rp650,31 T** = primer −20,85 dikurangi saldo −671,16 (cara F396), 18,9% pendapatan, 2,33% PDB. Sama dengan RAPBN. KEM-PPKF tidak mencetak bunga;
+  primer − saldo menyiratkan 2,14–2,26% PDB. Deflator PDB juga tidak dicetak, hanya inflasi IHK.
+- **Asumsi kurs dan yield sudah di bawah pasar** per 23 Des 2026 (F399: yield +122 bp, kurs +5,4% terhadap asumsi UU).
+- **Pembanding:** NK 2026 (makro s.d. 2029; kerangka fiskal tidak ditemukan tercetak), NK 2025 (makro dan fiskal s.d. 2029), RPJMN 2025–2029 (sasaran PDB 7,5/7,7/8,0%). Bila berbeda dipakai
+  KEM-PPKF Pemutakhiran, karena paling baru dan konsisten dengan UU. Sasaran RPJMN adalah target, bukan proyeksi.
+- **Cadangan sampai 2031:** IMF Country Report 26/10 (staf, 16 Des 2025), basis *general government*. Dipakai hanya bila pengguna memutuskan.
+- **Belum ditemukan:** Buku II Nota Keuangan 2027 (situs DJA hanya memuat Buku I dan III) dan lampiran Perpres 115/2026.
+
+**Uji mundur 2015Q4–2023Q4: tersedia untuk 9 titik awal**, tahun Y+1 dan Y+2, dari dokumen yang terbit di tahun Y. Makro dan postur dari Nota Keuangan 2016–2024; kerangka fiskal dari NK
+2016–2019 dan KEM-PPKF 2020–2024 (NK 2020–2024 hanya grafik tanpa angka). Yield SBN 10 tahun baru ada sejak edisi 2021; sebelumnya SPN 3 bulan.
+
+**Batas hukum.**
+- **UU 17/2003, Penjelasan Pasal 12 ayat (3)** (hlm. 34): defisit ≤3% PDB dan pinjaman ≤60% PDB, untuk **APBN (pusat)**. Pasal 17 ayat (3): batas serupa untuk APBD
+  terhadap PDRB daerah itu sendiri.
+- **PP 23/2003 Pasal 4** (hlm. 3–4): batas 3% dan 60% PDB berlaku untuk **kumulatif pusat + daerah**, neto pinjaman antarpemerintah.
+- **Pengecualian COVID (UU 2/2020 Pasal 2):** defisit boleh >3% sampai akhir TA 2022, kembali ≤3% sejak TA 2023. Batas pinjaman 60% tetap berlaku (Penjelasan, hlm. PDF 42).
+  Sepanjang terkait COVID, Pasal 12 ayat (3) UU 17/2003 dan penjelasannya dinyatakan tidak berlaku (Pasal 28).
+
+**Pusat → *general government*.** Bunga/pendapatan LKPK (setelah eliminasi): 13,2% (2022), 14,0% (2023), **15,0% (2024)**; pusat 14,7%, 15,8%, 17,1%. Faktor 0,90, 0,89, 0,88, menurun tiap
+tahun. LKPK 2025 belum bisa diunduh. Utang: GG = 1,007 × pusat (SUSPI 2026Q2). S&P bisa memakai definisi pendapatan sendiri.
+
+**Perbedaan antar-sumber resmi.**
+- *Refixing* 2017: 19,5 (NK 2019, 2021, 2022) dan 19,2 (NK 2020, *Presentation Book*). Dipakai 19,5: edisi Nota Keuangan terbaru dan terbanyak.
+- 2015–2017: porsi valas resmi 0,8–1,0 pp di atas `debt_fx`/`debt` dari QPSD. Sejak 2019 keduanya cocok (≤0,1 pp).
+- LKPK 2024 hlm. 16: kolom 2023 baris bunga salah cetak (526,6 T = belanja modal); hlm. 48 benar (439,8 T).
+- Berkas SBN 2018 dan 2024 bertanggal 12 dan 24 Desember, bukan akhir tahun.
 
 ## Belum tersedia
 - **PDB pengeluaran ADHK 2000, triwulanan 2000–2014** (uji vintage RGNESA, Fase 2): BPS tabel dinamis 1634

@@ -11,3 +11,5 @@ data/backup/
 38180_SOURCE01_3_A.pdf
 # PDF APBN KiTa: bisa diunduh ulang (`laut.fiskal unduh`; sha256 di data/raw/fiskal/manifest.json)
 data/raw/fiskal/kita_pdf/
+# Dokumen bagian B (Nota Keuangan, UU, posisi SBN): bisa diunduh ulang (`laut.profil_utang unduh`; sha256 di manifest.json)
+data/raw/fiskal/dsa_dok/
