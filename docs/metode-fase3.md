@@ -1140,6 +1140,25 @@ Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan 
   > 50 basis point increase, the response at four quarters ranges from 0.15 to 1.43 log points (×100), and only the 2003Q2 sample yields a 90 per cent band that excludes zero, narrowly. We
   > therefore report policy rate and exchange rate scenarios for all four start dates and make no claim about direction where the signs differ.
 
+**Fase 4, skenario (b) dan (c): rincian mekanis, ditetapkan sebelum dihitung (2026-12-23; `laut.skenario`, `tests/test_skenario.py`).** Aturan pelaporan SVAR = tiga butir di blok "Kepekaan awal sampel baseline".
+- **Dua lapisan yang tidak dijumlahkan.** *Akuntansi* menghitung dampak mekanis ke bunga dan utang. *SVAR* memberi respons makro. Respons makro tidak dimasukkan ke akuntansi, karena arah PDB dan inflasi
+  berbeda menurut awal sampel atau de-tren.
+- ***(b) BI Rate +50 bp, permanen. Akuntansi statis***, posisi 30 Sep 2026, triliun Rp:
+  - (A) SBN mengambang yang bunganya ditanggung pemerintah: 501,0 (batas bawah 461,0 bila terbitan 2022 senilai Rp40 T dikeluarkan). (B) SBN rupiah kupon tetap/diskonto jatuh tempo ≤1 tahun: 580,2.
+    (C) Pembiayaan baru: SBN neto UU 2027 833,7 (F443) × porsi rupiah stok SBN.
+  - *Penerusan* p = 0, 50, 100% dari kenaikan BI Rate ke kupon mengambang dan yield penerbitan. **Ini asumsi, bukan estimasi.** Dampaknya linear, jadi tiap blok juga dilaporkan sendiri dan pembaca bisa memakai p
+    berbeda per blok.
+  - *Setahun penuh* = p × 0,5% × paparan. *Dua belas bulan pertama* memperhitungkan waktu: (A) sejak tanggal kupon berikutnya per seri; (B) sejak jatuh tempo per seri; (C) terbit merata, jadi ½. SBN mengambang yang jatuh
+    tempo dianggap diganti dengan kenaikan yang sama.
+  - Rasio terhadap pendapatan (3.435,1 T) dan bunga (650,31 T) UU 2027.
+  - *Pembanding resmi, bukan masukan:* Nota Keuangan 2026 Tabel 6.1, SBN 10 tahun +0,1 pp → belanja +1,9 T, jadi +0,5 pp → 9,5 T.
+- ***Akuntansi dinamis*** untuk (b) dan (c): mesin `laut.dsa` tanpa guncangan, selisih terhadap titik tengah (resmi dan pasar) di 2027Q4 dan 2031Q4. (b): yield 10 tahun + p × 0,5 pp sejak 2027Q1. (c): kurs × 1,1 sejak
+  2027Q1. Ini selisih dua jalur deterministik, jadi tidak bergantung pada pita yang gagal uji mundur.
+- ***(c) Depresiasi 10% (Rp/US$ × 1,1). Akuntansi:*** Δ(utang/PDB) = 0,1 × utang valas / PDB, posisi 2026Q3. Δ bunga = 0,1 × bunga valas setahun (kupon SBN valas per seri + bunga pinjaman luar negeri F009 × 4/3). Semua valuta
+  dianggap bergerak bersama US$. Bunga/pendapatan dilaporkan dua kali: pendapatan tetap, dan pendapatan naik menurut sensitivitas resmi (NK 2026: +Rp100/US$ → pendapatan +5,3 T, belanja +6,1 T).
+- ***SVAR:*** `svar.start_fits` × `START_SHOCKS`, 500 ulangan bootstrap untuk de-tren baseline, h = 0, 1, 2, 4, 8. Satuan (c) = REER −10 poin log: sama dengan depresiasi nominal 10% hanya bila harga belum bergerak. Model linear,
+  jadi bisa diskalakan. Kolom `arah` diisi hanya bila tanda sama di keempat awal sampel; `tanda_hp` dan `tanda_kinked` = jumlah awal sampel yang bertanda sama dengan arah itu.
+
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
    level inflasi 2015Q4 di CPIPI (`baseline_2026()`), sampel 2003Q2–2026Q3, plus uji stabilitas (2005Q3,
