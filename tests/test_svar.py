@@ -125,6 +125,49 @@ def test_bootstrap_bands_are_deterministic_and_bracket_point_estimate(real):
     assert ((point >= lo - 1e-9) & (point <= hi + 1e-9)).mean() > 0.8
 
 
+def test_fast_refit_equals_the_full_estimator(real):
+    f = real["rupiah"]
+    g = svar._refit_arrays(f, *svar._sample_arrays(f))
+    for a, b in ((f.A0, g.A0), (f.A[0], g.A[0]), (f.A[1], g.A[1]), (f.c, g.c), (f.D, g.D), (f.sigma, g.sigma)):
+        assert np.allclose(a, b, atol=1e-10)
+    assert np.allclose(svar._residual_arrays(f, *svar._sample_arrays(f)), f.residuals()[f.variables].to_numpy(), atol=1e-8)
+
+
+def test_zero_bias_leaves_the_model_unchanged_and_restrictions_survive_correction(real):
+    f = real["rupiah"]
+    y, d = svar._sample_arrays(f)
+    g = svar._shift_slopes(f, (np.zeros_like(f.A0), [np.zeros_like(a) for a in f.A]), y, d)
+    assert np.allclose(g.c, f.c) and np.allclose(g.D, f.D) and np.allclose(g.sigma, f.sigma)
+    h = svar.bias_corrected(f, reps=30)
+    assert not np.allclose(h.A[0], f.A[0]) and svar.companion_max_modulus(h) < 1
+    for a, b in ((f.A0, h.A0), (f.A[0], h.A[0]), (f.A[1], h.A[1])):
+        assert (b[np.abs(a) == 0] == 0).all()                       # restriksi nol tetap nol
+    assert np.allclose(svar._residual_arrays(h, y, d).mean(axis=0), 0, atol=1e-8)
+
+
+def test_bias_correction_recovers_persistence_that_ols_understates():
+    """AR(1) ρ = 0,9, T = 40: OLS bias ke bawah ±(1 + 3ρ)/T; koreksi Kilian mengurangi sebagian besar biasnya."""
+    spec = svar.Spec("ar1", {"y": []}, {"y": [("y", 1)]}, {}, 1, ("y",))
+    rng, idx = np.random.default_rng(1), pd.period_range("2000Q1", periods=41, freq="Q")
+    ols, kor = [], []
+    for _ in range(150):
+        e, y = rng.standard_normal(41), np.zeros(41)
+        y[0] = e[0] / np.sqrt(1 - 0.81)
+        for t in range(1, 41):
+            y[t] = 0.9 * y[t - 1] + e[t]
+        f = svar.fit(pd.DataFrame({"y": y}, index=idx), spec, ("2000Q2", "2010Q1"))
+        ols.append(f.A[0][0, 0])
+        kor.append(svar.bias_corrected(f, reps=100).A[0][0, 0])
+    assert np.mean(ols) < 0.85 and abs(np.mean(kor) - 0.9) < 0.5 * abs(np.mean(ols) - 0.9)
+
+
+def test_kilian_bands_are_optional_and_reproducible(real):
+    f = real["rupiah"]
+    a, k = svar.bootstrap_irf(f, 20, 8), svar.bootstrap_irf(f, 20, 8, koreksi=True)
+    assert np.array_equal(k, svar.bootstrap_irf(f, 20, 8, koreksi=True)) and not np.allclose(a, k)
+    assert np.array_equal(a, svar.bootstrap_irf(f, 20, 8))          # bawaan tidak berubah
+
+
 def test_exclusion_spec_matches_tables_and_is_recursive():
     s = svar.exclusion_spec()
     s.check_recursive(CH4_VARS)

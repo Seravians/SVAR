@@ -576,27 +576,107 @@ def fit_amodel(data: pd.DataFrame, contemp: dict[str, list[str]], sample: tuple[
 # ---------------------------------------------------------------- bootstrap IRF
 
 
-def bootstrap_irf(f: SVARFit, reps: int = 500, horizon: int = 24, seed: int = 20261023) -> np.ndarray:
-    """Bootstrap residu: baris residu (semua persamaan) diundi bersama, data dibangkitkan ulang secara rekursif dari
-    p observasi sebelum sampel dengan koefisien struktural hasil estimasi, lalu diestimasi ulang. → (reps, h+1, n, n)."""
-    rng = np.random.default_rng(seed)
-    inv, p, n, T = np.linalg.inv(f.A0), f.spec.p, len(f.variables), len(f.index)
-    eps = f.residuals().loc[f.index].to_numpy()
-    eps = eps - eps.mean(axis=0)
+def _refit_arrays(f: SVARFit, y: np.ndarray, x_dum: np.ndarray) -> SVARFit:
+    """Estimasi ulang spesifikasi `f` pada data simulasi `y` (p + T baris): OLS yang sama dengan `fit`, tanpa pandas dan tanpa statistik."""
+    p, n, T = f.spec.p, len(f.variables), len(y) - f.spec.p
+    A0, A, c, D, sigma = np.eye(n), [np.zeros((n, n)) for _ in range(p)], np.zeros(n), np.zeros_like(f.D), np.zeros(n)
+    kol, dum = {v: i for i, v in enumerate(f.variables)}, {d: i for i, d in enumerate(f.dummy_names)}
+    for i, eq in enumerate(f.variables):
+        regs = f.spec.regressors(eq)
+        X = np.empty((T, len(regs)))
+        for m, (v, lag) in enumerate(regs):
+            X[:, m] = 1.0 if v == "const" else x_dum[:, dum[v]] if v in dum else y[p - lag:p - lag + T, kol[v]]
+        beta, *_ = np.linalg.lstsq(X, y[p:, i], rcond=None)
+        e = y[p:, i] - X @ beta
+        sigma[i] = np.sqrt(e @ e / (T - len(regs)))
+        for (v, lag), b in zip(regs, beta):
+            if v == "const":
+                c[i] = b
+            elif v in dum:
+                D[i, dum[v]] = b
+            elif lag == 0:
+                A0[i, kol[v]] = -b
+            else:
+                A[lag - 1][i, kol[v]] = b
+    return replace(f, A0=A0, A=A, c=c, D=D, sigma=sigma)
+
+
+def _sample_arrays(f: SVARFit) -> tuple[np.ndarray, np.ndarray]:
+    """(y termasuk p observasi awal, dummy) pada sampel estimasi."""
     rows = f.data.index.get_loc(pd.Period(f.sample[0], "Q"))
-    span = f.data.index[rows - p:rows + T]
-    init = f.data.loc[span[:p], f.variables].to_numpy()
-    dums = f.data.loc[f.index, f.dummy_names].to_numpy(dtype=float)
-    out = np.empty((reps, horizon + 1, n, n))
-    for b in range(reps):
-        e = eps[rng.integers(0, T, T)]
-        y = np.vstack([init, np.zeros((T, n))])
-        for t in range(T):
-            rhs = f.c + sum(f.A[lag - 1] @ y[p + t - lag] for lag in range(1, p + 1)) + f.D @ dums[t] + e[t]
-            y[p + t] = inv @ rhs
-        sim = f.data.copy()
-        sim.loc[span, f.variables] = y
-        out[b] = irf(fit(sim, f.spec, f.sample), horizon)
+    span = f.data.index[rows - f.spec.p:rows + len(f.index)]
+    return f.data.loc[span, f.variables].to_numpy(), f.data.loc[f.index, f.dummy_names].to_numpy(dtype=float)
+
+
+def _residual_arrays(f: SVARFit, y: np.ndarray, x_dum: np.ndarray) -> np.ndarray:
+    p, T = f.spec.p, len(y) - f.spec.p
+    return y[p:] @ f.A0.T - sum(y[p - lag:p - lag + T] @ f.A[lag - 1].T for lag in range(1, p + 1)) - f.c - x_dum @ f.D.T
+
+
+def _bootstrap_paths(f: SVARFit, eps: np.ndarray, init: np.ndarray, x_dum: np.ndarray, reps: int, seed: int) -> np.ndarray:
+    """Data bootstrap (reps, p + T, n): baris residu (semua persamaan) diundi bersama, jalur dibangun rekursif dengan koefisien struktural `f`."""
+    p, T = f.spec.p, len(x_dum)
+    inv = np.linalg.inv(f.A0)
+    Bt = [(inv @ a).T for a in f.A]
+    eps = (eps - eps.mean(axis=0)) @ inv.T
+    u = (f.c + x_dum @ f.D.T) @ inv.T + eps[np.random.default_rng(seed).integers(0, T, (reps, T))]
+    y = np.concatenate([np.broadcast_to(init, (reps, *init.shape)), np.zeros_like(u)], axis=1)
+    for t in range(T):
+        y[:, p + t] = u[:, t] + sum(y[:, p + t - lag] @ Bt[lag - 1] for lag in range(1, p + 1))
+    return y
+
+
+def _shift_slopes(f: SVARFit, bias: tuple[np.ndarray, list[np.ndarray]], y: np.ndarray, x_dum: np.ndarray) -> SVARFit:
+    """Kurangi bias dari A0 dan A. Koreksi diperkecil bertahap 0,01 sampai modulus < 1; tidak ada koreksi bila modulus awal ≥ 1 (Kilian 1998).
+    Konstanta, dummy, dan σ dihitung ulang dari residunya, jadi rata-rata residu tetap nol dan restriksi nol tetap berlaku."""
+    if companion_max_modulus(f) >= 1:
+        return f
+    for d in np.arange(100, -1, -1) / 100:
+        g = replace(f, A0=f.A0 - d * bias[0], A=[a - d * b for a, b in zip(f.A, bias[1])])
+        if companion_max_modulus(g) < 1:
+            break
+    c, D, sigma = np.zeros_like(f.c), np.zeros_like(f.D), np.zeros_like(f.sigma)
+    e = _residual_arrays(replace(g, c=c, D=D), y, x_dum)
+    for i, eq in enumerate(f.variables):
+        ds = [f.dummy_names.index(d) for d in f.spec.dummies.get(eq, [])]
+        X = np.column_stack([np.ones(len(e)), x_dum[:, ds]])
+        b, *_ = np.linalg.lstsq(X, e[:, i], rcond=None)
+        c[i], D[i, ds] = b[0], b[1:]
+        r = e[:, i] - X @ b
+        sigma[i] = np.sqrt(r @ r / (len(e) - len(f.spec.regressors(eq))))
+    return replace(g, c=c, D=D, sigma=sigma)
+
+
+def bootstrap_bias(f: SVARFit, reps: int = 500, seed: int = 20261023, y: np.ndarray | None = None) -> tuple[np.ndarray, list[np.ndarray]]:
+    """Bias koefisien struktural menurut bootstrap: rata-rata (A0*, A*) − (A0, A). `y` = data bila bukan `f.data` (simulasi)."""
+    y0, x_dum = _sample_arrays(f)
+    y = y0 if y is None else y
+    s0, s = np.zeros_like(f.A0), [np.zeros_like(a) for a in f.A]
+    for z in _bootstrap_paths(f, _residual_arrays(f, y, x_dum), y[:f.spec.p], x_dum, reps, seed):
+        g = _refit_arrays(f, z, x_dum)
+        s0 += g.A0 / reps
+        s = [a + b / reps for a, b in zip(s, g.A)]
+    return s0 - f.A0, [a - b for a, b in zip(s, f.A)]
+
+
+def bias_corrected(f: SVARFit, reps: int = 500, seed: int = 20261023) -> SVARFit:
+    """`f` dengan koefisien terkoreksi bias. Hanya A0, A, c, D, dan σ yang berubah; `equations` tetap hasil OLS."""
+    return _shift_slopes(f, bootstrap_bias(f, reps, seed), *_sample_arrays(f))
+
+
+def bootstrap_irf(f: SVARFit, reps: int = 500, horizon: int = 24, seed: int = 20261023, koreksi: bool = False, y: np.ndarray | None = None) -> np.ndarray:
+    """Bootstrap residu: baris residu (semua persamaan) diundi bersama, data dibangkitkan ulang secara rekursif dari
+    p observasi sebelum sampel dengan koefisien struktural hasil estimasi, lalu diestimasi ulang. → (reps, h+1, n, n).
+    `koreksi=True`: bootstrap-after-bootstrap Kilian (1998). Bias ditaksir dari `reps` undian pertama; data dibangkitkan dari koefisien
+    terkoreksi, dan tiap estimasi ulang dikoreksi dengan bias yang sama. Bawaan tetap tanpa koreksi."""
+    y0, x_dum = _sample_arrays(f)
+    y = y0 if y is None else y
+    bias = bootstrap_bias(f, reps, seed, y) if koreksi else None
+    g = _shift_slopes(f, bias, y, x_dum) if koreksi else f
+    out = np.empty((reps, horizon + 1, len(f.variables), len(f.variables)))
+    for b, z in enumerate(_bootstrap_paths(g, _residual_arrays(g, y, x_dum), y[:f.spec.p], x_dum, reps, seed + koreksi)):
+        r = _refit_arrays(f, z, x_dum)
+        out[b] = irf(_shift_slopes(r, bias, z, x_dum) if koreksi else r, horizon)
     return out
 
 
@@ -1687,6 +1767,64 @@ def start_report(levels: pd.DataFrame, reps: int = 500) -> pd.DataFrame:
     return ind
 
 
+# ---------------------------------------------------------------- pita terkoreksi bias (Kilian 1998), opsi
+
+
+def _both_bands(f: SVARFit, reps: int, y: np.ndarray | None = None) -> pd.DataFrame:
+    """Respons START_RESPONSES terhadap START_SHOCKS dengan pita bawaan (p05, p95) dan pita Kilian (k05, k95)."""
+    rows = []
+    boots = [bootstrap_irf(f, reps, PEAK_H, koreksi=x, y=y) for x in (False, True)]
+    for shock, size in START_SHOCKS.items():
+        for r in (r for r in START_RESPONSES if r != shock):
+            a, b = (scaled_response(f, shock, r, size, boot) for boot in boots)
+            rows.append(a[["shock", "respons", "h", "nilai", "p05", "p95"]].assign(k05=b["p05"], k95=b["p95"]))
+    return pd.concat(rows, ignore_index=True)
+
+
+def _coverage_chunk(args: tuple[SVARFit, int, int, int]) -> pd.DataFrame:
+    dgp, nsim, reps, seed = args
+    y, x_dum = _sample_arrays(dgp)
+    benar = pd.concat([scaled_response(dgp, s, r, size) for s, size in START_SHOCKS.items() for r in START_RESPONSES if r != s])["nilai"].to_numpy()
+    out = []
+    for z in _bootstrap_paths(dgp, _residual_arrays(dgp, y, x_dum), y[:dgp.spec.p], x_dum, nsim, seed):
+        t = _both_bands(_refit_arrays(dgp, z, x_dum), reps, z)
+        out.append(t[["shock", "respons", "h"]].assign(bawaan=(t.p05 <= benar) & (benar <= t.p95), kilian=(t.k05 <= benar) & (benar <= t.k95),
+                                                        lebar_bawaan=t.p95 - t.p05, lebar_kilian=t.k95 - t.k05))
+    return pd.concat(out, ignore_index=True)
+
+
+def band_coverage(fits: dict[str, SVARFit], nsim: int = 120, reps: int = 200, seed: int = 7, workers: int = 4) -> pd.DataFrame:
+    """Cakupan aktual pita 90% bila data benar-benar dibangkitkan dari `fits` (nama → proses pembangkit)."""
+    jobs = [(n, (f, nsim // workers, reps, seed + w)) for n, f in fits.items() for w in range(workers)]
+    with ProcessPoolExecutor(workers) as ex:
+        res = pd.concat([r.assign(dgp=n) for (n, _), r in zip(jobs, ex.map(_coverage_chunk, [a for _, a in jobs]))])
+    return res[res.h > 0].groupby(["dgp", "shock", "respons", "h"], sort=False).mean().reset_index()
+
+
+def band_report(levels: pd.DataFrame, reps: int = 500) -> pd.DataFrame:
+    """Tulis output/…/svar_pita_{kilian,cakupan}.csv: pita bawaan vs Kilian di empat awal sampel, dan cakupan aktual keduanya."""
+    base = BASELINE_2026["trend"]
+    fits = {s: f for (_, s), f in start_fits(levels, (base,)).items()}
+    with ProcessPoolExecutor(len(fits)) as ex:
+        t = pd.concat([r.assign(awal=s) for s, r in zip(fits, ex.map(partial(_both_bands, reps=reps), fits.values()))], ignore_index=True)
+        tilde = dict(zip(fits, ex.map(partial(bias_corrected, reps=reps), fits.values())))
+    nol = lambda lo, hi: (lo > 0) | (hi < 0)
+    t = t[t.h > 0].assign(bawaan_tanpa_nol=nol(t.p05, t.p95), kilian_tanpa_nol=nol(t.k05, t.k95), rasio_lebar=(t.k95 - t.k05) / (t.p95 - t.p05))
+    main = fits[START_BASE := next(iter(START_DATES))]
+    cov = band_coverage({"OLS": main, "terkoreksi": tilde[START_BASE]})
+    t.to_csv(OUT / "svar_pita_kilian.csv", index=False, float_format="%.6g")
+    cov.to_csv(OUT / "svar_pita_cakupan.csv", index=False, float_format="%.6g")
+    print("\nModulus akar terbesar, OLS → terkoreksi bias:", {s: f"{companion_max_modulus(fits[s]):.3f} → {companion_max_modulus(tilde[s]):.3f}" for s in fits})
+    print("\nPita 90%, h = 1..8 (jumlah sel tanpa nol; median rasio lebar Kilian/bawaan):\n" + t.groupby(["awal", "shock"]).agg(
+        sel=("h", "size"), bawaan=("bawaan_tanpa_nol", "sum"), kilian=("kilian_tanpa_nol", "sum"), rasio=("rasio_lebar", "median")).round(2).to_string())
+    beda = t[t.bawaan_tanpa_nol != t.kilian_tanpa_nol]
+    print(f"\nSel yang berubah status: {len(beda)} dari {len(t)}\n" + beda.round(2).to_string(index=False))
+    print("\nCakupan aktual pita nominal 90% (rata-rata atas guncangan × respons):\n"
+          + cov.pivot_table(index="h", columns="dgp", values=["bawaan", "kilian"]).round(3).to_string())
+    print(cov.groupby("dgp")[["bawaan", "kilian", "lebar_bawaan", "lebar_kilian"]].agg(["mean", "min"]).round(3).to_string())
+    return t
+
+
 # ---------------------------------------------------------------- gambar
 
 LABEL = {"WRGDPSA": "World GDP", "COMM": "Commodity prices", "FEDFUNDS": "Fed funds rate", "TT": "Terms of trade",
@@ -1856,7 +1994,9 @@ BAGIAN = {"replikasi": main_replikasi, "ekstensi": main_ekstensi,
           "premi": lambda: premium_report(load_levels()), "ekuitas": lambda: equity_report(load_levels()),
           "fiskal": lambda: fiscal_report(load_levels()), "awal": lambda: start_report(load_levels()),
           # λ harian (instrumen EIDO, `laut.event.passthrough`) dibawa ke SVAR; tidak termasuk ekstensi
-          "lambda": lambda: equity_lambda_report(load_levels())}
+          "lambda": lambda: equity_lambda_report(load_levels()),
+          # pita bootstrap terkoreksi bias (Kilian 1998) dibandingkan dengan pita bawaan; tidak termasuk ekstensi
+          "pita": lambda: band_report(load_levels())}
 
 
 def main(bagian: list[str] | None = None) -> None:

@@ -301,6 +301,7 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
 - [ ] Valuasi World Bank *Cost of Fire*
 - [ ] Sumber primer daftar 19 perusahaan asing Kemenhut (25/9)
 - [ ] Dashboard indikator awal dari ledger + arsip harian (Fase 5 versi tanpa model)
-- [ ] Pita bootstrap terkoreksi bias (Kilian 1998) untuk IRF; sekarang persentil sederhana
+- [x] Pita bootstrap terkoreksi bias (Kilian 1998) untuk IRF. Selesai 2026-12-23 sebagai opsi (`koreksi=True`, `laut.svar pita`). Pita bawaan
+      (persentil sederhana) hanya mencakup 64–73% di h = 8; apakah Kilian jadi bawaan menunggu keputusan pengguna
 - [ ] FFR *shadow rate* (Wu–Xia) untuk periode ZLB 2009–2015 dan 2020–2022 (persamaan FFR tidak stabil, uji 24/10)
 - [ ] Uji sup-F Andrews (tanggal patahan tak diketahui) dengan p bootstrap, pelengkap OLS-CUSUM

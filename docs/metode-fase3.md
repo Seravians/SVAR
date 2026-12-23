@@ -1181,7 +1181,8 @@ Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan 
   | PDB | −0,05 s.d. 0,21, tidak teridentifikasi | −0,25 s.d. 0,10, tidak teridentifikasi | turun, −0,31 s.d. −0,12 |
   | Inflasi (pp) | turun, −0,11 s.d. 0,00 | −0,09 s.d. 0,17, tidak teridentifikasi | turun, −0,09 s.d. −0,02 |
 
-  - Rupiah riil melemah di dampak dan menguat di h = 8, sama tandanya di HP dan tren patah (4 dari 4). Hanya 1 (h = 0) dan 3 (h = 8) dari 4 pita 90% yang tidak memuat nol.
+  - Rupiah riil melemah di dampak dan menguat di h = 8, sama tandanya di HP dan tren patah (4 dari 4). Hanya 1 (h = 0) dan 3 (h = 8) dari 4 pita 90% yang tidak memuat nol;
+    dengan pita terkoreksi bias (Kilian, di bawah) 0 dari 4 di h = 8.
   - **Penurunan PDB dan absorpsi bergantung pada filter Hamilton.** Di h = 8, tanda PDB sama hanya di 1 dari 4 awal sampel HP dan 0 dari 4 tren patah; absorpsi 2 dan 1. Jadi biaya output kenaikan BI Rate tidak bisa
     disebut sebagai temuan.
   - Inflasi turun di h = 8 di 12 dari 12 kombinasi, tetapi kecil dan semua pita memuat nol.
@@ -1201,7 +1202,8 @@ Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan 
   | PDB | −0,36 s.d. 0,04, tidak teridentifikasi | naik, 0,01 s.d. 0,79 | naik, 0,27 s.d. 1,14 |
   | Absorpsi | −0,27 s.d. 0,07, tidak teridentifikasi | turun, −0,32 s.d. −0,10 | −0,12 s.d. 0,63, tidak teridentifikasi |
 
-  - **Temuan paling kokoh: BI menaikkan suku bunga sesudah depresiasi riil.** Di h = 8 tandanya sama di 12 dari 12 kombinasi, dan keempat pita 90% Hamilton tidak memuat nol.
+  - **Temuan paling kokoh: BI menaikkan suku bunga sesudah depresiasi riil.** Di h = 8 tandanya sama di 12 dari 12 kombinasi, dan keempat pita 90% Hamilton tidak memuat nol,
+    juga dengan pita terkoreksi bias.
   - Inflasi naik di h = 2 dan 4 di 12 dari 12 kombinasi, tetapi hanya 1 dari 4 pita (h = 4) yang tidak memuat nol. Penurunan di h = 1 tidak signifikan di keempat awal sampel.
   - **Kenaikan PDB hanya ada di Hamilton:** 0 dari 4 awal sampel di HP dan 0 dari 4 di tren patah setanda. Arah dampak depresiasi ke PDB tidak disebut sebagai temuan.
 - **(b) dan (c) tidak saling lepas:** respons BI Rate di (c) menimbulkan biaya bunga tambahan seperti di (b). Kedua akuntansi tidak menghitungnya, dan tidak dijumlahkan di sini.
@@ -1249,6 +1251,23 @@ tabel keputusan di bawah. Yang sudah terlihat saat menulis: hasil event study, s
 | d2 | Peran model | kalibrasi utama, SVAR sebagai uji | SVAR utama |
 | d3 | Besaran PDB | −0,13 (sumber), −0,25 dan −0,50 (asumsi) | hanya −0,13 |
 | d4 | Seri hotspot | sambungan Terra → S-NPP → NOAA-20 | Terra dengan koreksi orbit |
+
+**Pita bootstrap terkoreksi bias (Kilian 1998), opsi (2026-12-23; `laut.svar pita`, `output/2026-12-23/svar_pita_{kilian,cakupan}.csv`).** Pita bawaan (persentil sederhana) tetap yang dipakai, sesuai permintaan pengguna.
+- **Metode.** *Bootstrap-after-bootstrap:* bias koefisien struktural (A0 dan lag; restriksi nol tetap nol) ditaksir dari 500 undian, dikurangkan dari estimasi, data dibangkitkan dari model terkoreksi, dan tiap estimasi ulang
+  dikoreksi dengan bias yang sama. Koreksi diperkecil sampai modulus < 1. Dipakai lewat `bootstrap_irf(..., koreksi=True)`.
+- **OLS mengecilkan persistensi.** Modulus akar terbesar naik dari 0,90 ke 0,95 (awal 2003Q2) dan dari 0,97 ke 0,98 (awal 2007Q4).
+- **Pita bawaan terlalu sempit.** Simulasi dari baseline sendiri (120 set data, dua proses pembangkit). Cakupan aktual pita nominal 90%, rata-rata delapan pasangan guncangan × respons:
+
+  | h | 1 | 2 | 4 | 6 | 8 |
+  |---|---|---|---|---|---|
+  | Bawaan (proses OLS; terkoreksi) | 87; 87% | 87; 86% | 81; 80% | 74; 69% | **73; 64%** |
+  | Kilian (proses OLS; terkoreksi) | 87; 87% | 87; 87% | 86; 86% | 86; 84% | **87; 84%** |
+
+  Terburuk: respons BI Rate terhadap rupiah di h = 8, bawaan 25–36%, Kilian 80–83%. Kilian juga belum mencapai 90%.
+- **Status 33 dari 256 sel berubah** (4 awal sampel × 8 pasangan × h = 1–8): 26 kehilangan status "tanpa nol", 7 mendapatkannya. Yang menyentuh skenario:
+  - (b) Penguatan REER di h = 8: pita tanpa nol **3 dari 4 → 0 dari 4**. Penurunan PDB di h = 8: 2 → 1. Absorpsi di h = 8 tetap 2.
+  - (c) **BI Rate naik sesudah depresiasi, h = 8: tetap 4 dari 4.** Di h = 4: 3 → 2. Inflasi h = 4: tetap 1, tetapi awal sampelnya berpindah (2007Q4 → 2003Q2).
+- **Saran:** jadikan pita Kilian bawaan di paper, karena pita bawaan mengklaim 90% dan hanya mencakup 64–73% di horizon dua tahun. Keputusan pengguna. Titik estimasi dan putusan kanal (aturan a priori) tidak bergantung pada pita.
 
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
