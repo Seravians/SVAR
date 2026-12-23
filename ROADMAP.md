@@ -1,5 +1,5 @@
 # Roadmap & Checklist Laut-Bercerita
-*Dibuat 2026-10-21, diperbarui 2026-11-02 (kanal premi Indonesia diestimasi, tanggal MSCI Index Review). Centang item di sini saat selesai; log harian tetap di `PROGRESS.md`. Tanggal bertanda "≈" adalah
+*Dibuat 2026-10-21, diperbarui 2026-12-23 (kalender dan status setelah jeda 10/11–22/12). Centang item di sini saat selesai; log harian tetap di `PROGRESS.md`. Tanggal bertanda "≈" adalah
 perkiraan pola rilis biasa, belum dicek ke kalender resmi.*
 
 ## Roadmap
@@ -60,11 +60,15 @@ teknologi Asia 6/11), `laut.markets` ✅ (timer 6/11 20.00: PHEI 6/11; akhir pek
 (s.d. 4/11), `laut.sbn_benchmark` (tanpa data baru, s.d. 30/10), `laut.gdelt` ✅ (s.d. 7/11), `laut.firms` ✅ (s.d. 7/11),
 ledger F353–F376, kompetisi/venue ✅, **data kanal premi ekuitas** ✅ (`laut.equity`, `EQ_REL`).
 
+*Status 23/12 (10/11–22/12 dikejar sekaligus):* tinjauan `2026-12-23-tinjauan-berita.md`, `laut.markets` ✅ (timer; valuasi PHEI hilang
+hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/12), `laut.gdelt` ✅ dan `laut.firms` ✅ (45 hari, s.d. 22/12),
+`laut.equity` ✅ (Nov), `laut.event` ✅, ledger F377–F425, kompetisi/venue ✅ (**HIEEC 5/1 perlu keputusan**).
+
 ### B. Rutin berkala
-- [ ] `laut.djppr`: cek tiap beberapa hari. Rilis PDF tidak terjadwal (terakhir data s.d. 2/11, dicek 4/11). Setiap
+- [ ] `laut.djppr`: cek tiap beberapa hari. Rilis PDF tidak terjadwal (terakhir data s.d. 21/12, dicek 23/12). Setiap
       awal bulan cek apakah file bulan lalu masih terdaftar (`[CATATAN]` di keluaran = tanggal diambil dari arsip).
 - [ ] `laut.sbn_benchmark`: mingguan, setelah DJPPR memperbarui kuotasi benchmark (hari kerja pertama; terakhir data
-      s.d. 30/10, dicek 4/11). Idempoten; file tahun berjalan selalu diunduh ulang.
+      s.d. 18/12, dicek 23/12). Idempoten; file tahun berjalan selalu diunduh ulang.
 - [ ] Rilis bulanan masuk ledger: inflasi BPS (hari kerja pertama), cadangan devisa BI (awal bulan), RDG BI,
       APBN KiTa (edisi Sep dirilis 9 Okt).
 - [ ] Rilis kuartalan: PDB BPS, NPI & ULN BI, lalu `laut.sources` + `laut.build` saat IMF/OECD/BIS memperbarui seri.
@@ -108,8 +112,9 @@ ledger F353–F376, kompetisi/venue ✅, **data kanal premi ekuitas** ✅ (`laut
       2026-10-28** (`laut.event`): CAR EIDO/IHSG untuk 4 pengumuman 2026, plasebo 4 ETF peer, SBN non-residen.
       Peristiwa Okt 2025 dan May Index Review ditambahkan 2026-10-28. **Tahap 2 rupiah selesai 2026-10-29** (JISDOR
       2013– vs keranjang FX Asia H.10, plasebo leave-one-out). BI-Rate Mei–Juni terverifikasi 2026-10-30 (F256: +50 bp
-      20/5, +25 bp 9/6 di luar jadwal, +25 bp 18/6). Sisa: yield SBN (PHEI baru sejak 20/10/2026), peristiwa Nov 2026,
-      arus asing harian BEI, verifikasi regulasi ekspor Mei 2026, jendela [0,+20] Oktober (±13/11), demo 20/10 & 28/10
+      20/5, +25 bp 9/6 di luar jadwal, +25 bp 18/6). Peristiwa Nov 2026 dan jendela [0,+20]
+      Oktober selesai 2026-12-23 (F424). Sisa: yield SBN (PHEI baru sejak 20/10/2026), arus asing harian BEI,
+      verifikasi regulasi ekspor Mei 2026, demo 20/10 & 28/10
       sebagai peristiwa risiko politik (tumpang tindih FOMC/MSCI; lihat `research/2026-10-30-tinjauan-berita-pagi.md`)
 - [x] Kontinuitas seri hotspot `terra`: uji efek pergeseran orbit Terra/Aqua. Selesai 2026-10-22 (`laut.karhutla`,
       F079): Terra bergeser 10,5 → 8,6 jam LST, efek ±−30% pada 2026, jadi `terra` bersih hanya s.d. 2021
@@ -193,7 +198,8 @@ ledger F353–F376, kompetisi/venue ✅, **data kanal premi ekuitas** ✅ (`laut
   - [ ] (Usulan, perlu desain a priori baru) premi yang lebih bersih dari sikap BI, mis. spread 10 th − 1 th atau residu
         terhadap ekspektasi BI-rate; premi ekuitas (AR EIDO) sebagai instrumen (metode #2)
 - [ ] **Kanal premi ekuitas** (keputusan pengguna 2/11): q = 100·log IHSG − rata-rata 100·log (KOSPI, TAIEX, KLCI,
-      Sensex), mata uang lokal, kuartalan, urutan … IRATE → q → REER, sampel 2003Q2–2026Q2.
+      Sensex), mata uang lokal, kuartalan, urutan … IRATE → q → REER, sampel 2003Q2–2026Q2
+      (akhir 2026Q2 ditegaskan pengguna 2026-12-23, walau `BRIDGE_END` = 2026Q3).
   - [x] Desain a priori ditulis (`metode-fase3.md`, blok 2026-11-04): aturan keputusan ≥ ¼ galat HD REER 2024Q1–2026Q2
         di 3 de-tren, varian eksplosif = tidak lolos, kepekaan tanpa KOSPI/TAIEX dan urutan q terakhir
   - [x] Data: fetcher bulanan Yahoo (`interval=1mo`) + cek terhadap arsip harian; kolom `EQ_REL` di `ch4_levels`.
@@ -228,13 +234,14 @@ ledger F353–F376, kompetisi/venue ✅, **data kanal premi ekuitas** ✅ (`laut
 | ~~**3 Nov**~~ ✅ | ~~Lelang SBSN~~: masuk Rp28,56 T, dimenangkan Rp16,65 T (166,5% target); 72% di SPNS, yield PBS +27 s.d. +60 bp vs 6/10 (F307) | selesai |
 | ~~3 Nov~~ ✅ | ~~Pemilu sela AS~~: Demokrat menguasai DPR dan Senat (F342) | selesai |
 | Lelang SUN berikutnya (tanggal belum dicek) | Apakah pola 3/11 (permintaan tenor pendek, konsesi tenor panjang) berlanjut | ledger |
-| **11 Nov (AS) = 12 Nov pagi WIB** | MSCI November Index Review (jadwal resmi MSCI 12/8/2026, F295; efektif 1/12): pembekuan + penghapusan HSC | tinjauan berita; ✅ event `2026-11-11` sudah di `laut.event.EVENTS` (3/11; hari 0 = 12/11). Setelah pengumuman: perbarui keterangan dan jalankan `laut.event` |
+| ~~11 Nov (AS) = 12 Nov WIB~~ ✅ | ~~MSCI November Index Review~~: BRPT dan BRMS keluar dari Standard, 7 saham keluar dari Small Cap (F377) | ✅ 23/12: `EVENTS` diperbarui, `laut.event` dijalankan (F424) |
+| 9 Feb 2027 | MSCI February Index Review (efektif 1/3; F377) | tinjauan berita; tambah event |
 | ~~**2 Nov 2026**~~ ✅ | ~~HSC keluar dari IHSG~~: +0,79% ke 5.096,83, konstituen 837 (F286) | ✅ 3/11: `laut.event.BREAKS` + kolom `patahan` (jendela CAR IHSG yang melintasi 2/11 ditandai, tidak dibuang) dan catatan `docs/data.md` |
 | ~~≈2 Nov 2026~~ ✅ | ~~Inflasi Oktober (BPS)~~: 3,23% yoy, inti 2,56% (F288); neraca dagang Sep surplus US$3,36 mlr (F289); PMI 54,0 (F290) | selesai |
-| ≈awal Nov | Cadangan devisa akhir Okt (BI) | ledger |
+| ~~awal Nov dan Des~~ ✅ | ~~Cadangan devisa~~: Okt US$146,8 mlr (F359), Nov 147,9 mlr (F388) | berikutnya ≈awal Jan |
 | ~~5 Nov~~ ✅ | ~~PDB 2026Q3 (BPS)~~: 5,47% yoy (F329–F332); Sakernas Agu (F333) | ledger selesai; perpanjangan sampel menunggu IMF/OECD |
-| **17–18 Nov** (keputusan 18/11; F302) | RDG BI November | tinjauan berita; uji fungsi reaksi pasca-pergantian gubernur |
-| ≈awal–pertengahan Nov | APBN KiTa edisi Okt; PDF DJPPR berikutnya | ledger (bunga Jan–Okt); `laut.djppr` |
+| ~~17–18 Nov; 15–16 Des~~ ✅ | ~~RDG BI~~: 6,00% lalu 6,25% (F386) | uji fungsi reaksi pasca-pergantian gubernur setelah data 2026Q4 |
+| ~~14 Des~~ ✅ | ~~APBN KiTa Jan–Nov~~: defisit Rp464,7 T, bunga 547,2 T (F395–F396) | berikutnya: realisasi sementara 2026 (≈awal Jan) |
 | ~~≈Des 2026–Jan 2027~~ ✅ | ~~Data kuartalan 2026Q3 di IMF/OECD/BIS~~ | sampel diperpanjang ke 2026Q3 (22/12); replikasi tetap di vintage Oktober |
 | berkala (±bulanan) | FIRMS SP diperpanjang (per 5/11: MODIS s.d. 31/8, VIIRS s.d. 31/7) | otomatis lewat `laut.firms`: NRT diganti SP, angka kuartal berjalan bisa direvisi kecil. S-NPP SP s.d. 1/11 masih bisa terbit |
 | 2027 (tanggal belum dicek) | Arsip tahunan FIRMS 2026 per negara | otomatis lewat `laut.firms`; data API 2026 jadi cadangan. Bandingkan angka F074 |

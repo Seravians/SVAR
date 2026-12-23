@@ -4,9 +4,41 @@
 tahun dasar 2000). Fase 3 berjalan dengan baseline `svar.baseline_2026()` (PDB dunia volume + filter Hamilton dengan
 gap COVID 2020Q1–Q4 + `IRATE_ADJ` + pergeseran level inflasi 2015Q4, sampel 2003Q2–2026Q3 sejak 2026-12-22). Uji stabilitas selesai
 2026-10-24, gap COVID 2026-10-25, persamaan inflasi 2026-10-26, premi risiko global 2026-10-27, kanal energi
-2026-10-28 (baseline tetap). Event study MSCI tahap 1 selesai 2026-10-28, tahap 2 (rupiah) 2026-10-29. Premi
+2026-10-28 (baseline tetap). Event study MSCI tahap 1 selesai 2026-10-28, tahap 2 (rupiah) 2026-10-29,
+peristiwa November ditambahkan 2026-12-23. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-23 (Rabu malam): mengejar workflow yang terlewat 10/11–22/12
+- **Lingkup:** pengguna meminta semua tinjauan berita dan run yang terlewat dan masih bisa dipulihkan. Tidak ada tugas pengembangan.
+- **Akibat hari terlewat:**
+  - **`laut.markets` tidak berhenti.** Timer terus berjalan; IHSG dan JISDOR lengkap. Dari 19/10 sampai 23/12 hanya dua valuasi PHEI
+    hilang: 4/11 (sudah diketahui, F352) dan **25/11** (baru ditemukan). Tidak ada salinan Wayback. Sebabnya tidak bisa dilacak karena
+    journal hanya tersimpan sejak 2/12. Tidak diinterpolasi; pembanding kasar: FR0108 DJPPR 25/11 7,67%.
+  - **Tenggat lomba:** WYE Essay Prize (17/12) lewat tanpa sempat diputuskan.
+- **Arsip:** `laut.gdelt` ✅ 45 hari (96/96 file per hari). `laut.firms` ✅ 45 hari NRT, dan SP diperpanjang (MODIS s.d. 31/10, VIIRS s.d. 30/9).
+  `laut.djppr` ✅ s.d. 21/12: non-residen Rp943,56 T. `laut.sbn_benchmark` ✅ tetap s.d. 18/12. `laut.equity` ✅ November.
+- **Tinjauan berita** (`research/2026-12-23-tinjauan-berita.md`, 38 kueri Exa), ledger **F377–F425**. Inti:
+  - MSCI menghapus BRPT dan BRMS dari Standard (12/11), lalu membantah kabar pelunakan (24/11). Keputusan tetap ≤30/6/2027.
+  - BI-Rate 6,00% (18/11) dan 6,25% (16/12). FFR 4,00–4,25% (9/12). Yield 10 th 8,12%, JISDOR 18.442.
+  - APBN Jan–Nov: defisit 1,80% PDB, bunga Rp547,2 T (18,7% pendapatan). Transaksi berjalan Q3 −0,5% PDB.
+  - Wakil presiden berganti (12/11 dan 11/12). Kerusuhan Papua sejak 2/12 (62–67 tewas).
+  - **Pertanyaan lama terjawab:** ambang bunga 15% memang ada di laporan S&P (F409); posisi utang 30/9 Rp10.326,93 T (F398).
+- **`laut.event`:** keterangan `EVENTS["2026-11-11"]` diisi, dijalankan ke `output/2026-12-23/`. Jendela [0,+20] Oktober lengkap: EIDO −3,8 (p 0,29),
+  IHSG −6,0 (p 0,16). Review November positif, tetapi hari 0-nya sama dengan pengunduran diri Wapres.
+  - **Koreksi angka lama:** perbaikan hari libur 22/12 mengubah CAR IHSG jendela panjang (13/5 [0,+20] −7,7 → −12,1). Dicatat di
+    `metode-fase3.md`. EIDO dan kesimpulan hari 0 tidak berubah.
+- **Kompetisi/venue:** 7 baris baru. Tenggat ≤30 hari: **HIEEC 5/1/2027 (13 hari)**. Tidak ada yang didaftarkan atau dibayar.
+- **Verifikasi:** test **167/167 lolos** (setelah perubahan `event.py`). Close Sensex dan kenaikan SBN 12/11 dicek ke sumber lain.
+- **Masalah terbuka:** (1) bunga utang versi UU APBN 2027 belum dicek; (2) sebab `nm-online` lolos
+  tanpa jaringan (8/11) belum diketahui; (3) klaim inflow SBN Rp71,3 T belum terjelaskan (F406).
+
+**Tugas berikutnya (24/12 →):**
+1. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
+2. **Tugas pengembangan: estimasi kanal premi ekuitas** (`svar.equity_runs`). Sampel berakhir **2026Q2 sesuai desain** (keputusan pengguna
+   23/12); jangan memakai `BRIDGE_END` (2026Q3), dan estimasi ulang baseline di sampel yang sama.
+3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
+4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
 
 ## 2026-12-22 (sesi kedua): data diperbarui, sampel sampai 2026Q3, replikasi dibekukan
 - **Keputusan pengguna:** replikasi disertasi memakai data Oktober, ekstensi memakai data baru s.d. 2026Q3.
@@ -16,7 +48,7 @@ Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIR
   `replikasi` dan `ekstensi`; `BRIDGE_END` = 2026Q3.
 - **Hasil:** keluaran replikasi identik dengan 28/10 (91% dalam 2 SE). Baseline tetap. Temuan yang berubah: `metode-fase3.md`.
 - **Test:** **167/167 lolos** (+4). Asersi 4 test ekstensi ditulis ulang mengikuti temuan baru: gap COVID, VIX, energi, premi.
-- **Masalah terbuka:** (1) sampel kanal ekuitas (2026Q2 sesuai desain, atau 2026Q3) ditetapkan sebelum estimasi; (2) awal Januari:
+- **Masalah terbuka:** (1) ~~sampel kanal ekuitas~~ (diputuskan 23/12: 2026Q2); (2) awal Januari:
   yield Desember dan cek PCPS 2026Q4; (3) 2026Q3 belum diuji sebagai patahan.
 
 ## 2026-12-22 (Selasa): persiapan pergantian tahun untuk `laut.markets`, `laut.djppr`, `laut.sbn_benchmark`
@@ -33,7 +65,7 @@ Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIR
   `laut.sbn_benchmark` ✅ s.d. **18/12** (sebelumnya 30/10): SUN 10 th FR0108 8,09%; rata-rata November 7,67%, Desember s.d.
   18/12 7,96%. +140 baris harian, 19.978 baris lama tidak berubah.
 - **Verifikasi:** test **163/163 lolos** (+14); 160/160 di `master`, tanpa 3 test `event.py` yang belum di-commit.
-- **Masalah terbuka:** angka 18/12 di atas belum masuk ledger. ~~`laut.build` belum dijalankan ulang~~ (selesai, sesi kedua).
+- **Masalah terbuka:** ~~angka 18/12 di atas belum masuk ledger~~ (F404–F405, 23/12). ~~`laut.build` belum dijalankan ulang~~ (selesai, sesi kedua).
 
 ## 2026-11-08, dikerjakan Senin pagi 9/11 (±06.30–08.30 WIB): workflow harian penuh, mencakup 6–7/11 yang terlewat
 - **Lingkup:** pengguna meminta "Run 8/11 workflow (missed 7/11)". Sesi 6/11 hanya mengerjakan timer, jadi tinjauan
