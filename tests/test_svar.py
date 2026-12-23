@@ -472,3 +472,105 @@ def test_a_priori_rules_also_fail_in_registered_window_2026q2():
     assert not p.loc["nominal", "premi_lolos"].any()
     e = svar.energy_runs(lv, end="2026Q2").set_index("varian")
     assert not any(e.loc[split, "energi_lolos"].all() for split in svar.ENERGY_SPLITS)
+
+
+def test_equity_channel_order_main_vs_last_and_external_block_identical():
+    lv = svar.load_levels()
+    base = svar.baseline_2026(lv, svar.EQUITY_END)
+    a, c = svar.equity_2026(lv), svar.equity_2026(lv, last=True)
+    assert a.variables == [*CH4_VARS[:-1], "EQ_REL", "EXRATE"] and c.variables == [*CH4_VARS, "EQ_REL"]
+    assert a.sample == c.sample == base.sample == ("2003Q2", "2026Q2") and len(a.index) == 93   # sesuai desain, bukan BRIDGE_END
+    zero = lambda f, eq: [r[0] for r in f.spec.regressors(eq) if r[1] == 0 and r[0] in f.variables]
+    assert zero(a, "EQ_REL") == [*svar.EXTERNAL, "IRATE"] and zero(c, "EQ_REL") == [*svar.EXTERNAL, "IRATE", "EXRATE"]
+    assert "EQ_REL" in zero(a, "EXRATE") and "EQ_REL" not in zero(c, "EXRATE")
+    for f in (a, c):
+        for eq in CH4_VARS:
+            lags = {r[1] for r in f.spec.regressors(eq) if r[0] == "EQ_REL" and r[1] > 0}
+            assert lags == (set() if eq in svar.EXTERNAL else {1, 2})        # lag di semua persamaan domestik
+            if eq in svar.EXTERNAL:
+                assert np.allclose(f.equations[eq].coef, base.equations[eq].coef)   # block exogeneity
+        for start in (None, svar.BRIDGE_HD_START):
+            gap, contrib = svar.historical_decomposition(f, start)
+            assert np.allclose(contrib.sum(axis=2), gap.to_numpy())
+    # shock REER tidak menggerakkan q di dampak pada (a); shock q tidak menggerakkan REER di dampak pada (c)
+    assert svar.irf(a, 0)[0, a.variables.index("EQ_REL"), a.variables.index("EXRATE")] == pytest.approx(0, abs=1e-9)
+    assert svar.irf(c, 0)[0, c.variables.index("EXRATE"), c.variables.index("EQ_REL")] == pytest.approx(0, abs=1e-9)
+
+
+def test_equity_q_is_detrended_with_the_same_method_as_other_trended_variables():
+    from laut.build import detrend
+    lv = svar.load_levels()
+    for trend in svar.STAB_TRENDS:
+        d = svar.equity_data(lv, trend)
+        q = detrend(lv["EQ_REL"], ("2000Q1", svar.EQUITY_END), trend, svar.COVID_GAP)
+        assert np.allclose(d["EQ_REL"], q.loc[d.index]) and str(d.index[-1]) == svar.EQUITY_END
+
+
+def test_equity_verdict_applies_a_priori_rule():
+    def er(a, c, b=(True, True, True)):
+        return pd.DataFrame([{"varian": n, "q_lolos": x} for n, xs in
+                             zip(svar.EQUITY_RUNS, (a, b, c)) for x in xs] + [{"varian": "tanpa (sampel sama)"}])
+    yes, two = (True,) * 3, (True, True, False)
+    assert svar.equity_verdict(er(yes, yes)) == "lolos"
+    assert svar.equity_verdict(er(yes, two)) == "lolos, bergantung urutan"
+    assert svar.equity_verdict(er(two, yes)) == "tidak lolos"                # (b)/(c) bukan jalan kedua
+
+
+def test_equity_premium_fails_a_priori_rule_because_of_explosive_kinked_and_depends_on_ordering():
+    er = svar.equity_runs(svar.load_levels())
+    assert svar.equity_verdict(er) == "tidak lolos"
+    r = er.set_index(["de_tren", "varian"])
+    a, c = r.xs(svar.EQUITY_MAIN, level="varian"), r.xs(svar.EQUITY_LAST, level="varian")
+    assert (a.q_pangsa_galat >= svar.PREMIUM_SHARE).all()                     # besarannya cukup di 3 de-tren, tetapi …
+    assert a.loc["kinked", "maks_modulus"] > 1 and list(a.q_lolos) == [True, True, False]   # … tren patah eksplosif
+    assert (c.q_pangsa_galat < svar.PREMIUM_SHARE).all() and not c.q_lolos.any()            # dan bergantung urutan
+    assert (a["q→EXRATE_h0"] > 0).all() and c.tanda_REER_dampak.isna().all()
+    assert (a["inovasi_q_2026Q1"] < 0).all() and (a["inovasi_q_2026Q2"] < -3).all()         # cek validitas (5)
+
+
+def test_fix_passthrough_recovers_feedback_and_orthogonal_shocks(sim):
+    # q ↔ REER simultan: REER = λq + …, q = μREER + …; OLS urutan (a) bias, λ yang benar memulihkan μ
+    rng, d = np.random.default_rng(3), sim[0].data.copy()
+    lam, mu, q, r = 0.10, 0.60, np.zeros(len(d)), np.zeros(len(d))
+    ir, wg, gd = (d[v].to_numpy() for v in ("IRATE", "WRGDPSA", "RGDPSA"))
+    for t in range(1, len(d)):
+        a = -0.4 * ir[t] + 0.5 * q[t - 1] + rng.normal()
+        b = 0.3 * wg[t] + 0.2 * gd[t] + 0.5 * r[t - 1] + rng.normal()
+        q[t] = (a + mu * b) / (1 - lam * mu)
+        r[t] = lam * q[t] + b
+    d["EQ_REL"], d["EXRATE"] = q, r
+    a = svar.fit(d, svar.with_premium(svar.baseline_spec(), "EQ_REL"), sim[0].sample)
+    assert a.equations["EXRATE"].coef[("EQ_REL", 0)] > lam + 0.2                      # bias simultan
+    f = svar.fix_passthrough(a, lam)
+    v = f.variables
+    assert abs(-f.A0[v.index("EQ_REL"), v.index("EXRATE")] - mu) < 0.05 and -f.A0[v.index("EXRATE"), v.index("EQ_REL")] == lam
+    e = f.residuals()
+    assert abs(np.corrcoef(e["EQ_REL"], e["EXRATE"])[0, 1]) < 1e-8
+    assert a.equations["RGDPSA"].coef.equals(f.equations["RGDPSA"].coef)              # persamaan lain tidak berubah
+    gap, contrib = svar.historical_decomposition(f, str(f.index[-40]))
+    assert np.allclose(contrib.sum(axis=2), gap.to_numpy())
+
+
+def test_lambda_rules_follow_registered_design():
+    runs = pd.DataFrame([{"de_tren": t, "lambda": l, "q_pangsa_galat": 4 * l, "maks_modulus": 0.9}
+                         for t in ("x", "y") for l in svar.LAMBDA_GRID])
+    star = svar.lambda_star(runs)
+    assert star == {"x": 0.065, "y": 0.065}                                          # 4 × 0,0625 = ¼
+    assert svar.lambda_verdict(-0.02, 0.05, star, runs) == "ditolak"
+    assert svar.lambda_verdict(0.07, 0.12, star, runs) == "didukung"
+    assert svar.lambda_verdict(0.02, 0.12, star, runs) == "tidak konklusif"
+    assert svar.lambda_verdict(0.07, 0.12, star, runs.assign(maks_modulus=1.01)) == "tidak konklusif"
+    assert svar.lambda_star(runs.assign(q_pangsa_galat=-1.0)) == {"x": np.inf, "y": np.inf}
+
+
+def test_msci_passthrough_is_small_fragile_and_leaves_equity_channel_inconclusive():
+    from laut import event
+    fits, ret = svar.equity_lambda_fits(svar.load_levels()), event.load_returns()
+    assert svar.equity_lambda_check(fits).ok.all()                                   # kedua ujung = urutan (a) dan (c)
+    m = event.passthrough(ret)
+    assert m["lo90"] < 0 < m["lambda"] < 0.05 < m["hi90"] < 0.09                      # nol tidak ditolak
+    runs = svar.equity_lambda_runs(fits, sorted({*svar.LAMBDA_GRID, m["lo90"], m["hi90"]}))
+    assert svar.lambda_verdict(m["lo90"], m["hi90"], svar.lambda_star(runs), runs) == "tidak konklusif"
+    assert not svar.ordering_test(fits, m["lambda"], m["se"]).signifikan.all()        # aturan 1: 2 dari 3
+    no_oct = event.passthrough(ret, [e for e in event.PASS_EVENTS if e != "2026-10-15"])
+    assert no_oct["lambda"] < 0                                                       # aturan 3: tanda berbalik

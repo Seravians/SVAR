@@ -707,9 +707,179 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
   - Sampel pendek 2007Q4–, Hamilton, tanpa premi: IRATE→EXRATE +1,02 → −0,77 (akibat revisi, bukan kuartal baru).
   - Kontribusi minyak ke REER berbalik tanda di tren patah (s.d. 2026Q3: +0,22).
   - Tanpa gap COVID, IRATE→PDB menjadi positif dan patahan palsu 2020Q1 melemah (p 0,004 → 0,020).
-- **Kanal ekuitas (belum diestimasi):** **sampel berakhir 2026Q2, sesuai desain 2026-11-04** (keputusan pengguna 2026-12-23, sebelum
+- **Kanal ekuitas (diestimasi 2026-12-23, blok berikutnya):** **sampel berakhir 2026Q2, sesuai desain 2026-11-04** (keputusan pengguna 2026-12-23, sebelum
   estimasi). `BRIDGE_END` kini 2026Q3, jadi estimasi harus menetapkan akhir sampelnya sendiri, dan baseline pembanding diestimasi ulang di
   sampel yang sama.
+
+**Hasil kanal premi ekuitas (2026-12-23, `svar.equity_runs`, `output/2026-12-23/svar_premi_ekuitas*.csv`).** Sampel
+2003Q2–2026Q2 (n = 93), baseline pembanding diestimasi ulang di sampel yang sama. Kontribusi dalam poin log ×100, basis 2023Q4.
+
+  | De-tren | Varian | Galat REER | Shock REER sendiri | Kontribusi q | q/galat | Modulus | Lolos | p F (REER) | p LR blok |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Hamilton | tanpa | −8,07 | −6,60 | – | – | 0,891 | – | – | – |
+  | Hamilton | **(a) utama** | −2,81 | +0,85 | **−3,28** | 1,17 | 0,973 | ya | 0,026 | 0,007 |
+  | Hamilton | (b) tanpa Korea/Taiwan | −7,85 | −2,36 | −2,93 | 0,37 | 0,957 | ya | 0,001 | 0,001 |
+  | Hamilton | (c) q terakhir | −2,87 | −2,02 | +0,17 | −0,06 | 0,969 | tidak | 0,17 | 0,027 |
+  | HP | tanpa | −3,04 | −3,81 | – | – | 0,898 | – | – | – |
+  | HP | **(a) utama** | −6,25 | −2,20 | **−3,79** | 0,61 | 0,906 | ya | 0,10 | 0,003 |
+  | HP | (b) tanpa Korea/Taiwan | −5,49 | −3,80 | −3,87 | 0,71 | 0,886 | ya | 0,067 | 0,001 |
+  | HP | (c) q terakhir | −5,97 | −4,13 | −1,31 | 0,22 | 0,909 | tidak | 0,74 | 0,011 |
+  | Tren patah | tanpa | −5,40 | −5,69 | – | – | 0,933 | – | – | – |
+  | Tren patah | **(a) utama** | −2,30 | −1,28 | **−2,41** | 1,05 | **1,029** | **tidak** | 0,020 | 0,003 |
+  | Tren patah | (b) tanpa Korea/Taiwan | −7,31 | −4,19 | −3,64 | 0,50 | 0,949 | ya | 0,021 | <0,001 |
+  | Tren patah | (c) q terakhir | −4,95 | −4,10 | +0,15 | −0,03 | 0,986 | tidak | 0,46 | 0,025 |
+
+  - **Aturan keputusan: tidak terpenuhi, baseline tidak diubah.** Besaran kontribusi q di varian (a) melewati ¼ galat di ketiga
+    de-tren, tetapi sistem tren patah eksplosif (1,029), jadi dihitung tidak lolos. Varian (b) memenuhi semua syarat di 3/3, tetapi
+    menurut desain hanya kepekaan, bukan jalan kedua.
+  - **Hasil bergantung urutan.** Dengan q terakhir (c), kontribusinya di bawah ¼ di 3/3 dan berbalik tanda di Hamilton dan tren
+    patah. Andaikan (a) lolos pun, kesimpulannya "lolos, bergantung urutan".
+  - **Sumber kontribusi: satu kuartal.** Sampai 2026Q1 kontribusi kumulatif q hanya −0,42 (Hamilton), −0,42 (HP), dan +1,16 (tren
+    patah). Sisanya datang di 2026Q2, terutama dari dampak kontemporer (inovasi q −3,5 s.d. −4,6 SD × koefisien dampak
+    +0,64 s.d. +0,79; 78–79% kontribusi akhir di Hamilton dan HP). Jadi q tidak menjelaskan jalur depresiasi 2024–2025, dan
+    di 2026Q2 data kuartalan tidak bisa membedakan "saham → rupiah" dari guncangan bersama atau "rupiah → saham".
+  - **Penyebut berubah.** Memasukkan q menggeser jalur deterministik, sehingga galat REER sendiri berubah (Hamilton −8,07 → −2,81, HP
+    −3,04 → −6,25). Rasio q/galat memakai galat model yang memuat q, seperti kanal spread. Terhadap galat baseline
+    rasionya 0,41, 1,25, dan 0,45; putusan tidak berubah.
+  - **Tanda a priori (a).** REER naik di dampak: 3/3 (Hamilton +0,74, pita 90% [0,15; 0,91]). Absorpsi naik di salah satu horizon
+    2–4: 3/3, tetapi kecil. **PDB: tidak terpenuhi di Hamilton** (h4 −0,15 [−0,24; −0,00], h8 −0,35 [−0,39; −0,07]) dan
+    mendekati nol di HP dan tren patah. Respons REER di h2–h4 positif di Hamilton dan tren patah, negatif di HP.
+  - **Cek validitas (5): terpenuhi untuk (a).** Inovasi q 2026Q1 −1,31, −0,90, −1,20 SD. Untuk (b) −0,60, +0,40, +0,01 SD, jadi q
+    tanpa Korea/Taiwan tidak menangkap guncangan Januari 2026 di HP dan tren patah.
+  - **Diagnostik IRATE→REER** (puncak |respons| h ≤ 8): Hamilton +0,86 → +0,76, HP −0,72 → +0,56, tren patah −0,68 → −0,63. Tidak ada
+    pembalikan ke arah negatif seperti di kanal spread.
+  - **Episode** (HD penuh, kontribusi q/galat): 2008Q4 berlawanan tanda antar-de-tren (Hamilton +5,29/−5,57, HP −5,39/−9,44). HD penuh
+    tren patah tidak bisa dipakai (galat 2026Q1 +86) karena sistemnya eksplosif.
+  - **Pita bootstrap Hamilton condong ke bawah**: titik estimasi q→REER di h5 (+1,85) sedikit di atas persentil 95 (+1,84), gejala
+    bias sampel kecil saat akar mendekati satu (0,973).
+  - **Tafsiran (inferensi).** Saham relatif dan REER jatuh bersamaan di 2026Q2, tetapi restriksi nol kuartalan tidak mengidentifikasi
+    arahnya. Untuk skenario MSCI (Fase 4), koefisien q→REER ini tidak boleh dipakai sebagai efek kausal. Jalan berikutnya adalah
+    instrumen eksternal (AR EIDO di tanggal MSCI, metode #2), yang perlu desain a priori baru.
+  - **Tafsiran aturan yang ditetapkan di kode sebelum hasil:** "(c) memberi kontribusi < ¼" dinilai seperti (a), yaitu (c) harus
+    lolos di ketiga de-tren (`equity_verdict`).
+
+**Instrumen EIDO bagi kanal ekuitas: desain a priori (2026-12-23; disetujui pengguna tanpa perubahan sebelum estimasi).**
+- **Pertanyaan.** Di 2026Q2 saham relatif (q) dan REER jatuh bersamaan, dan hasil kanal ekuitas bergantung urutan. Berapa dampak
+  guncangan saham Indonesia ke rupiah, λ (persen rupiah per 1 persen saham), bila guncangannya diambil hanya dari pengumuman MSCI?
+  Urutan (a) menyiratkan λ = 0,090 (Hamilton), 0,110 (HP), 0,129 (tren patah); urutan (c) memaksakan λ = 0.
+- **Proxy-SVAR kuartalan ditolak sebelum dicoba** (hitungan tahap pertama saja: `output/2026-12-23/kelayakan_instrumen_eido.py`).
+  - Instrumennya hanya bernilai di tiga kuartal dalam sampel: 2025Q4 −1,7, 2026Q1 −10,9, 2026Q2 −6,8. Peristiwa terbesar (16/10,
+    −14,9) jatuh di 2026Q4, di luar sampel.
+  - F tahap pertama terlihat memadai (14–17), tetapi tanpa 2026Q2 menjadi **1,4–2,8**. Bobot 64–78% ada di 2026Q2, kuartal yang
+    justru mau dijelaskan. Instrumen itu menandai kuartalnya, bukan peristiwanya, dan tiga kuartal tidak bisa merata-ratakan
+    guncangan lain. F yang tinggi di sini menyesatkan.
+  - Tinjau ulang setelah data 2026Q4 terbit dan setelah keputusan final MSCI (≤30/6/2027, F005).
+- **Desain pengganti: λ dari data harian, lalu dibawa ke SVAR.**
+
+**Tahap 1, harian: λ.**
+- **Peristiwa utama (5):** 28/1, 21/4, 13/5, 24/6, 16/10/2026 (hari 0). Dikeluarkan: 27/10/2025 (tanggalnya dipilih dari reaksi pasar,
+  jadi endogen; hanya kepekaan) dan 12/11/2026 (bersamaan dengan pengunduran diri Wapres).
+- **Instrumen z** = AR EIDO hari 0 (model pasar EEM), nol di hari lain. EIDO dipilih karena tidak terkena batas auto rejection
+  BEI. EIDO berdenominasi dolar, jadi memuat rupiah secara mekanis; bias ke λ di hari 0 hanya ±0,003.
+- **Variabel:** saham = AR IHSG (Dimson EEM, rupiah); hasil = AR rupiah (Dimson FX Asia, JISDOR). λ_H = Σ z·R̄_H / Σ z·Ī_H, dengan
+  R̄_H dan Ī_H = rata-rata AR kumulatif hari 0..H. Rata-rata jalur dipakai karena SVAR memakai rata-rata kuartal.
+- **Horizon utama H = 5**, dipilih dari daya uji, bukan dari hasil: horizon terpanjang dengan efek minimum terdeteksi (daya 80%, satu
+  sisi 5%) di bawah λ terkecil urutan (a), 0,090. Dilaporkan juga H = 0, 1, 10; H = 20 deskriptif saja (jendela April–Mei
+  bertumpuk; jendela Oktober melintasi patahan IHSG 2/11 dan peristiwa 12/11).
+
+  | H | 0 | 1 | **5** | 10 | 20 |
+  |---|---|---|---|---|---|
+  | SE λ di bawah H0 (plasebo) | 0,021 | 0,022 | **0,031** | 0,037 | 0,045 |
+  | Efek minimum terdeteksi | 0,053 | 0,054 | **0,078** | 0,093 | 0,111 |
+
+- **Inferensi: randomisasi, bukan HAC.** Selang 90% dari inversi uji bergaya Anderson–Rubin: untuk tiap λ0, Σ z·(R̄ − λ0·Ī)
+  dibandingkan dengan 4.000 himpunan tanggal plasebo di jendela estimasi (jarak ≥ 15 hari bursa, seed tetap). Tetap sahih bila
+  instrumen lemah. Kepekaan: plasebo dari hari nonperistiwa Okt 2025–Nov 2026, ketika volatilitas bisa lebih tinggi.
+- **Identifikasi kedua:** heteroskedastisitas (Rigobon & Sack 2004), hari peristiwa vs hari kontrol. Datanya sama, jadi ini cek
+  asumsi, bukan bukti independen.
+- **Kepekaan:** *leave-one-out*; z = −1 untuk semua peristiwa; z dari IHSG; dengan 27/10/2025; model rupiah rata-rata konstan.
+- **Cek validitas:** hari −5..−1 tidak boleh menunjukkan λ yang berarti; plasebo MYR, THB, KRW, INR.
+- **Perancu yang dicatat sebelum estimasi:** RDG BI di dalam H = 5 (19–20/5 dan 20–21/10; jadwal April belum dicek), FOMC 28/10 dan outlook
+  Moody's 5/2 di dalam H = 10. λ sudah termasuk respons intervensi BI, jadi bukan dampak "tanpa kebijakan".
+
+**Tahap 2, SVAR: berapa kontribusi q bila λ mengikuti data harian.**
+- Koefisien kontemporer q di persamaan REER ditetapkan = λ. Persamaan REER lainnya OLS; residunya menjadi instrumen bagi REER di
+  persamaan q, sehingga kedua arah kontemporer diperbolehkan. Sampel 2003Q2–2026Q2, tiga de-tren.
+- λ dijalankan dari 0 sampai 0,15 (langkah 0,005). Cek kode: λ urutan (a) dan λ = 0 harus mendekati hasil (a) dan (c); bila kontribusi
+  q berbeda > 0,3 poin log, implementasi ditinjau sebelum hasil lain dibaca.
+- Keluaran: kontribusi q ke galat REER 2024Q1–2026Q2 di seluruh selang 90% λ, dan **λ\*** = λ terkecil yang memberi kontribusi ≥ ¼ galat.
+- Asumsi skala: 1 poin AR rupiah terhadap FX Asia = 1 poin REER, dan 1 poin AR IHSG = 1 poin q.
+
+**Aturan keputusan (diusulkan sebelum estimasi).**
+1. **Uji urutan (a):** selisih λ(a) − λ_5 memakai SE gabungan. Bila signifikan (satu sisi 5%) di 3/3 de-tren, koefisien (a) dinyatakan memuat
+   guncangan bersama atau arah balik.
+2. **Kanal:** *ditolak* bila batas atas selang 90% < λ\* di 3/3; *didukung* bila batas bawah ≥ λ\* di 3/3, tandanya sama, dan modulus < 1
+   di seluruh selang; selain itu *tidak konklusif*.
+3. **Kekokohan:** bila tanda λ_5 berbalik saat satu peristiwa dikeluarkan, λ ditulis "tidak kokoh" dan hanya dipakai sebagai rentang.
+4. Putusan 23/12 (tidak lolos) dan baseline **tidak berubah** apa pun hasilnya.
+5. **Pemakaian utama: skenario MSCI Fase 4.** Seluruh selang λ dibawa ke skenario, bukan titik tengahnya, dan koefisien (a) tidak dipakai.
+
+**Transparansi: desain ini tidak buta.** AR rupiah per peristiwa sudah terbit sejak 29/10. Dari tabel itu (CAR kumulatif, bukan rata-rata jalur):
+- λ ≈ 0,023 (hari 0), 0,032 ([0,+1]), 0,014 ([0,+5]), jadi hasilnya hampir pasti kecil dan lebih dekat ke (c) daripada ke (a).
+- Tanda berbalik tanpa 16/10 di hari 0 (−0,034) dan [0,+5] (−0,032), jadi aturan 3 kemungkinan besar terpicu. 28/1 dan 16/10 memegang 94%
+  bobot (N efektif 2,1), dan rupiah bergerak berlawanan arah di keduanya.
+- Interpolasi linear antara (c) dan (a) memberi λ\* ≈ 0,02 (Hamilton), 0,01 (HP), 0,03 (tren patah), lebih kecil dari atau setara dengan SE λ.
+  **Putusan kanal yang paling mungkin: tidak konklusif.** Untuk aturan 1, selisih harus ≥ 0,08–0,09, di sekitar selisih yang diperkirakan.
+- Yang belum dilihat: selang randomisasi, λ rata-rata jalur, identifikasi kedua, dan seluruh Tahap 2.
+
+**Koreksi waktu JISDOR (berlaku juga untuk event study tahap 2).** Dokumen dan `laut.event` menulis JISDOR ditetapkan pagi hari. Sejak 5/4/2021
+JISDOR adalah rata-rata transaksi sepanjang hari yang terbit sore (kini 09.00–15.00, terbit 15.15 WIB, menurut kutipan pencarian atas halaman BI;
+halamannya belum terbaca langsung). JISDOR hari 0 jadi memuat sebagian reaksi hari itu dan sisanya masuk hari +1, alasan tambahan untuk
+tidak memakai H = 0. Struktur Dimson tetap berlaku karena H.10 (siang New York) terbit sesudahnya.
+
+**Opsi yang tidak dipilih.** Restriksi tanda naratif (Antolín-Díaz & Rubio-Ramírez 2018): tanda guncangan 2026Q1 dan 2026Q2 sudah terlihat. Menunggu
+peristiwa baru (review Februari dan Mei, keputusan Juni 2027): lebih kuat, dan Tahap 1 bisa diulang tanpa mengubah aturan.
+
+**Implementasi (bila disetujui).** `laut.event.passthrough` (λ, selang, kepekaan) → `event_passthrough.csv`; `svar.equity_lambda_runs` →
+`svar_ekuitas_lambda.csv`; test: λ buatan pulih dari data simulasi, cakupan selang ±90%, dan kedua ujung Tahap 2.
+
+**Rincian mekanis, ditetapkan setelah persetujuan dan sebelum estimasi.**
+- p dua sisi = pangsa himpunan plasebo dengan |S(λ0) − rata-rata plasebo| ≥ |S amatan − rata-rata plasebo|, koreksi +1; urutan z diacak tiap
+  himpunan. Selang 90% = λ0 di kisi −1..1 (langkah 0,001) dengan p ≥ 0,10. SE λ = SD S(λ̂) plasebo / Σ z·Ī.
+- Hari plasebo di kalender IHSG; seluruh jendelanya di dalam jendela estimasi. Kumpulan plasebo 2026: 1/10/2025–30/11/2026 tanpa hari yang
+  jendelanya beririsan dengan jendela peristiwa mana pun.
+- Aturan 2 memakai λ\* dari kisi 0..0,15; bila tidak ada λ yang mencapai ¼, λ\* = tak hingga. Selang dievaluasi di batas bawah, titik, batas
+  atas, dan semua titik kisi di antaranya.
+- Tahap 2 berhenti bila cek kedua ujung melewati 0,3 poin log.
+
+**Rujukan** (metadata dicek di Crossref 23/12; isi lengkap belum dibaca): Stock & Watson 2018 (10.1111/ecoj.12593); Montiel Olea, Stock & Watson 2021
+(10.1016/j.jeconom.2020.05.014); Rigobon & Sack 2004 (10.1016/j.jmoneco.2004.02.004); Känzig 2021 (10.1257/aer.20190964); Antolín-Díaz &
+Rubio-Ramírez 2018 (10.1257/aer.20161852); Plagborg-Møller & Wolf 2021 (10.3982/ecta17813).
+
+**Hasil instrumen EIDO (2026-12-23, `laut.svar lambda`; `output/2026-12-23/event_passthrough.csv`, `svar_ekuitas_lambda*.csv`).** Desain di atas
+tidak diubah setelah melihat hasil. Cek kedua ujung Tahap 2 lolos (selisih ≤ 0,08 poin log, batas 0,3).
+- **Tahap 1: λ_5 = 0,016, selang 90% [−0,035; 0,067]** (p untuk λ = 0: 0,55). IHSG turun 10% karena MSCI berarti rupiah rata-rata melemah 0,16%
+  selama hari 0–5, dengan rentang menguat 0,35% s.d. melemah 0,67%.
+
+  | H | 0 | 1 | **5** | 10 | 20 |
+  |---|---|---|---|---|---|
+  | λ | 0,023 | 0,028 | **0,016** | 0,026 | 0,028 |
+  | Selang 90% | [−0,01; 0,06] | [−0,00; 0,06] | **[−0,04; 0,07]** | [−0,04; 0,09] | [−0,05; 0,11] |
+  | λ heteroskedastisitas | 0,022 | 0,025 | 0,006 | 0,025 | 0,036 |
+
+  - Kepekaan (z = −1, z dari IHSG, dengan 27/10/2025, rata-rata konstan, plasebo 2026): λ 0,010–0,017; semua selang memuat nol.
+  - Antisipasi hari −5..−1: rupiah p 0,70, saham p 0,11, jadi tidak ada bukti kuat.
+  - **Satu dari empat plasebo FX gagal:** THB 0,084 [0,027; 0,155], p 0,018, lebih besar daripada λ rupiah. MYR, KRW, dan INR negatif dan tidak
+    signifikan. Dari empat uji, satu p < 0,05 bisa muncul kebetulan, tetapi hasil ini menunjukkan gerak rupiah di hari MSCI tidak menonjol
+    dibanding fluktuasi FX Asia biasa.
+- **Tahap 2: kontribusi q ke galat REER 2024Q1–2026Q2.**
+
+  | De-tren | λ = −0,035 | **λ = 0,016** | λ = 0,067 | q/galat (batas bawah; titik; batas atas) | λ\* |
+  |---|---|---|---|---|---|
+  | Hamilton | +1,40 | **−0,35** | −2,38 | −0,49; 0,12; 0,85 | 0,025 |
+  | HP | −0,56 | **−1,60** | −2,81 | 0,09; 0,26; 0,46 | 0,015 |
+  | Tren patah | +0,74 | **−0,15** | −1,19 | −0,14; 0,03; 0,30 (modulus 1,003) | 0,060 |
+
+- **Aturan 1 (urutan (a)): tidak terpenuhi, 2 dari 3.** λ(a) melebihi λ_5 secara signifikan di HP (t 1,70) dan tren patah (t 2,12), tidak di
+  Hamilton (t 1,53; batas 1,645). Arahnya sama di ketiganya, tetapi urutan (a) belum bisa dinyatakan salah.
+- **Aturan 2 (kanal): tidak konklusif.** Selang λ memuat λ\* di ketiga de-tren, jadi data MSCI tidak bisa memutuskan apakah saham menjelaskan
+  ≥ ¼ galat REER.
+- **Aturan 3: tidak kokoh.** Tanpa 16/10, λ_5 = −0,023; tanpa 28/1, +0,052. λ hanya boleh dipakai sebagai rentang.
+- **Putusan 23/12 dan baseline tidak berubah.**
+- **Untuk skenario MSCI Fase 4:** pakai seluruh selang [−0,035; 0,067], bukan titik 0,016. Batas atasnya di bawah λ urutan (a) (0,090–0,129), jadi
+  koefisien (a) akan melebih-lebihkan dampak langsung. Selang ini hanya mencakup dampak langsung enam hari bursa, termasuk respons
+  BI; arus keluar bertahap tidak tercakup dan perlu asumsi sendiri.
+- **Yang bisa mengubah kesimpulan:** peristiwa baru (review Februari dan Mei, keputusan ≤30/6/2027). Aturan dan kode tidak perlu diubah.
 
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran

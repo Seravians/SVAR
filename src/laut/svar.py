@@ -32,6 +32,7 @@ TARGET = ROOT / "docs" / "target-replikasi"
 OUT = ROOT / "output" / date.today().isoformat()
 TREND_VARS = ["WRGDPSA", "COMM", "TT", "REXPORT", "RGNESA", "RGDPSA", "EXRATE"]
 COMM_PARTS = ("OIL", "NONFUEL", "COAL")   # pecahan COMM (`split_comm`): di-de-tren seperti COMM bila masuk lewat `extra`
+EQUITY_VARS = ("EQ_REL", "EQ_REL_XT")     # q = IHSG relatif terhadap sebaya (`equity_runs`): di-de-tren lewat `extra`
 SAMPLE = ("2000Q4", "2011Q3")        # sampel estimasi efektif Lampiran 4.1 (n = 44)
 TREND_SAMPLE = ("2000Q1", "2011Q3")  # de-tren linear pada seluruh data disertasi
 DUMMIES = ["D_2005Q4", "D_2008Q4"]
@@ -163,7 +164,7 @@ def prepare(levels: pd.DataFrame, wgdp: str = "volume", rate: str = "sbi",
     `dummies`: kolom yang sudah ada di `levels` (mis. D_BI7DRR, CPI_TARGET), nama `D_YYYYQq` → dummy impuls kuartal itu
     (kecuali D_2008Q4 yang bernilai 1 pada jendela `comm_dummy`), atau `S_YYYYQq` → dummy level (1 sejak kuartal itu).
     `extra`: variabel endogen tambahan dari `levels` apa adanya (tanpa de-tren), mis. RISK_VARS untuk `with_risk`,
-    kecuali COMM_PARTS yang di-de-tren seperti COMM (`split_comm`).
+    kecuali COMM_PARTS (`split_comm`) dan EQUITY_VARS (`equity_runs`) yang di-de-tren seperti variabel bertren lain.
     """
     src = levels.copy()
     if wgdp == "rupiah":
@@ -174,7 +175,7 @@ def prepare(levels: pd.DataFrame, wgdp: str = "volume", rate: str = "sbi",
         raise ValueError(f"rate tidak dikenal: {rate}")
     src["IRATE"] = src[RATES[rate]]
     lo, hi = trend_sample
-    trended = TREND_VARS + [v for v in extra if v in COMM_PARTS]
+    trended = TREND_VARS + [v for v in extra if v in COMM_PARTS + EQUITY_VARS]
     cycles = {v: detrend(src[v], trend_sample, trend, trend_gap) for v in trended}
     model_vars = CH4_VARS + list(extra)
     out = pd.DataFrame({v: cycles[v] if v in cycles else src[v].loc[lo:hi] for v in model_vars})
@@ -1159,21 +1160,24 @@ PREMIUM_RESPONSES = ["EXRATE", "RGDPSA", "RGNESA", "IRATE"]
 Q1_DUMMY = "Q1"   # kepekaan c: seri benchmark 10 th berganti tiap Januari (jatuh tempo bertambah ±1 tahun)
 
 
-def with_premium(spec: Spec, var: str = "SPREAD_ID", q1: bool = False) -> Spec:
+def with_premium(spec: Spec, var: str = "SPREAD_ID", q1: bool = False, last: bool = False) -> Spec:
     """`spec` + premi Indonesia `var` tepat sebelum EXRATE. Persamaan `var`: blok luar negeri + IRATE kontemporer, lag
     1..p semua variabel (termasuk dirinya), dummy COVID persamaan REER (+ `Q1_DUMMY` bila `q1`). `var` masuk kontemporer
     hanya di persamaan REER (UIP dengan premi, pers. 5.19) dan lag 1..p di semua persamaan domestik; persamaan luar
-    negeri tidak berubah. Tidak ada restriksi nol baru di persamaan lain."""
+    negeri tidak berubah. Tidak ada restriksi nol baru di persamaan lain.
+
+    `last` (kepekaan urutan kanal ekuitas): `var` setelah EXRATE, jadi REER kontemporer di persamaan `var` dan `var` hanya
+    masuk persamaan REER lewat lag."""
     domestic = [v for v in CH4_VARS if v not in EXTERNAL]
-    i = spec.variables.index("EXRATE")
+    i = spec.variables.index("EXRATE") + last
     variables = spec.variables[:i] + (var,) + spec.variables[i:]
     own = [(var, lag) for lag in range(1, spec.p + 1)]
-    contemp = {**{eq: spec.contemp[eq] + ([var] if eq == "EXRATE" else []) for eq in spec.variables},
-               var: EXTERNAL + ["IRATE"]}
+    contemp = {**{eq: spec.contemp[eq] + ([var] if eq == "EXRATE" and not last else []) for eq in spec.variables},
+               var: EXTERNAL + ["IRATE"] + (["EXRATE"] if last else [])}
     lags = {**{eq: spec.lags[eq] + (own if eq in domestic else []) for eq in spec.variables},
             var: [(v, lag) for v in variables for lag in range(1, spec.p + 1)]}
     dummies = {**spec.dummies, var: [d for d in spec.dummies.get("EXRATE", []) if d in COVID] + ([Q1_DUMMY] if q1 else [])}
-    return Spec(f"{spec.name} + {var}{' + Q1' if q1 else ''}", contemp, lags, dummies, spec.p, variables)
+    return Spec(f"{spec.name} + {var}{' + Q1' if q1 else ''}{' terakhir' if last else ''}", contemp, lags, dummies, spec.p, variables)
 
 
 def drop_idle_dummies(spec: Spec, data: pd.DataFrame, sample: tuple[str, str]) -> Spec:
@@ -1201,9 +1205,11 @@ def premium_2026(levels: pd.DataFrame, var: str = "SPREAD_ID", q1: bool = False,
     return fit(d, drop_idle_dummies(with_premium(baseline_spec_2026(), var, q1), d, sample), sample)
 
 
-def _premium_row(f: SVARFit, var: str | None, hd_start: str) -> dict:
+def _premium_row(f: SVARFit, var: str | None, hd_start: str, episodes: list[str] = PREMIUM_EPISODES,
+                 sign: int = -1) -> dict:
     """Satu run `premium_runs`: kecocokan REER, indikator moneter, HD REER (penuh & basis dekat) dan bila `var` ada:
-    uji eksklusi s, IRF shock s 1 SD (h = 0, 2, 4), aturan keputusan a priori, dan kontribusi s di PREMIUM_EPISODES."""
+    uji eksklusi s, IRF shock s 1 SD (h = 0, 2, 4), aturan keputusan a priori, dan kontribusi s di `episodes`. `sign` =
+    tanda a priori respons REER/PDB/absorpsi terhadap shock positif (spread naik: −1; saham relatif naik: +1)."""
     v, i = f.variables, f.variables.index("EXRATE")
     ext = [v.index(x) for x in EXTERNAL]
     row = {"n": len(f.index), "maks_modulus": companion_max_modulus(f), "see_REER": f.equations["EXRATE"].see}
@@ -1214,8 +1220,8 @@ def _premium_row(f: SVARFit, var: str | None, hd_start: str) -> dict:
     row.update({"REER_galat": gap["EXRATE"].iloc[-1], "REER_sendiri": contrib[-1, i, i],
                 "REER_ekst": contrib[-1, i, ext].sum()})
     full_gap, full = historical_decomposition(f)
-    rows_ep = [f.index.get_loc(pd.Period(t, "Q")) for t in PREMIUM_EPISODES]
-    row.update({f"REER_galat_{t}": full_gap["EXRATE"].iloc[j] for t, j in zip(PREMIUM_EPISODES, rows_ep)})
+    rows_ep = [f.index.get_loc(pd.Period(t, "Q")) for t in episodes]
+    row.update({f"REER_galat_{t}": full_gap["EXRATE"].iloc[j] for t, j in zip(episodes, rows_ep)})
     if var is None:
         return row
     k, th = v.index(var), irf(f, PEAK_H)
@@ -1227,10 +1233,10 @@ def _premium_row(f: SVARFit, var: str | None, hd_start: str) -> dict:
         path = th[:, v.index(r), k]
         row.update({f"premi→{r}_h{h}": path[h] for h in (0, 2, 4)})
     row["IRATE→premi_h0"] = th[0, k, v.index("IRATE")]
-    row["tanda_REER_dampak"] = bool(th[0, i, k] < 0)
-    row["tanda_PDB_2_4"] = bool(th[2:5, v.index("RGDPSA"), k].min() < 0)
-    row["tanda_absorpsi_2_4"] = bool(th[2:5, v.index("RGNESA"), k].min() < 0)
-    row.update({f"REER_premi_{t}": full[j, i, k] for t, j in zip(PREMIUM_EPISODES, rows_ep)})
+    row["tanda_REER_dampak"] = bool(sign * th[0, i, k] > 0)
+    row["tanda_PDB_2_4"] = bool((sign * th[2:5, v.index("RGDPSA"), k]).max() > 0)
+    row["tanda_absorpsi_2_4"] = bool((sign * th[2:5, v.index("RGNESA"), k]).max() > 0)
+    row.update({f"REER_premi_{t}": full[j, i, k] for t, j in zip(episodes, rows_ep)})
     return row
 
 
@@ -1264,6 +1270,228 @@ def premium_report(levels: pd.DataFrame) -> pd.DataFrame:
               "p_LR_blok", "premi→EXRATE_h0", "premi→RGDPSA_h4", "IRATE→EXRATE"]].round(3).to_string(index=False))
     print(pb.round(3).to_string(index=False))
     return pr
+
+
+# ---------------------------------------------------------------- kanal premi ekuitas (Fase 3)
+
+# Desain dan aturan keputusan a priori: metode-fase3.md (2026-11-04, ditulis sebelum q dihitung). q = 100·log IHSG −
+# rata-rata 100·log sebaya (`EQ_REL`, build.py), di-de-tren seperti variabel bertren lain, urutan … IRATE → q → REER.
+# Akhir sampel tetap 2026Q2 sesuai desain (keputusan pengguna 2026-12-23), bukan BRIDGE_END; baseline pembanding
+# diestimasi ulang di sampel yang sama.
+EQUITY_END = "2026Q2"
+EQUITY_EPISODES = ["2008Q4", "2013Q2", "2013Q3", "2015Q3", "2018Q2", "2018Q3", "2018Q4", "2020Q1", "2026Q1", "2026Q2"]
+EQUITY_CHECKS = ["2026Q1", "2026Q2"]    # cek validitas (5): inovasi q 2026Q1 (pembekuan MSCI 28/1) harus negatif
+EQUITY_MAIN, EQUITY_LAST = "q utama (a)", "q terakhir (c)"
+EQUITY_RUNS = {EQUITY_MAIN: ("EQ_REL", False), "tanpa Korea/Taiwan (b)": ("EQ_REL_XT", False), EQUITY_LAST: ("EQ_REL", True)}
+
+
+def equity_data(levels: pd.DataFrame, trend: str = BASELINE_2026["trend"], end: str = EQUITY_END) -> pd.DataFrame:
+    """Data baseline 2026 + kedua ukuran q, semuanya di-de-tren dengan `trend` pada 2000Q1–`end`."""
+    return prepare(levels, trend_sample=("2000Q1", end), dummies=BASE_DUMMIES, extra=EQUITY_VARS,
+                   **{**BASELINE_2026, "trend": trend})
+
+
+def equity_2026(levels: pd.DataFrame, var: str = "EQ_REL", last: bool = False, end: str = EQUITY_END) -> SVARFit:
+    """Baseline 2026 + q (`with_premium`), sampel sama dengan `baseline_2026(levels, end)`, de-tren Hamilton."""
+    return fit(equity_data(levels, end=end), with_premium(baseline_spec_2026(), var, last=last),
+               (baseline_2026(levels, end).sample[0], end))
+
+
+def _equity_row(f: SVARFit, var: str | None, hd_start: str) -> dict:
+    """`_premium_row` dengan tanda a priori +1 (kolom `premi` → `q`), ditambah dua butir desain ekuitas: varian eksplosif
+    (modulus ≥ 1) tidak lolos, dan inovasi q di EQUITY_CHECKS dalam satuan SD."""
+    row = {k.replace("premi", "q"): x for k, x in _premium_row(f, var, hd_start, EQUITY_EPISODES, sign=1).items()}
+    if var is None:
+        return row
+    row["q_pangsa_galat"] = row["REER_q"] / row["REER_galat"]
+    row["q_lolos"] = row["q_lolos"] and row["maks_modulus"] < 1
+    if f.variables[-1] == var:
+        row["tanda_REER_dampak"] = None      # urutan (c): respons REER di dampak nol menurut konstruksi, tidak bertanda
+    z = f.equations[var].resid / f.sigma[f.variables.index(var)]
+    row.update({f"inovasi_q_{t}": z[pd.Period(t, "Q")] for t in EQUITY_CHECKS})
+    return row
+
+
+def equity_runs(levels: pd.DataFrame, trends: tuple[str, ...] = STAB_TRENDS, end: str = EQUITY_END,
+                hd_start: str = BRIDGE_HD_START) -> pd.DataFrame:
+    """Baseline 2026 tanpa vs dengan q di sampel yang sama, tiap metode de-tren: ukuran dan urutan utama (a), sebaya tanpa
+    Korea/Taiwan (b), dan q terakhir setelah REER (c)."""
+    base, sample = baseline_spec_2026(), (baseline_2026(levels, end).sample[0], end)
+    rows = []
+    for trend in trends:
+        d = equity_data(levels, trend, end)
+        for name, (var, last) in {"tanpa (sampel sama)": (None, False), **EQUITY_RUNS}.items():
+            spec = base if var is None else with_premium(base, var, last=last)
+            rows.append({"de_tren": trend, "varian": name, "awal": sample[0], "akhir": end,
+                         **_equity_row(fit(d, spec, sample), var, hd_start)})
+    return pd.DataFrame(rows)
+
+
+def equity_verdict(er: pd.DataFrame) -> str:
+    """Aturan a priori: (a) harus lolos di semua de-tren. (b) dan (c) bukan jalan kedua; bila (a) lolos tetapi (c) tidak
+    lolos di salah satu de-tren, kesimpulannya "lolos, bergantung urutan"."""
+    ok = {name: bool(er.loc[er.varian == name, "q_lolos"].astype(bool).all()) for name in (EQUITY_MAIN, EQUITY_LAST)}
+    if not ok[EQUITY_MAIN]:
+        return "tidak lolos"
+    return "lolos" if ok[EQUITY_LAST] else "lolos, bergantung urutan"
+
+
+def equity_report(levels: pd.DataFrame) -> pd.DataFrame:
+    """Tulis output/…/svar_premi_ekuitas*.csv dan cetak putusan aturan a priori."""
+    er = equity_runs(levels)
+    er.to_csv(OUT / "svar_premi_ekuitas.csv", index=False, float_format="%.6g")
+    ind = [x for x in INDICATORS if x[0] == "IRATE"]
+    ind += [("EQ_REL", r, h) for r in PREMIUM_RESPONSES for h in (0, 4, None)]
+    eb = pd.concat([indicator_bands(equity_2026(levels, *EQUITY_RUNS[k]), indicators=ind).assign(varian=k)
+                    for k in (EQUITY_MAIN, EQUITY_LAST)], ignore_index=True)
+    eb.to_csv(OUT / "svar_premi_ekuitas_indikator.csv", index=False, float_format="%.6g")
+    print(f"\nKanal premi ekuitas (IHSG relatif terhadap sebaya; sampel {er.awal[0]}–{EQUITY_END}; lolos bila q ≥ "
+          f"{PREMIUM_SHARE:g} galat REER {BRIDGE_HD_START}–{EQUITY_END}, tanda sama, modulus < 1, 3 de-tren, varian (a)): "
+          f"{equity_verdict(er).upper()}")
+    print(er[["de_tren", "varian", "n", "maks_modulus", "REER_galat", "REER_sendiri", "REER_ekst", "REER_q",
+              "q_pangsa_galat", "q_lolos", "p_F_REER", "p_LR_blok", "IRATE→EXRATE"]].round(3).to_string(index=False))
+    print(er.loc[er.varian.isin(EQUITY_RUNS),
+                 ["de_tren", "varian", "q→EXRATE_h0", "q→RGDPSA_h4", "q→RGNESA_h4", "q→IRATE_h4", "tanda_REER_dampak",
+    "tanda_PDB_2_4", "tanda_absorpsi_2_4", "inovasi_q_2026Q1", "inovasi_q_2026Q2"]]
+          .round(3).to_string(index=False))
+    print(eb.round(3).to_string(index=False))
+    return er
+
+
+# ---------------------------------------------------------------- kanal ekuitas dengan λ dari event study harian
+
+# Desain a priori metode-fase3.md (2026-12-23, disetujui sebelum estimasi): koefisien kontemporer q di persamaan REER
+# ditetapkan = λ (`laut.event.passthrough`), dan REER boleh masuk kontemporer di persamaan q (instrumen: residu REER).
+LAMBDA_GRID = np.round(np.arange(31) * 0.005, 3)
+LAMBDA_TOL = 0.3        # poin log: beda maksimum kontribusi q di kedua ujung terhadap urutan (a) dan (c)
+T_5PCT = 1.645
+
+
+def fix_passthrough(f: SVARFit, lam: float, var: str = "EQ_REL") -> SVARFit:
+    """`f` (urutan (a), `with_premium`) dengan koefisien kontemporer `var` di persamaan EXRATE ditetapkan = `lam`. Persamaan
+    EXRATE lainnya OLS; residunya menginstrumeni EXRATE kontemporer di persamaan `var`, jadi kedua shock ortogonal."""
+    d, idx, v = f.data, f.index, f.variables
+    iq, ir = v.index(var), v.index("EXRATE")
+    q, r = d[var].loc[idx].to_numpy(), d["EXRATE"].loc[idx].to_numpy()
+    regs_r = [x for x in f.spec.regressors("EXRATE") if x != (var, 0)]
+    regs_q = [*f.spec.regressors(var), ("EXRATE", 0)]
+    Xr, Xq = _design(d, regs_r, idx).to_numpy(), _design(d, regs_q, idx).to_numpy()
+    br = np.linalg.lstsq(Xr, r - lam * q, rcond=None)[0]
+    er = r - lam * q - Xr @ br
+    W = np.column_stack([Xq[:, :-1], er])
+    bq = np.linalg.solve(W.T @ Xq, W.T @ q)
+    eq_resid = q - Xq @ bq
+    A0, A, c, D, sigma, eqs = f.A0.copy(), [a.copy() for a in f.A], f.c.copy(), f.D.copy(), f.sigma.copy(), dict(f.equations)
+    for i, name, regs, beta, resid, fixed in ((ir, "EXRATE", regs_r, br, er, {(var, 0): lam}), (iq, var, regs_q, bq, eq_resid, {})):
+        coef = {**dict(zip(regs, beta)), **fixed}
+        A0[i], c[i], D[i] = np.eye(len(v))[i], 0.0, 0.0
+        for a in A:
+            a[i] = 0.0
+        for (x, lag), b in coef.items():
+            if x == "const":
+                c[i] = b
+            elif x in f.dummy_names:
+                D[i, f.dummy_names.index(x)] = b
+            elif lag == 0:
+                A0[i, v.index(x)] = -b
+            else:
+                A[lag - 1][i, v.index(x)] = b
+        s = pd.Series(coef)
+        s.index = pd.MultiIndex.from_tuples(s.index, names=["regresor", "lag"])
+        eqs[name] = Equation(name, s, s * np.nan, pd.Series(resid, idx), len(idx), len(regs), f.equations[name].mean_dep,
+                             f.equations[name].sd_dep)
+        sigma[i] = eqs[name].see
+    return SVARFit(f.spec, v, d, f.sample, eqs, A0, A, c, D, sigma, f.dummy_names)
+
+
+def _hd_q(f: SVARFit, hd_start: str = BRIDGE_HD_START) -> dict:
+    gap, contrib = historical_decomposition(f, hd_start)
+    i, k = f.variables.index("EXRATE"), f.variables.index("EQ_REL")
+    g = float(gap["EXRATE"].iloc[-1])
+    return {"maks_modulus": companion_max_modulus(f), "REER_galat": g, "REER_q": float(contrib[-1, i, k]),
+            "REER_sendiri": float(contrib[-1, i, i]), "q_pangsa_galat": float(contrib[-1, i, k]) / g}
+
+
+def equity_lambda_fits(levels: pd.DataFrame, trends: tuple[str, ...] = STAB_TRENDS, end: str = EQUITY_END) -> dict:
+    """{de-tren: (fit urutan (a), fit urutan (c))} di sampel `equity_runs`."""
+    base, sample = baseline_spec_2026(), (baseline_2026(levels, end).sample[0], end)
+    data = {t: equity_data(levels, t, end) for t in trends}
+    return {t: tuple(fit(d, with_premium(base, "EQ_REL", last=last), sample) for last in (False, True)) for t, d in data.items()}
+
+
+def equity_lambda_check(fits: dict) -> pd.DataFrame:
+    """Kedua ujung: λ = OLS urutan (a) dan λ = 0 harus mereproduksi kontribusi q di (a) dan (c) dalam LAMBDA_TOL."""
+    rows = []
+    for t, (a, c) in fits.items():
+        ols = a.equations["EXRATE"].coef[("EQ_REL", 0)]
+        for name, ref, lam in (("(a)", a, ols), ("(c)", c, 0.0)):
+            rows.append({"de_tren": t, "ujung": name, "lambda": lam, "acuan": _hd_q(ref)["REER_q"],
+                         "lambda_tetap": _hd_q(fix_passthrough(a, lam))["REER_q"]})
+    return pd.DataFrame(rows).assign(ok=lambda x: (x.acuan - x.lambda_tetap).abs() <= LAMBDA_TOL)
+
+
+def equity_lambda_runs(fits: dict, lams) -> pd.DataFrame:
+    rows = []
+    for t, (a, _) in fits.items():
+        for lam in lams:
+            f = fix_passthrough(a, lam)
+            rows.append({"de_tren": t, "lambda": lam, "mu": -f.A0[f.variables.index("EQ_REL"), f.variables.index("EXRATE")], **_hd_q(f)})
+    return pd.DataFrame(rows)
+
+
+def lambda_star(runs: pd.DataFrame) -> dict[str, float]:
+    """λ terkecil di LAMBDA_GRID dengan kontribusi q ≥ ¼ galat (tanda sama); tak hingga bila tidak ada."""
+    r = runs[runs["lambda"].isin(LAMBDA_GRID) & (runs.q_pangsa_galat >= PREMIUM_SHARE)]
+    return {t: float(r.loc[r.de_tren == t, "lambda"].min()) if (r.de_tren == t).any() else np.inf for t in runs.de_tren.unique()}
+
+
+def lambda_verdict(lo: float, hi: float, star: dict[str, float], runs: pd.DataFrame) -> str:
+    """Aturan 2 desain: ditolak bila hi < λ* di semua de-tren; didukung bila lo ≥ λ* di semua de-tren, pangsa positif dan
+    modulus < 1 di seluruh selang; selain itu tidak konklusif."""
+    if all(hi < s for s in star.values()):
+        return "ditolak"
+    inside = runs[(runs["lambda"] >= lo) & (runs["lambda"] <= hi)]
+    if all(lo >= s for s in star.values()) and (inside.q_pangsa_galat > 0).all() and (inside.maks_modulus < 1).all():
+        return "didukung"
+    return "tidak konklusif"
+
+
+def ordering_test(fits: dict, lam: float, se: float) -> pd.DataFrame:
+    """Aturan 1: λ(a) − λ harian dengan SE gabungan (kedua sumber dianggap independen), satu sisi 5%."""
+    rows = []
+    for t, (a, _) in fits.items():
+        e = a.equations["EXRATE"]
+        la, sa = e.coef[("EQ_REL", 0)], e.se[("EQ_REL", 0)]
+        tstat = (la - lam) / np.hypot(sa, se)
+        rows.append({"de_tren": t, "lambda_a": la, "se_a": sa, "selisih": la - lam, "t": tstat, "signifikan": tstat > T_5PCT})
+    return pd.DataFrame(rows)
+
+
+def equity_lambda_report(levels: pd.DataFrame) -> pd.DataFrame:
+    """Tahap 1 (`laut.event`) → Tahap 2 → tiga aturan a priori. Tulis event_passthrough.csv dan svar_ekuitas_lambda.csv."""
+    from laut import event
+    fits = equity_lambda_fits(levels)
+    chk = equity_lambda_check(fits)
+    print("Cek kedua ujung (kontribusi q, poin log):\n" + chk.round(3).to_string(index=False))
+    if not chk.ok.all():
+        raise RuntimeError(f"cek ujung melewati {LAMBDA_TOL} poin log; tinjau implementasi sebelum membaca hasil lain")
+    tab = event.passthrough_main()
+    m = tab[(tab.kelompok == "utama") & (tab.H == event.PASS_H)].iloc[0]
+    lo, hi = m.lo90, m.hi90
+    runs = equity_lambda_runs(fits, sorted({*LAMBDA_GRID, lo, m["lambda"], hi}))
+    runs["di_selang"] = (runs["lambda"] >= lo) & (runs["lambda"] <= hi)
+    runs.to_csv(OUT / "svar_ekuitas_lambda.csv", index=False, float_format="%.6g")
+    star, order = lambda_star(runs), ordering_test(fits, m["lambda"], m.se)
+    order.to_csv(OUT / "svar_ekuitas_lambda_aturan1.csv", index=False, float_format="%.6g")
+    loo = tab[tab.kelompok == "leave-one-out"]
+    print(f"\nλ utama (H = {event.PASS_H}) = {m['lambda']:.3f}, selang 90% [{lo:.3f}; {hi:.3f}]")
+    print("Kontribusi q ke galat REER di selang itu:")
+    print(runs[runs["lambda"].isin([lo, m["lambda"], hi])].round(3).to_string(index=False))
+    print(f"Aturan 1, urutan (a) vs harian: signifikan di {order.signifikan.sum()}/{len(order)} de-tren (syarat: semua)\n"
+          + order.round(3).to_string(index=False))
+    print(f"Aturan 2, λ* = {star}: {lambda_verdict(lo, hi, star, runs).upper()}")
+    print(f"Aturan 3, leave-one-out: {'TIDAK KOKOH (tanda berbalik)' if (np.sign(loo['lambda']) != np.sign(m['lambda'])).any() else 'kokoh'}")
+    return runs
 
 
 # ---------------------------------------------------------------- gambar
@@ -1417,6 +1645,7 @@ def main_ekstensi() -> None:
               "energi_lolos", "OIL→TT", "OIL→EXRATE", "p_F_OIL@TT", "IRATE→EXRATE"]].round(3).to_string(index=False))
     print(eb.round(3).to_string(index=False))
     premium_report(levels)
+    equity_report(levels)
     st_eq, st_sys, st_cusum = stability_tests(levels)
     st_eq.to_csv(OUT / "svar_stabilitas.csv", index=False, float_format="%.6g")
     st_sys.to_csv(OUT / "svar_stabilitas_sistem.csv", index=False, float_format="%.6g")
@@ -1428,7 +1657,10 @@ def main_ekstensi() -> None:
                                                                           values="cusum_p").round(3).to_string())
 
 BAGIAN = {"replikasi": main_replikasi, "ekstensi": main_ekstensi,
-          "premi": lambda: premium_report(load_levels())}   # premi = hanya kanal premi Indonesia (sudah termasuk ekstensi)
+          # hanya satu kanal (keduanya sudah termasuk ekstensi): premi Indonesia (spread SUN−UST) dan premi ekuitas (q)
+          "premi": lambda: premium_report(load_levels()), "ekuitas": lambda: equity_report(load_levels()),
+          # λ harian (instrumen EIDO, `laut.event.passthrough`) dibawa ke SVAR; tidak termasuk ekstensi
+          "lambda": lambda: equity_lambda_report(load_levels())}
 
 
 def main(bagian: list[str] | None = None) -> None:

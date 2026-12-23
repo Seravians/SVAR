@@ -130,3 +130,44 @@ def test_rupiah_dimson_recovers_betas_and_injected_depreciation():
         assert tab.loc[("RUPIAH", model, "2026-10-15", "[+0,+0]"), "CAR"] < 0
     plc = tab.loc[("MYR", "plasebo, Dimson FX Asia", "2026-10-15", "[+0,+0]")]
     assert abs(plc["t_BW"]) < 3.5
+
+
+def _pass_sim(rng, lam, z, sets, n_days=240, noise=0.6):
+    """Jalur plasebo dan peristiwa: saham = 0,8z + derau, rupiah = λ·saham + derau."""
+    i_pl, i = rng.normal(0, 1.5, n_days), 0.8 * z + rng.normal(0, 1.5, len(z))
+    return lam * i + rng.normal(0, noise, len(z)), i, lam * i_pl + rng.normal(0, noise, n_days), i_pl
+
+
+def test_wald_ar_recovers_lambda_and_covers_at_nominal_rate():
+    rng, z = np.random.default_rng(0), np.array([-10.9, -0.1, -2.9, -3.8, -14.9])
+    sets = event.placebo_sets(np.arange(240), 5, rng, n=500)
+    grid, est, hit = np.round(np.arange(-300, 501, 5) / 1000, 3), [], []
+    for _ in range(400):
+        r, i, r_pl, i_pl = _pass_sim(rng, 0.10, z, sets)
+        o = event.wald_ar(r, i, z, r_pl, i_pl, sets, grid)
+        est.append(o["lambda"])
+        hit.append(o["lo90"] <= 0.10 <= o["hi90"])
+    assert abs(np.mean(est) - 0.10) < 0.01 and 0.85 < np.mean(hit) < 0.95
+    assert np.isclose(o["n_efektif"], (z @ z) ** 2 / (z ** 4).sum())
+
+
+def test_placebo_sets_respect_spacing_and_seed():
+    pos = np.r_[np.arange(0, 100), np.arange(130, 240)]
+    a, b = (event.placebo_sets(pos, 5, np.random.default_rng(1), n=300) for _ in range(2))
+    assert np.array_equal(a, b) and a.shape == (300, 5)
+    assert np.diff(np.sort(pos[a], axis=1), axis=1).min() >= event.PASS_GAP
+
+
+def test_mean_path_averages_cumulative_returns_and_flags_short_windows():
+    ar = pd.Series([1.0, 2.0, 3.0, 4.0], index=pd.bdate_range("2026-01-05", periods=4))
+    assert event.mean_path(ar, ar.index[[1]], 0, 2)[0] == np.mean([2, 5, 9])
+    assert event.mean_path(ar, ar.index[[2]], -2, -1)[0] == np.mean([1, 3])
+    assert np.isnan(event.mean_path(ar, ar.index[[3]], 0, 1)[0])
+
+
+def test_pool_days_stay_inside_window_and_away_from_events():
+    idx = pd.bdate_range("2024-09-01", "2026-12-18")
+    est = idx[event.pool_days(idx, 5)]
+    assert est[0] >= pd.Timestamp(event.ESTIMATION[0]) and est[-1] + pd.offsets.BDay(5) <= pd.Timestamp(event.ESTIMATION[1])
+    pos = event.pool_days(idx, 5, "2026")
+    assert all(np.abs(pos - event.event_day(idx, e)).min() > 5 for e in event.EVENTS)

@@ -9,7 +9,7 @@ perkiraan pola rilis biasa, belum dicek ke kalender resmi.*
 | 0 Fondasi | Spesifikasi disertasi, struktur repo, `.venv` | ✅ selesai 19–21 Okt | — | — |
 | 1 Pipeline data | 10 seri Bab 4 s.d. 2026Q2, input Bab 5, arsip harian (pasar, DJPPR, GDELT, hotspot FIRMS) | ✅ selesai; arsip harian terus berjalan. Hotspot FIRMS 2000-11 s.d. kemarin ditambahkan 22 Okt | — | — |
 | 2 Replikasi Bab 4 | `svar.py` vs Lampiran 4.1, dua varian PDB dunia, suite identifikasi | ✅ selesai 23 Okt: varian rupiah 91% koefisien dalam 2 SE (toleransi ≥85%), IRF + pita bootstrap, 5 identifikasi, dummy COMM terpecahkan, sampel 2026 dengan baseline Hamilton + `IRATE_ADJ`. Sisa: uji vintage absorpsi (menunggu data BPS, G) | — | akhir Okt 2026 |
-| 3 Ekstensi krisis | Sampel s.d. 2026, uji break, blok keuangan/fiskal/lingkungan, event study MSCI | ▶ **berjalan.** Jembatan ✅ (23 Okt): baseline `baseline_2026()` = PDB dunia volume + filter Hamilton + `IRATE_ADJ`, sampel 2003Q2–2026Q2. Uji break ✅ (24 Okt): tidak ada patahan kebijakan 2005Q3/2016Q3/2026Q1; rezim inflasi ±2015. Gap COVID ✅ (25 Okt): gema Hamilton hilang, baseline kini dengan `trend_gap` 2020Q1–Q4. Persamaan inflasi ✅ (26 Okt): pergeseran level 2015Q4 (tanggal QLR) masuk baseline; sasaran BI hanya menjelaskan sebagian. Premi risiko global ✅ (27 Okt): VIX tidak menjelaskan depresiasi riil 2024–26; baseline tetap. Kanal energi ✅ (28 Okt): baseline tetap. Event study MSCI tahap 1 ✅ (28 Okt), tahap 2 rupiah ✅ (29 Okt). Kanal premi Indonesia (spread SUN−UST) ✅ (2 Nov): aturan a priori gagal, baseline tetap. Langkah berikut: premi ekuitas/arus portofolio (blok keuangan), penanda patahan IHSG 2/11; event study paralel. Data blok lingkungan siap | replikasi cocok ✅ (23 Okt) | Nov–Des 2026 |
+| 3 Ekstensi krisis | Sampel s.d. 2026, uji break, blok keuangan/fiskal/lingkungan, event study MSCI | ▶ **berjalan.** Jembatan ✅ (23 Okt): baseline `baseline_2026()` = PDB dunia volume + filter Hamilton + `IRATE_ADJ`, sampel 2003Q2–2026Q2. Uji break ✅ (24 Okt): tidak ada patahan kebijakan 2005Q3/2016Q3/2026Q1; rezim inflasi ±2015. Gap COVID ✅ (25 Okt): gema Hamilton hilang, baseline kini dengan `trend_gap` 2020Q1–Q4. Persamaan inflasi ✅ (26 Okt): pergeseran level 2015Q4 (tanggal QLR) masuk baseline; sasaran BI hanya menjelaskan sebagian. Premi risiko global ✅ (27 Okt): VIX tidak menjelaskan depresiasi riil 2024–26; baseline tetap. Kanal energi ✅ (28 Okt): baseline tetap. Event study MSCI tahap 1 ✅ (28 Okt), tahap 2 rupiah ✅ (29 Okt). Kanal premi Indonesia (spread SUN−UST) ✅ (2 Nov): aturan a priori gagal, baseline tetap. Kanal premi ekuitas ✅ (23 Des): aturan a priori gagal, baseline tetap. Langkah berikut: instrumen eksternal/arus portofolio (blok keuangan) atau blok fiskal. Data blok lingkungan siap | replikasi cocok ✅ (23 Okt) | Nov–Des 2026 |
 | 4 Skenario | MSCI Standalone, BI Rate +50 bp, depresiasi, karhutla + pita ketidakpastian | menunggu Fase 3 | baseline 2026 + blok krisis | Jan–Feb 2027 |
 | 5 Aplikasi | Dashboard IRF, skenario, indikator ledger | menunggu Fase 4 (dashboard indikator bisa lebih awal) | arsip harian; hasil Fase 4 | Mar 2027 |
 | 6 Paper | Draf LaTeX (EN), penulis tunggal | menunggu Fase 3–4 | hasil Fase 3–4; keputusan MSCI | draf lengkap ±**30 Jun 2027** (kecuali bagian keputusan); **kirim ≥ Agu 2027** |
@@ -197,14 +197,21 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
         membalik IRATE→REER serta membuat sistem eksplosif (modulus 1,015)
   - [ ] (Usulan, perlu desain a priori baru) premi yang lebih bersih dari sikap BI, mis. spread 10 th − 1 th atau residu
         terhadap ekspektasi BI-rate; premi ekuitas (AR EIDO) sebagai instrumen (metode #2)
-- [ ] **Kanal premi ekuitas** (keputusan pengguna 2/11): q = 100·log IHSG − rata-rata 100·log (KOSPI, TAIEX, KLCI,
+- [x] **Kanal premi ekuitas** (keputusan pengguna 2/11): q = 100·log IHSG − rata-rata 100·log (KOSPI, TAIEX, KLCI,
       Sensex), mata uang lokal, kuartalan, urutan … IRATE → q → REER, sampel 2003Q2–2026Q2
       (akhir 2026Q2 ditegaskan pengguna 2026-12-23, walau `BRIDGE_END` = 2026Q3).
   - [x] Desain a priori ditulis (`metode-fase3.md`, blok 2026-11-04): aturan keputusan ≥ ¼ galat HD REER 2024Q1–2026Q2
         di 3 de-tren, varian eksplosif = tidak lolos, kepekaan tanpa KOSPI/TAIEX dan urutan q terakhir
   - [x] Data: fetcher bulanan Yahoo (`interval=1mo`) + cek terhadap arsip harian; kolom `EQ_REL` di `ch4_levels`.
         Selesai 2026-11-09 (`laut.equity`; `EQ_REL`, `EQ_REL_XT` 2000Q1–2026Q3; cek 61 bulan, selisih 0)
-  - [ ] Estimasi `svar.equity_runs` sesuai desain; laporkan semua varian
+  - [x] Estimasi `svar.equity_runs` sesuai desain; laporkan semua varian. Selesai 2026-12-23: **aturan a priori gagal** (≥ ¼ galat
+        di 3 de-tren, tetapi tren patah eksplosif, modulus 1,029) dan **bergantung urutan** (q terakhir: < ¼ di 3/3).
+        Kontribusi q hampir seluruhnya dari 2026Q2. Baseline tetap
+  - [x] AR EIDO di tanggal MSCI sebagai instrumen (metode #2). Desain disetujui dan diestimasi 2026-12-23 (`laut.svar lambda`):
+        λ saham → rupiah 0,016 [−0,035; 0,067], **kanal tidak konklusif**, tidak kokoh terhadap 16/10. Baseline tetap; selang λ
+        dipakai untuk skenario MSCI Fase 4
+  - [ ] Ulangi `laut.svar lambda` dengan peristiwa MSCI 2027 (review Februari dan Mei, keputusan ≤30/6), aturan tidak diubah
+  - [ ] Koreksi keterangan waktu JISDOR di `laut.event` dan `metode-fase3.md` tahap 2 (terbit sore sejak 5/4/2021, bukan pagi)
   - [ ] 2003Q2–2007Q1 (sebelum seri DJPPR mulai): belum ada sumber; CDS 5 th tanpa riwayat gratis
 - [x] Kanal energi: COMM dipecah minyak/non-BBM (+ batu bara). Selesai 2026-10-28 (`svar.split_comm`, `energy_runs`):
       aturan a priori gagal, baseline tetap; minyak naik → apresiasi riil

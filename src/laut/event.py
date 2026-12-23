@@ -16,6 +16,9 @@ keranjang FX Asia FRED H.10 (KRW, MYR, THB, INR, SGD, TWD; rata-rata sederhana �
 Jakarta, H.10 siang New York, jadi strukturnya Dimson seperti IHSG. Plasebo: MYR/THB/KRW/INR terhadap keranjang tanpa
 dirinya sendiri.
 
+Tahap 3 (`passthrough`; desain a priori 2026-12-23): λ = respons rupiah per 1% AR IHSG, instrumen AR EIDO di hari
+pengumuman, inferensi randomisasi. `... -m laut.event passthrough` memakai arsip tanpa mengunduh.
+
 Pemakaian: PYTHONPATH=src .venv/bin/python -m laut.event
   → data/raw/markets/yahoo_adj_<aset>.csv (date,close,adjclose), fred_<id>.csv (date,value),
     output/YYYY-MM-DD/event_*.csv. JISDOR dibaca dari bi_jisdor.csv (`laut.markets`, riwayat: `jisdor-history`).
@@ -280,6 +283,119 @@ def ytd_share(ret: dict[str, pd.Series], asset: str = "EIDO", model: str = "pasa
             "patahan": crossed_breaks(ar.index, 0, len(ar) - 1, BREAKS.get(asset, {}))}
 
 
+# ---------------------------------------------------------------- tahap 3: λ saham → rupiah
+
+# Desain a priori metode-fase3.md (2026-12-23, disetujui sebelum estimasi). 27/10/2025 (tanggal dipilih dari reaksi pasar)
+# hanya kepekaan; 12/11/2026 (Wapres mundur) dikeluarkan.
+PASS_EVENTS = ["2026-01-27", "2026-04-20", "2026-05-12", "2026-06-23", "2026-10-15"]
+PASS_EXTRA = "2025-10-24"
+PASS_H, PASS_HORIZONS = 5, (0, 1, 5, 10, 20)
+PASS_GAP, PASS_DRAWS, PASS_SEED, PASS_LEVEL = 15, 4000, 20261223, 0.90
+PASS_GRID = np.round(np.arange(-1000, 1001) / 1000, 3)
+PASS_POOL_2026 = ("2025-10-01", "2026-11-30")
+
+
+def mean_path(ar: pd.Series, days: pd.DatetimeIndex, lo: int, hi: int) -> np.ndarray:
+    """Rata-rata AR kumulatif hari lo..hi (relatif terhadap hari 0 di `days`) di kalender `ar`; NaN bila jendela keluar data."""
+    pos, x = ar.index.searchsorted(days, side="left"), ar.to_numpy()
+    return np.array([np.cumsum(x[p + lo:p + hi + 1]).mean() if p + lo >= 0 and p + hi < len(x) else np.nan for p in pos])
+
+
+def placebo_sets(pos: np.ndarray, k: int, rng: np.random.Generator, n: int = PASS_DRAWS, gap: int = PASS_GAP) -> np.ndarray:
+    """(n, k) indeks ke `pos` (posisi hari bursa yang boleh dipakai), jarak antarhari ≥ `gap` hari bursa; urutan acak."""
+    out, got = [], 0
+    while got < n:
+        draw = rng.integers(len(pos), size=(20000, k))
+        ok = np.diff(np.sort(pos[draw], axis=1), axis=1).min(axis=1) >= gap if k > 1 else np.ones(len(draw), bool)
+        out.append(draw[ok])
+        got += int(ok.sum())
+    return np.concatenate(out)[:n]
+
+
+def wald_ar(r: np.ndarray, i: np.ndarray, z: np.ndarray, r_pl: np.ndarray, i_pl: np.ndarray, sets: np.ndarray,
+            grid: np.ndarray = PASS_GRID) -> dict:
+    """λ = Σzr/Σzi dengan selang dari inversi uji Anderson–Rubin randomisasi: S(λ0) = Σz(r − λ0·i) dibandingkan dengan
+    S di himpunan hari plasebo `sets` (sahih walau instrumen lemah)."""
+    sr, si = r_pl[sets] @ z, i_pl[sets] @ z
+    num, den = float(z @ r), float(z @ i)
+    lam = num / den
+
+    def p_value(l0):
+        s = sr - np.multiply.outer(np.atleast_1d(l0), si)
+        m = s.mean(axis=1, keepdims=True)
+        obs = np.abs(num - np.atleast_1d(l0) * den - m[:, 0])[:, None]
+        return ((np.abs(s - m) >= obs - 1e-12).sum(axis=1) + 1) / (len(sets) + 1)
+    ok = grid[p_value(grid) >= 1 - PASS_LEVEL]
+    lo, hi = (float(ok.min()), float(ok.max())) if len(ok) else (np.nan, np.nan)
+    return {"lambda": lam, "se": float((sr - lam * si).std() / abs(den)), "lo90": lo, "hi90": hi, "p_nol": float(p_value(0.0)[0]),
+            "selang_utuh": bool(len(ok) and len(ok) == round((hi - lo) / 0.001) + 1), "n_efektif": float((z @ z) ** 2 / (z ** 4).sum())}
+
+
+def abnormal_series(ret: dict[str, pd.Series], asset: str, model: str) -> pd.Series:
+    df, factors = frame(ret, asset), MODELS[asset][model]
+    return abnormal(df, asset, factors, market_model(df, asset, factors)[0])
+
+
+def pool_days(index: pd.DatetimeIndex, horizon: int, pool: str = "estimasi") -> np.ndarray:
+    """Posisi hari plasebo di kalender IHSG. `estimasi`: jendela −5..horizon seluruhnya di ESTIMATION. `2026`: PASS_POOL_2026
+    tanpa hari yang jendela 0..horizon-nya beririsan dengan jendela peristiwa mana pun di EVENTS."""
+    lo, hi = ESTIMATION if pool == "estimasi" else PASS_POOL_2026
+    pos = np.arange(index.searchsorted(pd.Timestamp(lo)) + 5, index.searchsorted(pd.Timestamp(hi), side="right") - horizon)
+    if pool != "estimasi":
+        ev = np.array([event_day(index, e) for e in EVENTS])
+        pos = pos[(np.abs(pos[:, None] - ev) > horizon).all(axis=1)]
+    return pos
+
+
+def passthrough(ret: dict[str, pd.Series], events: list[str] = PASS_EVENTS, horizon: int = PASS_H, z_from: str = "EIDO",
+                fx: str = "RUPIAH", fx_model: str = "Dimson FX Asia", pool: str = "estimasi", pre: str | None = None) -> dict:
+    """Satu varian λ. `z_from`: `EIDO` (utama), `IHSG`, atau `tanda` (−1). `pre` = `rupiah`/`saham`: pembilang diganti jalur
+    hari −5..−1 aset itu (cek antisipasi; penyebut tetap Σz·Ī utama, jadi hanya p_nol yang bermakna)."""
+    ihsg, hasil = abnormal_series(ret, "IHSG", "Dimson EEM"), abnormal_series(ret, fx, fx_model)
+    eido = abnormal_series(ret, "EIDO", "pasar EEM")
+    days = ihsg.index[[event_day(ihsg.index, e) for e in events]]
+    z = {"EIDO": lambda: np.array([eido.iloc[event_day(eido.index, e)] for e in events]),
+         "IHSG": lambda: ihsg.loc[days].to_numpy(), "tanda": lambda: -np.ones(len(events))}[z_from]()
+    pos = pool_days(ihsg.index, horizon, pool)
+    pl = ihsg.index[pos]
+    y, (lo, hi) = (ihsg if pre == "saham" else hasil), ((-5, -1) if pre else (0, horizon))
+    r, i, r_pl, i_pl = mean_path(y, days, lo, hi), mean_path(ihsg, days, 0, horizon), mean_path(y, pl, lo, hi), \
+        mean_path(ihsg, pl, 0, horizon)
+    if any(np.isnan(x).any() for x in (r, i, r_pl, i_pl)):
+        raise ValueError(f"jendela keluar data: H = {horizon}, {fx}, kumpulan {pool}")
+    sets = placebo_sets(pos, len(events), np.random.default_rng(PASS_SEED))
+    out = {"H": horizon, "n": len(events), **wald_ar(r, i, z, r_pl, i_pl, sets)}
+    # identifikasi kedua (Rigobon & Sack 2004): selisih momen kedua hari peristiwa − hari kontrol
+    out["lambda_het"] = float(((r * i).mean() - (r_pl * i_pl).mean()) / ((i * i).mean() - (i_pl * i_pl).mean()))
+    if pre:
+        out.update({"lo90": np.nan, "hi90": np.nan, "lambda_het": np.nan})
+    return out
+
+
+def passthrough_table(ret: dict[str, pd.Series]) -> pd.DataFrame:
+    """Semua varian terdaftar: horizon, leave-one-out, z alternatif, 27/10/2025, model rupiah, kumpulan plasebo 2026, cek
+    antisipasi, dan mata uang plasebo."""
+    runs = [("utama", f"H = {h}", dict(horizon=h)) for h in PASS_HORIZONS]
+    runs += [("leave-one-out", f"tanpa {e}", dict(events=[x for x in PASS_EVENTS if x != e])) for e in PASS_EVENTS]
+    runs += [("kepekaan", "z = −1", dict(z_from="tanda")), ("kepekaan", "z dari IHSG", dict(z_from="IHSG")),
+             ("kepekaan", "dengan 27/10/2025", dict(events=[PASS_EXTRA, *PASS_EVENTS])),
+             ("kepekaan", "rupiah rata-rata konstan", dict(fx_model="rata-rata konstan")),
+             ("kepekaan", "plasebo 2026", dict(pool="2026"))]
+    runs += [("antisipasi", f"{a} hari −5..−1", dict(pre=a)) for a in ("rupiah", "saham")]
+    runs += [("plasebo FX", c, dict(fx=c, fx_model="plasebo, Dimson FX Asia")) for c in FX_PLACEBO]
+    return pd.DataFrame([{"kelompok": g, "varian": v, **passthrough(ret, **kw)} for g, v, kw in runs])
+
+
+def passthrough_main() -> pd.DataFrame:
+    out = ROOT / "output" / date.today().isoformat()
+    out.mkdir(parents=True, exist_ok=True)
+    tab = passthrough_table(load_returns())
+    tab.to_csv(out / "event_passthrough.csv", index=False, float_format="%.6g")
+    pd.set_option("display.width", 200)
+    print("λ saham → rupiah (% rupiah per 1% AR IHSG; + = melemah bersama saham):\n" + tab.round(3).to_string(index=False))
+    return tab
+
+
 def main() -> None:
     fetch()
     out = ROOT / "output" / date.today().isoformat()
@@ -299,4 +415,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    {"passthrough": passthrough_main, "": main}[" ".join(sys.argv[1:])]()

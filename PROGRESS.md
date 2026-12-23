@@ -7,7 +7,31 @@ gap COVID 2020Q1–Q4 + `IRATE_ADJ` + pergeseran level inflasi 2015Q4, sampel 20
 2026-10-28 (baseline tetap). Event study MSCI tahap 1 selesai 2026-10-28, tahap 2 (rupiah) 2026-10-29,
 peristiwa November ditambahkan 2026-12-23. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
-Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-23 (sesi kedua): estimasi kanal premi ekuitas
+- **Lingkup:** satu tugas pengembangan atas permintaan pengguna, sesuai desain a priori 2026-11-04 (sampel 2003Q2–2026Q2, n = 93).
+- **Kode:** `svar.equity_runs`, `equity_2026`, `equity_verdict`, `equity_report`; `laut.svar ekuitas`. `with_premium` mendapat opsi
+  `last` (urutan c) dan `_premium_row` mendapat `episodes`/`sign`. Aturan putusan dan test struktur ditulis sebelum estimasi.
+- **Hasil: tidak lolos, baseline tetap.** Rincian dan tabel: `metode-fase3.md`.
+  - (a) q/galat 1,17 (Hamilton), 0,61 (HP), 1,05 (tren patah), tetapi tren patah eksplosif (modulus 1,029).
+  - (c) q terakhir: −0,06, 0,22, −0,03. Hasilnya bergantung urutan.
+  - Kontribusi q hampir seluruhnya dari 2026Q2; q tidak menjelaskan depresiasi 2024–2025.
+  - Cek validitas terpenuhi untuk (a): inovasi q 2026Q1 negatif di 3/3.
+- **Verifikasi:** test **171/171 lolos** (+4). Keluaran kanal spread identik dengan 22/12 setelah refaktor. Dua run ekuitas identik.
+- **Instrumen EIDO** (desain disetujui pengguna sebelum estimasi; `event.passthrough`, `svar.equity_lambda_runs`, `laut.svar lambda`, ±10 detik).
+  Proxy-SVAR kuartalan ditolak karena kekuatannya hanya dari 2026Q2; diganti λ harian dari lima pengumuman MSCI.
+  - λ = 0,016, selang 90% [−0,035; 0,067]. Aturan 1: 2 dari 3 de-tren (syarat 3). **Aturan 2: tidak konklusif.** Aturan 3: tidak kokoh
+    (tanpa 16/10 tandanya berbalik). Plasebo THB signifikan (p 0,018).
+  - Kegunaan: rentang λ untuk skenario MSCI Fase 4. Baseline tetap. Test **178/178 lolos** (+7).
+- **Masalah terbuka:** (1) arah kausal saham–rupiah di 2026Q2 tidak teridentifikasi dengan restriksi nol kuartalan; (2) `laut.event` dan
+  dokumen tahap 2 menulis JISDOR ditetapkan pagi, padahal terbit sore sejak 5/4/2021 (halaman BI perlu dibaca langsung).
+
+**Tugas berikutnya (24/12 →):**
+1. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
+2. **Tugas pengembangan:** blok fiskal (pipeline APBN kuartalan, r − g), bila pengguna setuju.
+3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
+4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
 
 ## 2026-12-23 (Rabu malam): mengejar workflow yang terlewat 10/11–22/12
 - **Lingkup:** pengguna meminta semua tinjauan berita dan run yang terlewat dan masih bisa dipulihkan. Tidak ada tugas pengembangan.
@@ -33,12 +57,7 @@ Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09 (estimasi belum). FIR
 - **Masalah terbuka:** (1) bunga utang versi UU APBN 2027 belum dicek; (2) sebab `nm-online` lolos
   tanpa jaringan (8/11) belum diketahui; (3) klaim inflow SBN Rp71,3 T belum terjelaskan (F406).
 
-**Tugas berikutnya (24/12 →):**
-1. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
-2. **Tugas pengembangan: estimasi kanal premi ekuitas** (`svar.equity_runs`). Sampel berakhir **2026Q2 sesuai desain** (keputusan pengguna
-   23/12); jangan memakai `BRIDGE_END` (2026Q3), dan estimasi ulang baseline di sampel yang sama.
-3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
-4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
+**Tugas berikutnya:** lihat sesi kedua 23/12 di atas (estimasi kanal premi ekuitas selesai).
 
 ## 2026-12-22 (sesi kedua): data diperbarui, sampel sampai 2026Q3, replikasi dibekukan
 - **Keputusan pengguna:** replikasi disertasi memakai data Oktober, ekstensi memakai data baru s.d. 2026Q3.

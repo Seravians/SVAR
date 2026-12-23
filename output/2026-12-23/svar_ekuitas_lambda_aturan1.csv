@@ -1,0 +1,4 @@
+de_tren,lambda_a,se_a,selisih,t,signifikan
+hamilton,0.0898014,0.0369912,0.0740996,1.53182,False
+hp,0.109673,0.0456351,0.0939711,1.70038,True
+kinked,0.128796,0.0434113,0.113094,2.11615,True

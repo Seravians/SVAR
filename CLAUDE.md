@@ -75,7 +75,7 @@ structured VAR Catão & Pagan (2011) untuk Bab 5. Rincian di `docs/kerangka-teor
   SVAR moneter, interaksi moneter–fiskal, serta (penguji) variabel kelebihan likuiditas eksplisit.
 - Ekstensi untuk krisis 2026 (rencana, `docs/metode-fase3.md`): blok keuangan berisi premi ekuitas (IHSG relatif terhadap
   bursa sebaya, `EQ_REL`) atau arus portofolio asing, untuk memulihkan variabel ke-11 D&P. Spread SUN−UST
-  10 th sudah diuji dan gagal aturan a priori; CDS/EMBI tidak punya riwayat gratis. Blok fiskal berisi bunga/penerimaan dan utang/PDB.
+  10 th dan `EQ_REL` sudah diuji dan gagal aturan a priori (baseline tetap 10 variabel); CDS/EMBI tidak punya riwayat gratis. Blok fiskal berisi bunga/penerimaan dan utang/PDB.
   Shock lingkungan berupa proksi hotspot/area terbakar. Instrumen kebijakan: **BI rate** sebagai suku bunga acuan
   sejak Juli 2005 (target SBI 1 bulan), BI-7DRR sejak Agustus 2016.
 
@@ -125,7 +125,7 @@ SVAR/
 PYTHONPATH=src .venv/bin/python -m laut.sources [nama_seri ...]   # unduh data mentah (semua jika kosong)
 PYTHONPATH=src .venv/bin/python -m laut.build                     # bangun ch4_levels.csv (data terbaru, ekstensi) + ch4_levels_replikasi.csv (vintage beku data/vintage/2026-10, replikasi; jangan diperbarui)
 PYTHONPATH=src .venv/bin/python -m laut.karhutla                  # analisis hotspot → output/YYYY-MM-DD/karhutla_*
-PYTHONPATH=src .venv/bin/python -m laut.svar                      # SVAR Bab 4: replikasi vs Lampiran 4.1, IRF+bootstrap, suite identifikasi, dummy COMM, jembatan 2026 (de-tren × suku bunga), uji stabilitas (Chow/CUSUM), gap COVID, persamaan inflasi (sasaran BI vs level 2015Q4, QLR), premi risiko global (VIX/BAA di blok luar negeri), kanal energi (COMM dipecah minyak/non-BBM/batu bara), kanal premi Indonesia (spread SUN−UST 10 th) → output/YYYY-MM-DD/svar_* (±6 menit; `laut.svar replikasi` / `ekstensi` = salah satu bagian, bisa paralel; `laut.svar premi` = hanya kanal premi, ±1 menit)
+PYTHONPATH=src .venv/bin/python -m laut.svar                      # SVAR Bab 4: replikasi vs Lampiran 4.1, IRF+bootstrap, suite identifikasi, dummy COMM, jembatan 2026 (de-tren × suku bunga), uji stabilitas (Chow/CUSUM), gap COVID, persamaan inflasi (sasaran BI vs level 2015Q4, QLR), premi risiko global (VIX/BAA di blok luar negeri), kanal energi (COMM dipecah minyak/non-BBM/batu bara), kanal premi Indonesia (spread SUN−UST 10 th), kanal premi ekuitas (`EQ_REL`, sampel s.d. 2026Q2) → output/YYYY-MM-DD/svar_* (±7 menit; `laut.svar replikasi` / `ekstensi` = salah satu bagian, bisa paralel; `laut.svar premi` / `ekuitas` = hanya satu kanal, ±1 menit; `laut.svar lambda` = λ saham → rupiah dari event study MSCI dibawa ke SVAR, ±10 detik, tidak termasuk ekstensi)
 PYTHONPATH=src .venv/bin/python -m laut.markets jisdor-history    # riwayat penuh JISDOR BI sejak 2013 (ekspor Excel) → bi_jisdor.csv
 PYTHONPATH=src .venv/bin/python -m laut.sbn_benchmark             # yield SUN benchmark harian DJPPR 2007– (5/10/15/20 th; cek harga→yield; diperbarui mingguan) → sun_benchmark_harian.csv, sun10y_bulanan.csv
 PYTHONPATH=src .venv/bin/python -m laut.equity                    # indeks saham bulanan Yahoo (IHSG, KOSPI, TAIEX, KLCI, Sensex; bulan berjalan tidak diarsip) + cek IHSG bulanan vs arsip harian → yahoo_1mo_<nama>.csv; lalu `laut.build` untuk EQ_REL (kanal premi ekuitas)
