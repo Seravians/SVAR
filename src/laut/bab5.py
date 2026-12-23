@@ -121,7 +121,8 @@ def tsls(y: pd.Series, X: pd.DataFrame, Z: pd.DataFrame, konstanta: bool = True)
         F = min(((sisa(w, v) ** 2).sum() - (sisa(z, v) ** 2).sum()) / len(luar) / ((sisa(z, v) ** 2).sum() / (len(d) - z.shape[1]))
                 for v in (d[c].to_numpy() for c in endogen))
     n = len(X.columns)
-    return {"koef": pd.Series(b[:n], X.columns), "se": pd.Series(se[:n], X.columns), "fitted": pd.Series(xh @ b, d.index), "n": len(d), "F": F}
+    return {"koef": pd.Series(b[:n], X.columns), "se": pd.Series(se[:n], X.columns), "konst": b[n] if konstanta else 0.0,
+            "fitted": pd.Series(xh @ b, d.index), "n": len(d), "F": F}
 
 
 def _kolom(d: pd.DataFrame) -> pd.DataFrame:
@@ -153,7 +154,7 @@ def estimasi(d: pd.DataFrame, instrumen: str = "berurutan", konstanta: bool = Tr
         r = tsls(d[dep].shift(-1).loc[s], X, X, konstanta)
         catat(pers, r)
         if nama not in d:
-            d[nama] = r["fitted"]
+            d[nama] = x[regs] @ r["koef"] + r["konst"]                    # juga 2000Q3, yang diperlukan r pada lag 1
     if "R" not in d:
         d["R"] = d["I"] - d["E_PI"]
         d["ZETA"] = d["Z"] - d["E_Z"] - (d["R"] - d["RSTAR"]) / 4     # /4: suku bunga tahunan → kuartalan, terbaca dari Gbr 5.2
@@ -207,6 +208,17 @@ def lebih_dekat(r: pd.DataFrame, a: str = "A", b: str = "B") -> str:
     return a if x["median_selisih_se"] < y["median_selisih_se"] else b
 
 
+def tukar(d: pd.DataFrame, variabel: list[str]) -> pd.DataFrame:
+    """Diagnostik post hoc: data kita dengan `variabel` diganti seri Gbr 5.2 (kuartal di luar 2000Q4–2011Q3 tetap data kita, diskalakan
+    ke rata-rata dan SD seri pengganti)."""
+    g, d, s = digitasi(), d.copy(), slice(*SAMPEL)
+    for v in variabel:
+        lama = d[v]
+        d[v] = ((lama - lama.loc[s].mean()) / lama.loc[s].std() * g[v].std() + g[v].mean())
+        d.loc[g.index, v] = g[v]
+    return d
+
+
 def main() -> int:
     out = ROOT / "output" / date.today().isoformat()
     out.mkdir(parents=True, exist_ok=True)
@@ -220,6 +232,8 @@ def main() -> int:
         run |= {f"{k}, OLS": (data[k], {"instrumen": "ols"}), f"{k}, semua instrumen": (data[k], {"instrumen": "semua"}),
                 f"{k}, tanpa konstanta": (data[k], {"konstanta": False})}
     run |= {"data Gbr 5.2": (dig, {}), "data Gbr 5.2, tanpa konstanta": (dig, {"konstanta": False}), "data Gbr 5.2, OLS": (dig, {"instrumen": "ols"})}
+    for v in (["Y"], ["N"], ["YSTAR"], ["D"], ["PC"], ["Y", "N"], ["Y", "N", "PC", "YSTAR", "D"]):      # post hoc
+        run[f"B, tukar {'+'.join(v)}"] = (tukar(data["B"], v), {})
     m = {n: bandingkan(estimasi(d, **kw), d["PC"].loc[s].std()) for n, (d, kw) in run.items()}
     r = pd.DataFrame({n: ringkas(x) for n, x in m.items()}).T
     pd.concat([x.assign(run=n) for n, x in m.items()]).to_csv(out / "bab5_koefisien.csv", index=False, float_format="%.5g")

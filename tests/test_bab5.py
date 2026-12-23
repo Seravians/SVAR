@@ -70,3 +70,10 @@ def test_comparison_is_invariant_to_the_unit_of_credit():
 def test_closer_reading_rule():
     r = pd.DataFrame({"dalam_2se": [0.8, 0.8], "median_selisih_se": [1.2, 0.9]}, index=["A", "B"])
     assert bab5.lebih_dekat(r) == "B" and bab5.lebih_dekat(r.assign(dalam_2se=[0.9, 0.8])) == "A"
+
+
+def test_own_data_use_all_44_observations_except_where_credit_growth_starts_late():
+    e = bab5.estimasi(bab5.muat("B"))
+    assert (e["n"] == 44).all()
+    x = bab5.tukar(bab5.muat("B"), ["Y"])
+    assert np.allclose(x["Y"].loc[slice(*bab5.SAMPEL)], bab5.digitasi()["Y"]) and x["N"].equals(bab5.muat("B")["N"])

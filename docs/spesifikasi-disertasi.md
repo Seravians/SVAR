@@ -460,6 +460,28 @@ F tahap pertama dilaporkan.
 3. Estimator yang sama dijalankan pada data Gbr 5.2. Bila data itu cocok dan data kita tidak, penyebabnya data; bila keduanya tidak, penyebabnya estimator atau pilihan instrumen.
 4. IRF Gbr 5.3–5.4 dan ekstensi 2026 di luar cakupan tahap ini.
 
+### Hasil replikasi Bab 5 (2026-12-23; `output/2026-12-23/bab5_{koefisien,ringkasan,data}.csv`)
+
+| Data | Koefisien dalam 2 SE | Tanda sama | Dalam 2 SE, \|t\| disertasi ≥ 2 | n | Toleransi 85% |
+|---|---|---|---|---|---|
+| Kita, kredit (A) pertumbuhan | 60% | 72% | 48% | 42 | **tidak terpenuhi** |
+| Kita, kredit (B) rasio − HP | 62% | 68% | 52% | 44 | **tidak terpenuhi** |
+| Gbr 5.2 (data disertasi) | **94%** | 89% | 90% | 42 | terpenuhi |
+
+- **Putusan (aturan 3): penyebabnya data, bukan estimator.** Dengan data disertasi sendiri, estimator yang sama mereproduksi tujuh dari sembilan persamaan sepenuhnya (semua kecuali 5.15 dan 5.17).
+- **Bacaan kredit: (B) lebih dekat menurut aturan, tetapi hanya selisih satu koefisien** (29 vs 28 dari 47). Data tidak bisa membedakan keduanya, dan tidak satu pun mirip seri kredit di Gbr 5.2 (korelasi 0,17 dan 0,09).
+  Untuk ekstensi, (B) disarankan karena lazim (gap kredit BIS) dan stasioner menurut konstruksi, bukan karena bukti ini.
+- **Seri yang berbeda:** gap output BN (SD 0,0017 vs 0,0076; korelasi −0,18), gap absorpsi BN (korelasi 0,51), PDB dunia (−0,08), ULN/PDB (0,58; ULN sebelum 2005 diinterpolasi tahunan). Inflasi, SBI, T-bill, dan REER cocok (korelasi ≥0,99);
+  TT 0,84. Diagnostik post hoc (mengganti seri kita dengan seri Gbr 5.2): tukar y → 70%; y dan n → 74%; y, n, kredit, y\*, dan d → 89%. Gap BN sangat peka terhadap vintage dan penyesuaian musiman PDB, sama seperti dugaan
+  untuk absorpsi di Bab 4; seri BPS tahun dasar 2000 bisa mengujinya.
+- **Dua temuan utama disertasi tidak direproduksi, juga dengan datanya sendiri:** koefisien ekspektasi absorpsi 0,98 (kita 0,51; t 5,8) dan ekspektasi inflasi **1,22 (kita 0,52; t 6,9)**. Dengan data Gbr 5.2, OLS memberi 0,54 dan 0,61.
+  Daftar instrumen disertasi tidak disebut lengkap, dan F tahap pertama (5.17) hanya 2,0, jadi koefisien itu tidak teridentifikasi dengan baik. **"Inflasi sangat forward-looking" jangan dikutip sebagai fakta** tanpa catatan ini.
+- **Yang bertahan di semua data:** aturan kebijakan bereaksi terhadap ekspektasi inflasi (0,20–0,23; t 5,9–7,1; disertasi 0,36), kelembaman suku bunga lebih besar daripada disertasi (0,82–0,85 vs 0,31), dan kredit persisten (0,77–0,81).
+  Tanda ULN/PDB dan T-bill di premi risiko (5.19) **berlawanan** dengan disertasi di ketiga data, semuanya tidak signifikan.
+- **Penyimpangan dari rincian di atas, dilakukan setelah melihat hasil pertama:** ekspektasi kini juga dihitung untuk 2000Q3, supaya n = 44 seperti yang tertulis (semula 43). Pengaruhnya: (B) 64% → 62%, (A) dan Gbr 5.2 tetap; putusan sama.
+  (A) tetap n = 42 karena PDB nominal baru mulai 1999Q1. Data Gbr 5.2 tidak punya lag sebelum 2000Q4.
+- **Batas:** SE 2SLS tidak memperhitungkan bahwa ekspektasi adalah regresor hasil estimasi. IRF Bab 5 belum direplikasi.
+
 ## Bab 6: kesimpulan, implikasi kebijakan, saran riset
 
 - **Implikasi kebijakan** (§6.2): BI menaruh bobot jauh lebih besar pada inflasi daripada output dan bereaksi terlalu
@@ -489,3 +511,6 @@ F tahap pertama dilaporkan.
 12. DUMCOMM: teks (hlm. 88) menyebut dummy 2008Q4, tetapi output RATS (Lampiran 4.1: SE 7,65 < SEE 8,96) mustahil
     untuk dummy impuls satu kuartal. Koefisien +15,53 paling dekat dengan dummy dua kuartal di puncak harga 2008Q1–Q2
     (lihat "Hasil replikasi Fase 2").
+13. Bab 5: teks menulis inflasi sebagai deviasi π̂, tetapi Gbr 5.2 memuat Δ4 log IHK dalam level; premi risiko memakai (r − r*)/4, pembagian 4 tidak disebut;
+    sampel yang tertulis 2000Q2–2011Q4, sampel efektif 2000Q4–2011Q3.
+14. Pers. (5.15) dan (5.17): koefisien ekspektasi 0,98 dan 1,22 tidak direproduksi dari data Gbr 5.2 (0,51 dan 0,52), lihat "Hasil replikasi Bab 5".

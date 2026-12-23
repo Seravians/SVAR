@@ -125,7 +125,7 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
 **Bacaan**
 - [ ] Catão & Pagan (2011): konstruksi ζ, instrumen IV
 - [ ] Dungey & Pagan (2000, 2009)
-- [ ] Putuskan definisi gap kredit Bab 5 (ambigu di disertasi)
+- [x] Definisi gap kredit Bab 5: kedua bacaan diuji 2026-12-23, selisihnya satu koefisien dari 47. (B) kredit/PDB − HP disarankan untuk ekstensi; menunggu persetujuan
 - [ ] Cek bibliografi 6 rujukan di `research/2026-10-20-atribusi-eksternal.md` §6
 
 **Verifikasi ledger**
@@ -179,7 +179,10 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
       Periksa bila HP dipakai untuk kekokohan (kandidat: episode harga BBM 2008, naik Mei lalu turun Des 2008–Jan 2009)
 - [ ] **Baru:** persamaan PDB (k = 26, n = 93) tidak stabil di semua tanggal, jadi uji versi parsimoni (restriksi
       eksklusi Tabel 4.4/4.5) atau BVAR Minnesota
-- [ ] Bab 5: structured VAR gap (IV), lalu varian 2026 dengan kelebihan likuiditas dan sensitivitas output gap
+- [x] Bab 5: replikasi structured VAR (IV) sampel asli. Selesai 2026-12-23 (`laut.bab5`): data disertasi hasil digitasi Gbr 5.2 cocok 94%, data kita 60–62%
+      (toleransi 85% tidak terpenuhi). Penyebab utama: gap BN output dan absorpsi
+- [ ] Bab 5: IRF (Gbr 5.3–5.4), lalu varian 2026 dengan kelebihan likuiditas dan sensitivitas output gap. Putuskan dulu ukuran output gap: gap BN kita
+      hampir tidak bergerak (SD 0,0017)
       (BN, HP, Hamilton, fungsi produksi)
 
 ### E. Setelah baseline 2026 (Fase 3 → 4)
