@@ -477,7 +477,7 @@ F tahap pertama dilaporkan.
 - **Dua temuan utama disertasi tidak direproduksi, juga dengan datanya sendiri:** koefisien ekspektasi absorpsi 0,98 (kita 0,51; t 5,8) dan ekspektasi inflasi **1,22 (kita 0,52; t 6,9)**. Dengan data Gbr 5.2, OLS memberi 0,54 dan 0,61.
   Daftar instrumen disertasi tidak disebut lengkap, dan F tahap pertama (5.17) hanya 2,0, jadi koefisien itu tidak teridentifikasi dengan baik. **"Inflasi sangat forward-looking" jangan dikutip sebagai fakta** tanpa catatan ini.
 - **Yang bertahan di semua data:** aturan kebijakan bereaksi terhadap ekspektasi inflasi (0,20–0,23; t 5,9–7,1; disertasi 0,36), kelembaman suku bunga lebih besar daripada disertasi (0,82–0,85 vs 0,31), dan kredit persisten (0,77–0,81).
-  Tanda ULN/PDB dan T-bill di premi risiko (5.19) **berlawanan** dengan disertasi di ketiga data, semuanya tidak signifikan.
+  Di premi risiko (5.19), tanda ULN/PDB berlawanan dengan disertasi di ketiga data, dan T-bill di dua dari tiga (nol di (B)); semuanya tidak signifikan.
 - **Penyimpangan dari rincian di atas, dilakukan setelah melihat hasil pertama:** ekspektasi kini juga dihitung untuk 2000Q3, supaya n = 44 seperti yang tertulis (semula 43). Pengaruhnya: (B) 64% → 62%, (A) dan Gbr 5.2 tetap; putusan sama.
   (A) tetap n = 42 karena PDB nominal baru mulai 1999Q1. Data Gbr 5.2 tidak punya lag sebelum 2000Q4.
 - **Batas:** SE 2SLS tidak memperhitungkan bahwa ekspektasi adalah regresor hasil estimasi. IRF Bab 5 belum direplikasi.
