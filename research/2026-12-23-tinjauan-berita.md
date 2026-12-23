@@ -140,6 +140,23 @@ Bagian ini memuat sangkaan dalam proses hukum. Tidak ada putusan pengadilan.
   dibaca sebagai penurunan PDB.
 - **ISPA** 425.167 kasus di tujuh provinsi s.d. 5/11 ([DW](https://www.dw.com/id/kebakaran-hutan-dan-lahan-di-indonesia-sepanjang-2026/g-80016011)).
 
+## Tambahan, 23/12 menjelang tengah malam
+*Empat pencarian Exa untuk berita sesudah tinjauan di atas ditulis (tiga berita, satu CfP). Ledger F469–F474. Bursa libur 24–25/12.*
+- **AS** (F469; [BEA PCE](https://bea.gov/news/2026/personal-income-and-outlays-november-2026),
+  [BEA PDB](https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd)): PCE November 3,8% yoy, inti 3,4%. PDB Q3 +4,3%.
+  Menurut [Reuters](https://www.investing.com/news/economy-news/monthly-us-inflation-slows-as-expected-in-november-5102424) pasar tetap memperkirakan kenaikan suku bunga lagi pada Januari.
+- **SBN Covid-19** (F470; [CNBC](https://www.cnbcindonesia.com/news/20261223060336-4-796552/menkeu-beberkan-2-poin-penting-isi-pertemuan-akhir-tahun-dengan-bos-bi)): pemerintah dan BI merencanakan
+  *debt switching* mulai Juli 2027. Nilainya belum diumumkan.
+- **Yield tenor pendek** (F473; [Kontan](https://investasi.kontan.co.id/news/likuiditas-pasar-menurun-yield-sbn-tenor-pendek-terancam-naik-pada-2027),
+  [Fortune](https://www.fortuneidn.com/market/ihsg-tertekan-jelang-natal-yield-sbn-dan-rupiah-jadi-sorotan-00-3dhnm-ws0y8n)): SBN 1 tahun ±7,7–7,8%, tertinggi sejak Desember 2015.
+- **Pasar modal** (F471–F472; [Investor Daily](https://investor.id/market/467049/tiga-tenggat-penentu-nasib-bursa-indonesia-pada-2027),
+  [CNBC](https://www.cnbcindonesia.com/market/20261223133403-17-796756/bobot-saham-ri-di-indeks-msci-tinggal-043-ini-biang-keroknya),
+  [Indonesia Investments](https://www.indonesia-investments.com/news/todays-headlines/six-indonesian-companies-set-to-delist-from-idx-amid-new-15-free-float-rule/item10065)): *white paper* OJK–BEI
+  memuat bobot MSCI EM 0,43% dan tenggat free float pertama 31/3/2027. Enam emiten akan *delisting*.
+- **Tidak dipakai:** dua kilasan GMT EIGHT bertanggal 23–24/12 ternyata mengulang berita Oktober–November (IHSG −5%, 300 saham HSC).
+- **Implikasi:** *debt switching* mengubah SBN tanpa beban bunga bagi pemerintah (F440) menjadi SBN berbunga pasar bila yang ditukar termasuk SKB II/III. Paparan skenario (b) mengeluarkan SKB itu, jadi
+  perlu ditinjau setelah nilainya terbit. Tenor 1 tahun di dekat 8% juga relevan: *refixing* SBN jangka pendek kini hampir semahal tenor 10 tahun.
+
 ## Implikasi untuk proyek
 - **Event study** (`output/2026-12-23/event_msci.csv`). Jendela [0,+20] pengumuman 15/10 kini lengkap: CAR EIDO −3,8 (p 0,29) dan IHSG −6,0 (p 0,16), dari −14,9
   dan −11,8 pada hari 0. Sebagian besar guncangan berbalik dalam 20 hari dan sisanya tidak signifikan. Untuk skenario (a), guncangan hari 0 dan guncangan

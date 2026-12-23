@@ -9,7 +9,59 @@ peristiwa November ditambahkan 2026-12-23. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). Blok fiskal: tahap 1
 (data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) diestimasi 2026-12-23 (persamaan fiskal tidak
-teridentifikasi, baseline tetap); data dan keputusan bagian B lengkap 2026-12-23, simulasi belum dimulai. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+teridentifikasi, baseline tetap); bagian B (stochastic DSA) disimulasikan 2026-12-23, uji mundur gagal, fan chart hanya ilustrasi. Fase 4 (b) dan (c) selesai
+2026-12-23; (a) dan (d) menunggu persetujuan rancangan. Bab 5 direplikasi sebagian. Draf paper (Data, Methodology, Robustness) ada di `paper/`. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-23 (sesi keenam, tanpa pengguna): bagian B, Fase 4 (b)/(c), Bab 5, draf paper
+- **Lingkup:** sepuluh tugas berurutan dari pengguna. Semua dikerjakan; dua di antaranya hanya sebagian menurut lingkup aslinya: (a) dan (d) baru rancangan, dan pencarian CfP malam ini hanya internasional.
+  Tidak ada yang dikirim, didaftarkan, dibayar, atau di-*push*.
+- **Hasil utama** (rincian: `metode-fase3.md`; Bab 5: `spesifikasi-disertasi.md`):
+  1. **Uji mundur stochastic DSA GAGAL untuk kedua guncangan** (syarat ≥11 dari 18 untuk kedua rasio): B1 7 dan 1, B2 14 dan 9 (utang/PDB; bunga/pendapatan; F452). Penyebab utama: galat proyeksi resmi.
+     Fan chart 2031Q4 hanya ilustrasi; peluangnya **tidak ditawarkan untuk paper**.
+  2. **(b) BI Rate +50 bp:** tambahan bunga setahun penuh Rp0 / 4,4 / 8,7 T pada penerusan 0 / 50 / 100% (asumsi; F456). SVAR: REER turun di dampak dan naik di h = 8 di keempat awal sampel; PDB dan inflasi
+     tidak cukup kuat untuk diklaim.
+  3. **(c) Depresiasi 10%:** utang/PDB +1,23 pp, bunga +Rp12,2 T (F457). SVAR (depresiasi **riil** 10 poin log): BI Rate naik 0,50–0,81 pp di h = 8, 12 dari 12 kombinasi dan 4 dari 4 pita tanpa nol. Ini temuan
+     SVAR yang paling kokoh.
+  4. **Pita bootstrap 90% yang dipakai selama ini terlalu sempit:** cakupan nyata 87% di h = 1, tetapi 73% (atau 64%) di h = 8; Kilian 84–87% (F465). Dengan Kilian, penguatan REER di (b) h = 8 tidak lagi berbeda dari nol.
+  5. **Bab 5:** dengan data disertasi hasil digitasi Gbr 5.2, 94% dari 47 koefisien dalam 2 SE; dengan data kita 60% (kredit A) dan 62% (B), **di bawah toleransi 85%** (F467). Dua bacaan kredit tidak bisa dibedakan.
+     Koefisien ekspektasi inflasi 1,22 tidak direproduksi bahkan dengan data disertasi (0,52).
+  6. Penurunan SBN asing 15/4/2019 dan 17/5/2022 bertepatan dengan jatuh tempo FR0069 dan FR0061 (F459). Penjualan dan pelunasan tidak bisa dipisahkan tanpa data per seri.
+- **Dua klaim lama dikoreksi** (terlihat saat menulis paper): `IRATE_ADJ` tidak lagi membalik tanda REER di vintage 22/12 (F468); dan blok domestik **menolak** kestabilan di 2005Q3 dengan Hamilton (p 0,016 dan 0,005),
+  sumbernya persamaan PDB, bukan persamaan suku bunga (F462).
+- **Draf paper** `paper/` (EN, 11 hlm.): Data, Methodology, Robustness. Placeholder: abstrak, Introduction, Results, Conclusion, pernyataan AI, nama penulis. Tabel dibangun `laut.naskah` dari berkas hasil.
+- **Rutin:** `laut.markets` ✅, `laut.djppr` ✅ (s.d. 22/12), `laut.gdelt` ✅, `laut.firms` ✅ (s.d. 22/12); tambahan tinjauan berita 23/12; ledger F452–F474; 5 CfP baru di `kompetisi-venue.md`.
+- **Verifikasi:** test **271/271 lolos** (+55 sejak sesi kelima). Aturan bagian B, (b)/(c), dan Bab 5 di-commit sebelum hasilnya dihitung.
+
+**Penyimpangan yang perlu diketahui:**
+- Skenario (b)/(c): label "nol menurut urutan" ditambahkan **setelah** tabel pertama terlihat, untuk respons dampak yang nol karena urutan rekursif. Tidak ada angka atau aturan yang berubah.
+- Bab 5: identitas seri dan ketidakcocokan kredit sudah terbaca dari Gbr 5.2 **sebelum** aturan ditulis. Setelah hasil pertama, ekspektasi 2000Q3 ditambahkan supaya n = 44 seperti yang tertulis (B 64% → 62%, putusan sama).
+- Uji VIX (27/10) tidak punya aturan ¼ sebelum estimasi; aturan itu baru ada sejak kanal energi. Draf paper menyebutkannya.
+- Uji cakupan pita: 120 set data dan 200 ulangan, supaya selesai ±1 menit. Galat simulasinya ±3–4 pp per sel.
+
+**Perlu ditinjau pengguna** (yang terpenting dulu; pilihan yang diambil, lalu alternatifnya):
+1. **Pita paper:** pita lama tetap bawaan sesuai permintaan. Saran: jadikan Kilian bawaan di paper. Alternatif: laporkan keduanya, seperti Tabel 4 draf.
+2. **Rancangan (a) MSCI dan (d) karhutla:** menunggu persetujuan (tabel a1–a4 dan d1–d4 di `metode-fase3.md`; cukup jawab "setuju semua"). Belum dijalankan.
+3. **Aturan uji mundur:** satu guncangan lolos hanya bila **kedua** rasio lolos. Alternatif: dinilai terpisah; B2 utang/PDB (14 dari 18) lolos menurut bacaan itu.
+4. **Pendapatan dimasukkan ke penggerak B2**, diundi bersama primer. Alternatif: hanya lima penggerak di desain.
+5. **Bab 5:** pertumbuhan kredit tahunan untuk bacaan A, konstanta di tiap persamaan, instrumen berurutan, PDB dunia dalam rupiah. Alternatif sudah dijalankan sebagai kepekaan; putusannya sama. Untuk ekstensi disarankan kredit B dan
+   ukuran output gap selain BN.
+6. **Skenario (c):** semua valas bergerak bersama dolar, dan satuan SVAR adalah depresiasi riil, bukan nominal. Alternatif: pisahkan yen dan euro; ubah satuan lewat penerusan harga.
+7. **Skenario (b):** kenaikan permanen; pembiayaan baru = SBN neto 2027 × porsi rupiah. Alternatif: penerbitan bruto (paparan lebih besar).
+8. **Titik tengah versi pasar:** 8,12% dan Rp18.442 ditahan sampai 2031. Alternatif: kembali bertahap ke asumsi resmi.
+9. **"Utang tidak stabil"** = utang/PDB naik selama 2031 di luar efek kurs. Alternatif: 2031Q4 di atas 2026Q4 (juga dilaporkan).
+10. **2026Q4** = outlook resmi dikurangi Jan–Sep, tanpa guncangan. Alternatif: guncangan mulai 2026Q4.
+11. **Bunga efektif** dipisah rupiah dan valas, selisih tetap −0,26 pp terhadap yield 10 tahun. Alternatif: satu suku bunga.
+12. **B1:** simpangan BI Rate diteruskan satu banding satu ke yield 10 tahun; titik awal 2020Q4 memakai SVAR s.d. 2019Q4.
+13. **Aturan reaksi fiskal** masuk sebagai simpangan dari jalur primer resmi.
+14. **Konversi:** rata-rata tahunan kurs dan yield dipakai di keempat kuartal; PDB dihaluskan Boot–Feibes–Lisman; B2 memakai deflator historis, titik tengah memakai IHK; pendapatan IMF × 0,880.
+15. **Paper:** judul kerja, ejaan Inggris -ise, sitasi pengarang–tahun, dan kalimat *acknowledgements* (menyebut "my father") perlu persetujuan. Draf ini tulisan AI sebagai bahan; tulis ulang dengan kata sendiri dan isi pernyataan AI
+    sesuai aturan jurnal.
+
+**Tugas berikutnya (24/12 →):**
+1. **Keputusan pengguna:** butir 1 dan 2 di atas; HIEEC (5/1, US$35); AEDC ADB (15/1, saran: lewati).
+2. Setelah disetujui: jalankan (a) dan (d).
+3. Usulan desain baru (perlu persetujuan): galat proyeksi pendapatan resmi sebagai sumber guncangan DSA.
+4. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, cek PCPS 2026Q4; pantau nilai *debt switching* SBN Covid (F470).
 
 ## 2026-12-23 (sesi kelima): data prasyarat bagian B (stochastic DSA)
 - **Lingkup:** permintaan pengguna: kumpulkan data saja. **Tidak ada simulasi, estimasi, atau fan chart.** Desain B tidak diubah.
@@ -34,7 +86,7 @@ teridentifikasi, baseline tetap); data dan keputusan bagian B lengkap 2026-12-23
 4. `DEBT_NEW` 2026Q3 diisi utang valas turunan Rp3.160,67 T. **Sudah dikerjakan**: hanya baris 2026Q3 di `fiskal_kuartalan.csv` yang berubah.
 5. SKB yang kuponnya dikembalikan BI dikeluarkan dari paparan Fase 4 (b).
 
-**Tugas berikutnya (24/12 →):**
+**Tugas berikutnya:** lihat sesi keenam di atas. Daftar semula:
 1. **Bagian B**: rincian mekanis dulu, lalu uji mundur 2015Q4–2023Q4, lalu fan chart. Sesudahnya Fase 4 (b) dan (c).
 2. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
 3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
