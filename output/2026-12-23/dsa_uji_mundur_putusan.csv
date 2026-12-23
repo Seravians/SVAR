@@ -1,0 +1,13 @@
+varian,guncangan,rasio,di_dalam,n,bias,cukup,lolos
+SFA nol,B1,d,3,18,2.3377,False,False
+SFA nol,B1,int_rev,1,18,0.4349,False,False
+SFA nol,B2,d,14,18,1.6331,True,False
+SFA nol,B2,int_rev,9,18,0.2716,False,False
+aturan reaksi,B1,d,7,18,1.8696,False,False
+aturan reaksi,B1,int_rev,1,18,0.3131,False,False
+aturan reaksi,B2,d,13,18,1.2353,True,False
+aturan reaksi,B2,int_rev,9,18,0.1504,False,False
+utama,B1,d,7,18,1.8662,False,False
+utama,B1,int_rev,1,18,0.3130,False,False
+utama,B2,d,14,18,1.1611,True,False
+utama,B2,int_rev,9,18,0.1467,False,False

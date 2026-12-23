@@ -398,6 +398,30 @@ def putusan(u: pd.DataFrame) -> pd.DataFrame:
     return r
 
 
+def uji_mesin(d: dict, starts: list[str] = STARTS) -> pd.DataFrame:
+    """Diagnostik, ditambahkan SESUDAH hasil uji mundur dan tidak memengaruhi putusan: titik tengah memakai penggerak yang benar-benar
+    terjadi. Selisih yang tersisa berasal dari mesin (suku bunga efektif dan SFA rata-rata), bukan dari proyeksi resmi."""
+    rows = []
+    for start in starts:
+        q0 = pd.Period(start, "Q")
+        b = susun_basis(d, start, str(q0 + max(HORIZON)))
+        n = d["t"].loc[b.index]
+        resmi = simulasi(b)
+        nyata = simulasi(b.dengan(y=n["y"].to_numpy(), e=n["eop"].to_numpy(), y10=n["y10"].to_numpy(), rev=(n["rev"] / n["y"]).to_numpy(),
+                                  pb=(n["pb"] / n["y"]).to_numpy()))
+        t = d["t"]
+        for h in HORIZON:
+            q = q0 + h
+            r = {"d": 100 * t.at[q, "debt"] / t.at[q, "gdp4"], "int_rev": 100 * t["int"].loc[q - 3:q].sum() / t["rev"].loc[q - 3:q].sum()}
+            th = slice(h - 4, h)
+            rows.append({"awal": start, "h": h, **{f"{k}_galat_resmi": r[k] - resmi[k][0, h - 1] for k in r},
+                         **{f"{k}_galat_mesin": r[k] - nyata[k][0, h - 1] for k in r},
+                         "pendapatan_pp_PDB": 100 * (n["rev"].iloc[th].sum() / n["y"].iloc[th].sum() - resmi["rev"][0, th].sum() / resmi["y"][0, th].sum()),
+                         "primer_pp_PDB": 100 * (n["pb"].iloc[th].sum() / n["y"].iloc[th].sum() - resmi["pb"][0, th].sum() / resmi["y"][0, th].sum()),
+                         "PDB_nominal_%": 100 * (n["y"].iloc[th].sum() / resmi["y"][0, th].sum() - 1)})
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- fan chart, peluang, kepekaan
 
 
@@ -501,6 +525,10 @@ def main() -> int:
     p.to_csv(out / "dsa_uji_mundur_putusan.csv", index=False, float_format="%.4f")
     print("Uji mundur, varian utama:\n" + u[u.varian == "utama"].drop(columns=["varian", "b_reaksi", "se_b"]).round(2).to_string(index=False))
     print("\nPutusan (≥11 dari 18 di kedua rasio):\n" + p.round(2).to_string(index=False))
+    m = uji_mesin(d)
+    m.to_csv(out / "dsa_uji_mesin.csv", index=False, float_format="%.4f")
+    print("\nDiagnostik (sesudah hasil, bukan bagian aturan): galat titik tengah dengan proyeksi resmi vs penggerak nyata\n" + m.round(2).to_string(index=False))
+    print("rata-rata absolut:\n" + m.drop(columns=["awal"]).abs().groupby("h").mean().round(2).to_string())
     if sys.argv[1:] == ["uji"]:
         return 0
     status = p[p.varian == "utama"].groupby("guncangan")["lolos"].all().to_dict()

@@ -1058,6 +1058,29 @@ Aturan dan rincian mekanis di atas tidak diubah setelah melihat hasil.
   Usul: hitung dampaknya lewat akuntansi (porsi utang yang *refixing* × 50 bp). Datanya sama dengan prasyarat (1) bagian B.
 - **Keterbatasan:** jumlah empat kuartal membawa 2020 ke 2021Q1–Q3; realisasi, bukan berita anggaran; 34 parameter untuk 83 observasi di persamaan FIS.
 
+**Hasil uji mundur bagian B (2026-12-23, `laut.dsa uji`; `output/2026-12-23/dsa_uji_*.csv`).** Rincian mekanis di atas tidak diubah setelah hasil terlihat.
+- **Putusan: B1 dan B2 sama-sama gagal.** Fan chart hanya ilustrasi, dan peluangnya tidak ditawarkan untuk paper. Jumlah pasangan yang realisasinya di dalam pita 80% (syarat ≥ 11 dari 18):
+
+  | Guncangan | Utang/PDB | Bunga/pendapatan | Putusan |
+  |---|---|---|---|
+  | B1 (residual SVAR) | 7 | **1** | gagal di keduanya |
+  | B2 (blok dua tahun) | 14 | **9** | gagal di bunga/pendapatan |
+
+- Dengan aturan reaksi: B1 7 dan 1, B2 13 dan 9. Dengan SFA nol: B1 3 dan 1, B2 14 dan 9. Putusannya sama di ketiga varian.
+- **Penyebab utama: proyeksi resmi, bukan mesin** (diagnostik ditambahkan sesudah hasil, jadi tidak memengaruhi putusan). Bila mesin diberi penggerak yang benar-benar terjadi, galat absolut rata-ratanya
+  jauh lebih kecil (pp):
+
+  | Horizon | Utang/PDB: resmi | mesin saja | Bunga/pendapatan: resmi | mesin saja |
+  |---|---|---|---|---|
+  | 4 kuartal | 2,05 | 0,62 | 2,87 | 0,85 |
+  | 8 kuartal | 4,21 | 0,98 | 3,73 | 1,14 |
+
+- **Dua arah kesalahan yang saling menutupi di rata-rata.** Titik awal 2015–2019: pendapatan resmi 0,6–2,6 pp PDB terlalu tinggi di 8 dari 10 pasangan, ditambah COVID. Titik awal 2020–2022:
+  pendapatan resmi terlalu rendah 1,2–3,7 pp (pemulihan dan harga komoditas). Karena itu bias median B2 hanya +0,15 pp, tetapi pitanya tetap terlalu sempit.
+- **B1 terlalu sempit menurut konstruksinya:** pita bunga/pendapatan 4 kuartal hanya selebar 0,4–0,7 pp, karena SVAR tidak memuat guncangan pendapatan atau primer. Dugaan sebelum hasil benar untuk B1; untuk B2 salah.
+- **Pelajaran untuk versi berikutnya (perlu desain dan persetujuan baru):** ketidakpastian proyeksi pendapatan harus menjadi sumber guncangan, mis. galat proyeksi resmi historis (cara Celasun dkk. 2006
+  atau pita galat peramal). Menambahkannya sekarang berarti menyetel model setelah melihat hasil, jadi tidak dilakukan.
+
 **Kepekaan awal sampel baseline (2026-12-23, `laut.svar awal`; `output/2026-12-23/svar_awal_sampel*.csv`).** Ditemukan saat estimasi kanal fiskal, tanpa FIS di model.
 Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan (c) dijalankan di beberapa awal sampel.
 - **Awal sampel (`svar.START_DATES`):** 2003Q2 (baseline), 2005Q3 (BI rate menjadi acuan), 2006Q1 (kanal fiskal), 2007Q4 (kanal premi Indonesia). Keempatnya sudah dipakai proyek ini

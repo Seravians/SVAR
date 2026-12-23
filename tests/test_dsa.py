@@ -184,3 +184,18 @@ def test_unstable_debt_excludes_exchange_rate_revaluation(basis):
     tanpa, dengan = (dsa.ringkas(dsa.simulasi(basis, x), basis.index, d0) for x in (None, g))
     assert tanpa["P(tidak stabil)"] == dengan["P(tidak stabil)"]
     assert dengan["median d"] > tanpa["median d"] + 2
+
+
+def test_both_shock_sets_fail_the_approved_backtest_rule(d):
+    """Hasil 2026-12-23 (≥11 dari 18 di kedua rasio). Berubah hanya bila data atau mesin berubah; tinjau ulang status fan chart bila gagal."""
+    p = dsa.putusan(dsa.uji_mundur(d))
+    p = p[p["varian"] == "utama"].set_index(["guncangan", "rasio"])
+    assert p["di_dalam"].to_dict() == {("B1", "d"): 7, ("B1", "int_rev"): 1, ("B2", "d"): 14, ("B2", "int_rev"): 9}
+    assert not p["lolos"].any()
+
+
+def test_most_of_the_backtest_error_comes_from_official_projections_not_the_engine(d):
+    m = dsa.uji_mesin(d).drop(columns=["awal"]).abs().groupby("h").mean()
+    for h in dsa.HORIZON:
+        for r in ("d", "int_rev"):
+            assert m.at[h, f"{r}_galat_mesin"] < 0.35 * m.at[h, f"{r}_galat_resmi"]
