@@ -433,6 +433,15 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
 - **Belum:** (1) rupiah (riwayat JISDOR belum diarsip; Yahoo `IDR=X` bisa basi) dan yield SBN (PHEI baru sejak
   20/10/2026); (2) waktu GMT persis dokumen konsultasi Sep 2025; (3) arus asing harian BEI; (4) jendela [0,+20]
   Oktober baru lengkap ±13/11; (5) MSCI November 2026 Index Review sebagai peristiwa berikutnya.
+- **Pembaruan 2026-12-23** (`output/2026-12-23/event_msci.csv`, F424; butir (4) dan (5) selesai):
+  - **16/10, [0,+20] lengkap:** EIDO −3,8 (p 0,29), IHSG −6,0 (p 0,16). Menggantikan [0,+7] −9,7 di tabel. Setelah 20 hari guncangan tidak lagi
+    signifikan, jadi pembalikannya lebih besar daripada yang tampak akhir Oktober.
+  - **12/11 (Index Review, BRPT/BRMS keluar):** EIDO hari 0 +3,6 (t 2,7), [0,+1] +5,2, [0,+20] +9,8; IHSG +1,7, +4,2, +6,3. Hari yang sama Wapres
+    mengundurkan diri, jadi peristiwa ini tidak bersih dan tidak layak menjadi instrumen MSCI.
+  - **Koreksi IHSG:** pencocokan hari libur diperbaiki 22/12 (commit `92aa0e4`). Kode lama mereproduksi keluaran 3/11, jadi bedanya dari kode, bukan
+    data. Hari 0 berubah ≤0,1 poin, tetapi jendela panjang bergeser: 13/5 [0,+20] −7,7 → **−12,1** (p 0,09 → 0,01), 21/4 [0,+20] −20,9 →
+    **−23,1**, 24/6 [−20,−1] −6,2 → **−8,5**. EIDO tidak terpengaruh.
+  - **SBN:** +11,4 T pada 12/11 (t 4,1) adalah setelmen lelang SUN 10/11 (total SBN +35,00 T pada hari yang sama), bukan reaksi MSCI.
 
 **Event study tahap 2: rupiah (desain a priori 2026-10-29, ditulis sebelum estimasi).**
 - **Data.** Riwayat penuh JISDOR BI (sejak 20/5/2013) lewat tombol ekspor di halaman JISDOR (`laut.markets
@@ -698,8 +707,9 @@ jatuh ke shock REER sendiri (−7,1 dari galat −7,2), sebenarnya premi risiko 
   - Sampel pendek 2007Q4–, Hamilton, tanpa premi: IRATE→EXRATE +1,02 → −0,77 (akibat revisi, bukan kuartal baru).
   - Kontribusi minyak ke REER berbalik tanda di tren patah (s.d. 2026Q3: +0,22).
   - Tanpa gap COVID, IRATE→PDB menjadi positif dan patahan palsu 2020Q1 melemah (p 0,004 → 0,020).
-- **Kanal ekuitas (belum diestimasi):** desain 2026-11-04 menyebut sampel s.d. 2026Q2 dan tidak diubah. `BRIDGE_END` kini 2026Q3,
-  jadi sampelnya harus ditetapkan sebelum estimasi.
+- **Kanal ekuitas (belum diestimasi):** **sampel berakhir 2026Q2, sesuai desain 2026-11-04** (keputusan pengguna 2026-12-23, sebelum
+  estimasi). `BRIDGE_END` kini 2026Q3, jadi estimasi harus menetapkan akhir sampelnya sendiri, dan baseline pembanding diestimasi ulang di
+  sampel yang sama.
 
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran

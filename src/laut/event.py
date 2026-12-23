@@ -56,9 +56,10 @@ EVENTS = {
     "2026-05-12": "May 2026 Index Review: 6 saham Standard + 13 Small Cap Indonesia dihapus",
     "2026-06-23": "MCR 2026: tetap EM, peringatan konsultasi EM→FM bila tak ada kemajuan s.d. Nov (≈21:40 GMT)",
     "2026-10-15": "konsultasi EM→Standalone (20:40 GMT)",
-    # Jadwal resmi MSCI (F295): diumumkan 11/11 setelah close AS = pagi 12/11 WIB, efektif 1/12. Selama belum ada data
-    # sesudah tanggal itu, `_car_rows` melewatinya. Perbarui keterangan dengan isi pengumuman setelah 12/11.
-    "2026-11-11": "November 2026 Index Review (efektif 1/12/2026); isi pengumuman belum ada",
+    # Diumumkan 11/11 setelah close AS = pagi 12/11 WIB, efektif 1/12 (F295). Perancu: Wapres Gibran mengundurkan diri
+    # pada hari reaksi Jakarta yang sama (12/11), jadi CAR hari 0 tidak bisa dikaitkan ke MSCI saja.
+    "2026-11-11": "November 2026 Index Review: BRPT + BRMS keluar dari Standard (BRMS ke Small Cap), 7 saham keluar "
+                  "dari Small Cap, tanpa penambahan Standard; efektif 1/12/2026",
 }
 # Patahan metodologi seri harga per aset: tanggal = hari bursa pertama dengan aturan baru, jadi return hari itu (close
 # sebelumnya → close tanggal itu) sudah melintasi patahan. Jendela CAR yang memuat return itu ditandai di kolom
