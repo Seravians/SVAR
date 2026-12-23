@@ -968,6 +968,58 @@ memerlukan aturan a priori. Sumber dan cacat data: `docs/data.md`.
 5. **Fase 4 (b):** SBN yang kuponnya dikembalikan BI (Rp309,7 T; dengan terbitan 2022, 349,7 T) dikeluarkan dari paparan BI Rate +50 bp. Belum jelas apakah pos bunga APBN sudah
    neto dari pengembalian itu, dan ini dicatat sebagai keterbatasan.
 
+***Bagian B: rincian mekanis, ditetapkan sebelum simulasi (2026-12-23).*** Mengisi celah desain; tidak mengubah desain atau keputusan pengguna di atas. Pilihan yang perlu
+ditinjau pengguna disalin ke `PROGRESS.md`. Kode: `laut.dsa`; test: `tests/test_dsa.py`, ditulis dan di-commit sebelum uji mundur dijalankan.
+
+*Notasi per kuartal t:* y PDB nominal SA; Y = jumlah empat kuartal; D = D^r + D^v utang rupiah dan valas; E kurs akhir kuartal; REV, PB, INT arus; d = D/Y.
+
+1. **Identitas** (sama dengan `fiskal.decompose`): D_t = D_{t−1} + INT_t − PB_t + (E_t/E_{t−1} − 1)·D^v_{t−1} + SFA_t. Pembiayaan baru N_t = INT_t − PB_t + SFA_t dibagi menurut porsi valas di
+   titik awal, jadi porsi valas hanya berubah karena kurs.
+2. **Bunga:** INT_t = s_q/4 · (i^r_{t−1}·D^r_{t−1} + i^v_{t−1}·D^v_{t−1}); s_q faktor musiman (butir 6).
+   - *Dua suku bunga efektif*, supaya depresiasi menaikkan bunga dengan kupon valas yang lebih rendah, bukan dengan rata-rata. i^v_0 = (kupon SBN valas per seri + bunga pinjaman luar negeri LKPP
+     setahun) / D^v; i^r_0 = sisa bunga empat kuartal / rata-rata D^r di empat akhir kuartal sebelumnya. Bunga luar negeri 2026 = Jan–Sep (F009) × 4/3.
+   - *Refixing:* porsi h = 1 − (1 − ρ)^{1/4} dari utang lama tiap blok berganti ke suku bunga pasar per kuartal, sehingga tepat ρ dalam setahun. Pembiayaan baru positif langsung di suku
+     bunga pasar; bila N < 0, pelunasan pada bunga rata-rata. ρ konstan = angka *refixing* resmi utang total di titik awal (2026: 25,3%).
+   - *Suku bunga pasar blok rupiah* = yield SUN 10 th + κ. κ = i^r_0 − rata-rata yield masa lalu berbobot (1 − h)^j sampai awal data 2007Q2. κ menampung utang yang lebih murah dari 10 tahun (SKB berbeban
+     nol, tenor pendek), sehingga titik awal tidak menimbulkan lonjakan. Blok valas ditahan di i^v_0 karena tidak ada jalur resmi.
+3. **Deflator PDB = inflasi IHK** di titik tengah: jalur deflator resmi tidak ada. Akibatnya diketahui: deflator tumbuh 4,1% di 2026Q3 saat IHK ±3%, jadi titik tengah mungkin sedikit terlalu tinggi.
+4. **Tahunan → kuartalan.**
+   - *PDB riil:* angka resmi = pertumbuhan jumlah setahun. Kuartal dipilih dengan Σ(Δ²y)² minimum (Boot–Feibes–Lisman) menyambung dua kuartal terakhir, dengan jumlah tahunan tepat sama dengan resmi.
+   - *Inflasi:* yoy akhir tahun, jadi (1 + π)^{1/4} per kuartal. *Yield:* rata-rata tahun berlaku di keempat kuartal. *Kurs:* rata-rata tahun berlaku di keempat akhir kuartal.
+   - *Pendapatan dan primer:* tahun Y+1 memakai nilai Rp APBN/UU, dijadikan rasio terhadap PDB titik tengah; tahun berikutnya % PDB, titik tengah rentang. Rasio ini tetap di semua jalur, jadi pendapatan
+     berelastisitas satu terhadap PDB nominal. Jumlah setahun tepat sama dengan angka resmi.
+5. **2026Q4 adalah titik loncat, tanpa guncangan;** guncangan mulai 2027Q1. Kuartal ini hampir selesai, dan dengan begitu horizon 4 dan 8 berarti sama seperti di uji mundur (akhir tahun ke akhir tahun).
+   - Arus = outlook resmi setahun dikurangi Jan–Sep: pendapatan 3.208 T dan defisit 734,3 T (F262, F094), bunga 582,2 T (F095). Kurs 18.442 (JISDOR 23 Des), yield = rata-rata harian kuartal berjalan (DJPPR).
+     PDB riil tumbuh sebesar rata-rata empat kuartal terakhir; inflasi = rata-rata empat kuartal terakhir. SFA = rata-rata.
+   - Kewajaran: Desember tersirat (outlook dikurangi Jan–Nov, F395–F396) dilaporkan.
+6. **Musiman** (perlu karena rasio memakai jumlah empat kuartal): rata-rata lima tahun kalender penuh terakhir sebelum titik awal, tanpa 2020. Bunga dan pendapatan multiplikatif, primer aditif (% PDB kuartalan).
+7. **SFA:** rata-rata tahunan 2011–titik awal tanpa 2020, dibagi empat, dikali Y. Varian: nol.
+8. **Dua titik tengah, selalu dilaporkan berdampingan.** *Resmi:* yield dan kurs resmi sejak 2027Q1. *Pasar:* yield 8,12% dan Rp18.442 (23 Des 2026) ditahan sampai 2031Q4; variabel lain sama.
+9. **Guncangan** masuk sebagai simpangan dari titik tengah: log PDB riil, log harga, log kurs, yield, primer dan pendapatan (% PDB).
+   - *B1:* `baseline_2026` diestimasi dengan data sampai titik awal (de-tren dan sampel berhenti di sana). Baris residual struktural diundi utuh (iid), diskalakan √(n/(n−k)) per persamaan, dimasukkan ke
+     dinamika VAR dari simpangan nol. Log kurs = −REER + harga (harga mitra tetap). Simpangan `IRATE` diteruskan satu banding satu ke yield 10 tahun. Primer dan pendapatan tidak diguncang.
+     Gap COVID hanya untuk titik awal ≥ 2021Q4; titik awal 2020Q4 memakai SVAR s.d. 2019Q4 karena gap harus diapit data. Dummy yang belum terjadi dibuang.
+   - *B2:* blok delapan kuartal berurutan dari enam penggerak, 2010Q1–titik awal: pertumbuhan riil, deflator, Δlog kurs, yield 10 tahun, primer, dan pendapatan, masing-masing dikurangi rata-ratanya
+     (primer dan pendapatan per kuartal musiman). **Pendapatan ditambahkan** ke daftar desain, diundi bersama primer, karena ia penyebut salah satu dari dua rasio.
+   - 10.000 jalur, seed 20261223, angka acak sama untuk semua varian.
+10. **Aturan reaksi (pembanding):** jumlah empat kuartal, primer/PDB_t = a + b·d_{t−4} + c·pertumbuhan_t, 2011Q1–titik awal, tanpa 2020Q2–2022Q4 (F449). Di simulasi primer = resmi + b·(d_{t−4} − d titik tengah),
+    supaya titik tengah tetap resmi ("model hanya memberi sebaran"). b dipakai apa adanya walau bertanda salah.
+11. **Utang tidak stabil** (cara IMF SRDSF: primer akhir horizon di bawah primer penstabil): d naik selama empat kuartal 2031 di luar efek kurs. Bacaan lain dilaporkan: d(2031Q4) > d(2026Q4).
+12. **Peluang** dibaca di 2031Q4, plus tabel per akhir tahun dan "pernah terjadi" 2027Q1–2031Q4. Pita 80% = persentil 10–90.
+13. **Uji mundur:** titik awal 2015Q4, …, 2023Q4; varian utama (primer resmi, SFA rata-rata). Pertumbuhan, inflasi, kurs, dan postur Y+1 dari Nota Keuangan Y+1; pendapatan dan primer Y+2 dari NK atau KEM-PPKF.
+    Yield: NK sejak edisi 2021; sebelumnya yield teramati di kuartal titik awal, ditahan.
+    - *Putusan per guncangan:* B1 dan B2 masing-masing lolos hanya bila **kedua** rasio memuat realisasi di ≥ 11 dari 18. Bila satu rasio gagal, fan chart guncangan itu ilustrasi dan tidak satu pun
+      peluangnya ditawarkan untuk paper.
+    - *Batas:* data memakai vintage sekarang (revisi PDB, LKPP), dan bentuk SVAR (variabel, Hamilton, tanggal dummy) dipilih dengan informasi 2026. Hanya nilai datanya yang dibatasi. *Refixing* 2022–2023 baru terbit Februari 2025.
+    - Diagnostik, bukan jalan kedua untuk lolos: selisih realisasi terhadap median, sebagai ukuran bias proyeksi resmi.
+14. **Cek, bukan masukan:** bunga 2027 median dibandingkan dengan UU (Rp650,31 T, F443), dan utang/PDB 2027–2029 dengan rentang KEM-PPKF (F444).
+15. **Kepekaan** (satu per satu, dua titik tengah, dua guncangan): ρ 14,9% dan 28,1%; SFA nol; aturan reaksi; jalur IMF (F446: PDB, deflator, primer; pendapatan × 0,880, rasio pendapatan pusat terhadap
+    pemerintah umum 2024, F451).
+16. **Test:** identitas utang eksak lewat `fiskal.decompose` (residu = SFA); data historis dimasukkan ke mesin menghasilkan kembali stok utang nyata; guncangan nol = titik tengah; total tahunan = angka resmi;
+    seed sama = hasil sama; 10.000 jalur; tidak ada data setelah titik awal (hasil tidak berubah bila data sesudahnya diacak).
+
+*Dugaan sebelum hasil:* B1 gagal di bunga/pendapatan, karena SVAR tidak mengguncang pendapatan sementara proyeksi pendapatan 2016–2019 terlalu optimistis. B2 lebih mungkin lolos.
+
 **Rujukan** (metadata dicek di Crossref 23/12; isi lengkap belum dibaca): Blanchard & Perotti 2002 (10.1162/003355302320935043) untuk identifikasi fiskal dengan informasi kelembagaan;
 Favero & Giavazzi 2007 (10.3386/w12822) untuk VAR fiskal yang memuat utang; Leeper, Walker & Yang 2009 (10.3386/w14630); Bohn 1998 (10.1162/003355398555793); Celasun,
 Debrun & Ostry 2006 (10.5089/9781451863277.001).
