@@ -8,7 +8,29 @@ gap COVID 2020Q1–Q4 + `IRATE_ADJ` + pergeseran level inflasi 2015Q4, sampel 20
 peristiwa November ditambahkan 2026-12-23. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). Blok fiskal: tahap 1
-(data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) disetujui, belum diestimasi. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+(data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) diestimasi 2026-12-23 (persamaan fiskal tidak
+teridentifikasi, baseline tetap); bagian B disetujui, menunggu data. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-23 (sesi keempat): estimasi kanal fiskal di SVAR (bagian A)
+- **Lingkup:** permintaan pengguna: estimasi bagian A. Pengguna juga menyetujui bagian B ("chart design in part B", dibaca sebagai desain
+  stochastic DSA dengan fan chart). B **tidak dimulai**: menurut desainnya sendiri, prasyarat data (1) dan (2) harus ada dulu.
+- **Kode:** `svar.with_fiscal`, `fiscal_data`, `fiscal_runs`, `fiscal_verdict`, `scaled_response`, `fiscal_report`; `laut.svar fiskal` (±1 menit, termasuk
+  `ekstensi`). Rincian mekanis, aturan putusan, dan test struktur ditulis sebelum estimasi. `indicator_bands` bisa memakai bootstrap yang sudah ada.
+- **Hasil: persamaan fiskal tidak teridentifikasi, baseline tetap.** Rincian dan tabel: `metode-fase3.md`.
+  - Guncangan PDB tidak menurunkan bunga/pendapatan di tren patah (+0,05, pita 90% [−0,04; 0,12]). COMM benar di 3/3.
+  - Tanpa cek itu pun aturan ¼ gagal: FIS/galat 0,09 (Hamilton), −0,08 (HP), −0,14 (tren patah).
+  - Respons FIS terhadap BI Rate +50 bp berbeda tanda antar-de-tren, jadi tidak dipakai untuk skenario Fase 4 (b). Usul: akuntansi *refixing*.
+- **Temuan sampingan, menyangkut baseline:** IRATE→REER +0,85 bila sampel mulai 2003Q2, −0,57 bila mulai 2006Q1 (Hamilton, tanpa FIS). Episode 2005Q3–Q4
+  hanya menjelaskan sebagian (dengan dummy: +0,42). Absorpsi dan PDB berbalik tanda mulai 2007Q2.
+- **Verifikasi:** test **197/197 lolos** (+5). Dua run `laut.svar fiskal` identik. Kanal ekuitas tidak berubah setelah refaktor.
+- **Masalah terbuka:** (1) kepekaan awal sampel baseline (di atas); (2) cek validitas memakai rata-rata h = 0..4, pilihan yang ditetapkan sebelum hasil
+  tetapi tidak tertulis di desain yang disetujui (dua bacaan lain memberi putusan yang sama).
+
+**Tugas berikutnya (24/12 →):**
+1. **Tugas pengembangan:** prasyarat bagian B: profil jatuh tempo dan *refixing* DJPPR, jalur resmi 2027–2031, sumber resmi batas 60% dan 3% PDB.
+2. **Keputusan pengguna:** (a) perlakuan kepekaan awal sampel baseline di paper dan skenario Fase 4; (b) ikut HIEEC (5/1, US$35) atau tidak.
+3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
+4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
 
 ## 2026-12-23 (sesi ketiga): blok fiskal tahap 1
 - **Lingkup:** permintaan pengguna "Start fiscal block". Data, akuntansi utang, dan desain tahap 2. **Tidak ada estimasi.**
@@ -23,11 +45,7 @@ Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 
 - **Masalah terbuka:** (1) rincian valas utang 2026Q3 belum ada; (2) profil jatuh tempo dan jalur resmi 2027–2031 belum dicari (prasyarat DSA); (3) profil
   kuartalan 2005 (bunga) dan 2013 (belanja) lemah.
 
-**Tugas berikutnya (24/12 →):**
-1. **Tugas pengembangan:** estimasi kanal fiskal di SVAR (bagian A, **disetujui pengguna 2026-12-23**, belum dimulai). Aturan putusan dan test ditulis sebelum estimasi.
-2. **Keputusan pengguna:** (a) desain bagian B (stochastic DSA); (b) ikut HIEEC (5/1, US$35) atau tidak.
-3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
-4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
+**Tugas berikutnya:** lihat sesi keempat 23/12 di atas (bagian A sudah diestimasi).
 
 ## 2026-12-23 (sesi kedua): estimasi kanal premi ekuitas
 - **Lingkup:** satu tugas pengembangan atas permintaan pengguna, sesuai desain a priori 2026-11-04 (sampel 2003Q2–2026Q2, n = 93).
@@ -47,7 +65,7 @@ Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 
 - **Masalah terbuka:** (1) arah kausal saham–rupiah di 2026Q2 tidak teridentifikasi dengan restriksi nol kuartalan; (2) `laut.event` dan
   dokumen tahap 2 menulis JISDOR ditetapkan pagi, padahal terbit sore sejak 5/4/2021 (halaman BI perlu dibaca langsung).
 
-**Tugas berikutnya:** lihat sesi ketiga 23/12 di atas (blok fiskal tahap 1 selesai).
+**Tugas berikutnya:** lihat sesi keempat 23/12 di atas.
 
 ## 2026-12-23 (Rabu malam): mengejar workflow yang terlewat 10/11–22/12
 - **Lingkup:** pengguna meminta semua tinjauan berita dan run yang terlewat dan masih bisa dipulihkan. Tidak ada tugas pengembangan.

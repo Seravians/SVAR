@@ -32,7 +32,7 @@ Karena itu tidak ada satu metode yang cukup. Yang dibutuhkan adalah kombinasi al
 |--------------------------|-----------------|------|
 | #1 Sensitivitas output gap | BN (AR(4)), HP, Hamilton, dan fungsi produksi; bandingkan IRF Bab 5 | QNEA (ada) |
 | #2 Kointegrasi jangka panjang | VECM untuk sampel 2000–2026 (n≈106) sebagai robustness, bukan model utama | ada |
-| #3 Variabel fiskal di SVAR moneter | Blok fiskal: bunga/penerimaan, defisit primer, utang/PDB; generalisasi pers. 5.13 ke utang pemerintah | `laut.fiskal` ✅ 2026-12-23 (2002Q1–2026Q3) |
+| #3 Variabel fiskal di SVAR moneter | Blok fiskal: bunga/penerimaan, defisit primer, utang/PDB; generalisasi pers. 5.13 ke utang pemerintah | `laut.fiskal` ✅ 2026-12-23 (2002Q1–2026Q3); kanal bunga/pendapatan di SVAR diuji 2026-12-23, persamaan fiskal tidak teridentifikasi |
 | #4 Interaksi moneter–fiskal | Skenario bersama BI Rate × defisit (Fase 4); model mikrofondasi di luar cakupan | — |
 | Penguji: kelebihan likuiditas eksplisit | Rasio SBN bank (DJPPR, harian sejak 2014) + instrumen BI ÷ DPK/aset bank; masuk persamaan kredit (5.14) | DJPPR (ada); DPK/aset bank (SPI OJK, belum) |
 
@@ -903,7 +903,7 @@ memerlukan aturan a priori. Sumber dan cacat data: `docs/data.md`.
 - **Kepekaan mekanis:** depresiasi 10% menambah utang/PDB 1,25 pp (porsi valas 30,3%, 2026Q2). SFA rata-rata +0,41 pp per tahun (2011–2025 tanpa 2020, SD 0,47),
   jadi proyeksi dengan SFA nol cenderung terlalu rendah.
 
-**Desain a priori blok fiskal tahap 2 (diusulkan 2026-12-23; BELUM DIESTIMASI). Bagian A disetujui pengguna 2026-12-23; bagian B belum diputuskan.** Dua bagian yang berdiri sendiri.
+**Desain a priori blok fiskal tahap 2 (diusulkan 2026-12-23). Bagian A dan B disetujui pengguna 2026-12-23; B belum dimulai (prasyarat data (1) dan (2) belum ada).** Dua bagian yang berdiri sendiri.
 
 ***Bagian A: kanal fiskal di SVAR (saran #3 disertasi).***
 - **Pertanyaan:** apakah beban bunga pemerintah menjelaskan depresiasi riil 2024–2026 lewat premi risiko? Di (5.19), ζ bergantung pada d̂ (ULN/PDB). Di sini
@@ -932,6 +932,19 @@ memerlukan aturan a priori. Sumber dan cacat data: `docs/data.md`.
   hanya mungkin berperan di 2024–2025.
 - **Keterbatasan:** yang diukur adalah realisasi, bukan berita. Rencana anggaran diketahui pasar lebih dulu (Leeper, Walker & Yang), sehingga guncangan FIS bisa salah waktu.
 
+- **Rincian mekanis, ditetapkan setelah persetujuan dan sebelum estimasi (2026-12-23):**
+  - *De-tren FIS:* 2002Q4–2026Q3, gap COVID 2020Q1–Q4 seperti variabel lain. Jumlah empat kuartal membawa 2020 ke 2021Q1–Q3, yang tetap ikut menaksir tren
+    (dan bergema di 2023Q1–Q3 pada Hamilton). Tidak dikoreksi; dicatat sebagai keterbatasan.
+  - *Cek validitas:* "menurunkan dalam empat kuartal" = **rata-rata respons FIS h = 0..4 negatif**, untuk guncangan COMM dan guncangan PDB, urutan (a), 3/3. Rata-rata
+    dipakai karena FIS adalah jumlah empat kuartal, dan "negatif di salah satu horizon" terlalu mudah dipenuhi. Dua bacaan lain (h = 4; salah satu horizon)
+    dilaporkan tetapi tidak menentukan.
+  - *Urutan putusan* (`svar.fiscal_verdict`): validitas gagal → "persamaan fiskal tidak teridentifikasi"; (a) gagal → "tidak lolos"; (b) tidak lolos di 3/3 → "lolos,
+    bergantung urutan"; selain itu "lolos". Kepekaan tidak masuk putusan.
+  - *Kepekaan, semuanya urutan (a):* `int_tax`; rasio kuartalan bunga/pendapatan, log-nya disesuaikan musiman dengan STL (periode 4, jendela musiman 7, robust); awal sampel 2007Q2.
+  - *Akhir sampel tetap 2026Q3* (`FISCAL_END`), bukan `BRIDGE_END`, supaya jendela putusan tidak bergeser saat data bertambah.
+  - *Respons terhadap BI Rate:* guncangan IRATE diskalakan ke +50 bp di dampak, h = 0..8, 500 ulangan bootstrap (Hamilton), titik estimasi untuk dua de-tren lain. Jalur IRATE
+    sesudah dampak mengikuti model, bukan kenaikan permanen.
+
 ***Bagian B: stochastic DSA.***
 - **Pertanyaan:** seberapa besar peluang bunga/pendapatan dan utang/PDB melewati ambang sampai 2031Q4? `int_rev` sudah di atas 15%, jadi P(>15%) tidak informatif.
   Yang dilaporkan: **P(kembali <15%)**, **P(>20%)**, P(utang/PDB >60%), dan peluang utang tidak stabil.
@@ -950,6 +963,50 @@ memerlukan aturan a priori. Sumber dan cacat data: `docs/data.md`.
 **Rujukan** (metadata dicek di Crossref 23/12; isi lengkap belum dibaca): Blanchard & Perotti 2002 (10.1162/003355302320935043) untuk identifikasi fiskal dengan informasi kelembagaan;
 Favero & Giavazzi 2007 (10.3386/w12822) untuk VAR fiskal yang memuat utang; Leeper, Walker & Yang 2009 (10.3386/w14630); Bohn 1998 (10.1162/003355398555793); Celasun,
 Debrun & Ostry 2006 (10.5089/9781451863277.001).
+
+**Hasil kanal fiskal, bagian A (2026-12-23, `laut.svar fiskal`; `output/2026-12-23/svar_fiskal*.csv`, `diagnostik_*.csv`).** Sampel 2006Q1–2026Q3 (n = 83).
+Aturan dan rincian mekanis di atas tidak diubah setelah melihat hasil.
+- **Putusan: persamaan fiskal tidak teridentifikasi. Baseline tidak diubah.** Guncangan PDB harus menurunkan bunga/pendapatan, tetapi di tren patah justru
+  menaikkannya. Kesimpulan ini sama di ketiga bacaan cek validitas (rata-rata h = 0..4, h = 4, salah satu horizon). Kolom FIS di bawah = rata-rata respons h = 0..4, pp per 1 SD.
+
+  | De-tren | Varian | FIS ← PDB | FIS ← COMM | Galat REER | Shock REER sendiri | Kontribusi FIS | FIS/galat | Modulus | p F (REER) | p LR blok |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | Hamilton | tanpa | – | – | −9,45 | −7,55 | – | – | 0,949 | – | – |
+  | Hamilton | **(a) utama** | −0,35 | −0,37 | −8,76 | −6,97 | −0,78 | 0,09 | 0,916 | 0,31 | 0,38 |
+  | Hamilton | (b) FIS terakhir | −0,37 | −0,41 | −8,80 | −7,42 | −0,20 | 0,02 | 0,918 | 0,79 | 0,56 |
+  | HP | tanpa | – | – | −3,92 | −4,08 | – | – | 0,965 | – | – |
+  | HP | **(a) utama** | −0,04 | −0,19 | −3,69 | −4,29 | +0,31 | −0,08 | 0,959 | 0,24 | 0,23 |
+  | HP | (b) FIS terakhir | −0,05 | −0,19 | −3,66 | −3,64 | −0,13 | 0,04 | 0,958 | 0,73 | 0,40 |
+  | Tren patah | tanpa | – | – | −5,30 | −6,18 | – | – | 0,956 | – | – |
+  | Tren patah | **(a) utama** | +0,05 | −0,31 | −5,35 | −6,81 | +0,75 | −0,14 | 0,995 | 0,77 | 0,23 |
+  | Tren patah | (b) FIS terakhir | +0,06 | −0,30 | −5,42 | −6,25 | +0,17 | −0,03 | 0,998 | 0,95 | 0,22 |
+
+- **Aturan ¼ juga gagal di 3/3**, jadi putusan "tidak menjelaskan" tidak bergantung pada cek validitas. Sesuai desain, kontribusi FIS di tabel hanya dilaporkan, tidak
+  ditafsirkan. Di HP dan tren patah tandanya bahkan berlawanan dengan depresiasi.
+- **Sumber kegagalan: respons terhadap PDB lemah, bukan salah tanda yang kuat.** Pita 90%: HP −0,04 [−0,08; 0,01], tren patah +0,05 [−0,04; 0,12]. Respons terhadap COMM jelas
+  negatif di 3/3. Data membedakan jalur komoditas → penerimaan, tetapi tidak jalur PDB → penerimaan.
+- **Kepekaan:** tidak satu pun varian (`int_tax`, rasio kuartalan SA, mulai 2007Q2) lolos di de-tren mana pun; tren patah selalu gagal validitas.
+- **Tanda dampak FIS → REER** sesuai teori di 3/3 (Hamilton −0,58, pita 90% [−0,80; −0,05]), tetapi FIS tidak signifikan di persamaan REER (p 0,24–0,77).
+- **Respons FIS terhadap BI Rate +50 bp tidak bisa dipakai sebagai angka skenario Fase 4 (b).** Tandanya berbeda antar-de-tren (pp):
+
+  | De-tren | h = 0 | h = 2 | h = 4 | Pita 90% di h = 4 |
+  |---|---|---|---|---|
+  | Hamilton | +0,12 | −0,16 | −0,12 | [−0,31; 0,07] |
+  | HP | +0,06 | +0,08 | +0,02 | [−0,05; 0,10] |
+  | Tren patah (gagal validitas) | +0,16 | +0,25 | +0,26 | [0,04; 0,42] |
+
+  Usul: hitung dampaknya lewat akuntansi (porsi utang yang *refixing* × 50 bp). Datanya sama dengan prasyarat (1) bagian B.
+- **Keterbatasan:** jumlah empat kuartal membawa 2020 ke 2021Q1–Q3; realisasi, bukan berita anggaran; 34 parameter untuk 83 observasi di persamaan FIS.
+
+**Temuan sampingan: tanda BI Rate → REER di baseline bergantung pada awal sampel** (tanpa FIS; ditemukan setelah hasil, tidak didesain sebelumnya).
+- Hamilton, respons dengan |nilai| terbesar h ≤ 8, menurut awal sampel: +0,85 (2003Q2, baseline), +0,78 (2005Q1), +0,52 (2005Q3), **−0,57 (2006Q1)**, −0,78 (2007Q2). HP dan tren patah negatif di
+  semua awal sampel.
+- Pita 90%: 2003Q2 h = 4 +0,85 [0,01; 1,32]; 2006Q1 h = 1 −0,57 [−1,07; −0,05] dan h = 4 +0,11 [−0,34; 0,55].
+- Episode 2005 (`IRATE_ADJ` 6,7 → 11,5% dan REER +16 poin log, 2005Q2 → 2006Q1) menjelaskan sebagian saja: dengan dummy 2005Q3–Q4 di semua persamaan domestik responsnya
+  +0,42, tetap positif. Sisanya berasal dari 2003Q2–2005Q2.
+- Tanda absorpsi dan PDB tetap negatif s.d. awal 2006Q3, lalu positif mulai 2007Q2. Inflasi menjadi positif (kecil) mulai 2005Q3.
+- Akibatnya, klaim "empat tanda moneter sesuai teori" hanya berlaku untuk sampel yang memuat 2003–2005. Di paper harus ditulis bersama kepekaan ini, dan skenario Fase 4 (b) dan (c)
+  perlu memakai pita atau beberapa awal sampel, bukan satu titik.
 
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran

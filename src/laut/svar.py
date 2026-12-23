@@ -17,7 +17,7 @@ Pemakaian: PYTHONPATH=src .venv/bin/python -m laut.svar  → output/YYYY-MM-DD/s
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 
 import numpy as np
@@ -33,6 +33,7 @@ OUT = ROOT / "output" / date.today().isoformat()
 TREND_VARS = ["WRGDPSA", "COMM", "TT", "REXPORT", "RGNESA", "RGDPSA", "EXRATE"]
 COMM_PARTS = ("OIL", "NONFUEL", "COAL")   # pecahan COMM (`split_comm`): di-de-tren seperti COMM bila masuk lewat `extra`
 EQUITY_VARS = ("EQ_REL", "EQ_REL_XT")     # q = IHSG relatif terhadap sebaya (`equity_runs`): di-de-tren lewat `extra`
+FISCAL_VARS = ("FIS", "FIS_TAX", "FIS_Q")  # beban bunga pemerintah (`fiscal_runs`): di-de-tren lewat `extra`
 SAMPLE = ("2000Q4", "2011Q3")        # sampel estimasi efektif Lampiran 4.1 (n = 44)
 TREND_SAMPLE = ("2000Q1", "2011Q3")  # de-tren linear pada seluruh data disertasi
 DUMMIES = ["D_2005Q4", "D_2008Q4"]
@@ -164,7 +165,8 @@ def prepare(levels: pd.DataFrame, wgdp: str = "volume", rate: str = "sbi",
     `dummies`: kolom yang sudah ada di `levels` (mis. D_BI7DRR, CPI_TARGET), nama `D_YYYYQq` → dummy impuls kuartal itu
     (kecuali D_2008Q4 yang bernilai 1 pada jendela `comm_dummy`), atau `S_YYYYQq` → dummy level (1 sejak kuartal itu).
     `extra`: variabel endogen tambahan dari `levels` apa adanya (tanpa de-tren), mis. RISK_VARS untuk `with_risk`,
-    kecuali COMM_PARTS (`split_comm`) dan EQUITY_VARS (`equity_runs`) yang di-de-tren seperti variabel bertren lain.
+    kecuali COMM_PARTS (`split_comm`), EQUITY_VARS (`equity_runs`), dan FISCAL_VARS (`fiscal_runs`) yang di-de-tren
+    seperti variabel bertren lain.
     """
     src = levels.copy()
     if wgdp == "rupiah":
@@ -175,7 +177,7 @@ def prepare(levels: pd.DataFrame, wgdp: str = "volume", rate: str = "sbi",
         raise ValueError(f"rate tidak dikenal: {rate}")
     src["IRATE"] = src[RATES[rate]]
     lo, hi = trend_sample
-    trended = TREND_VARS + [v for v in extra if v in COMM_PARTS + EQUITY_VARS]
+    trended = TREND_VARS + [v for v in extra if v in COMM_PARTS + EQUITY_VARS + FISCAL_VARS]
     cycles = {v: detrend(src[v], trend_sample, trend, trend_gap) for v in trended}
     model_vars = CH4_VARS + list(extra)
     out = pd.DataFrame({v: cycles[v] if v in cycles else src[v].loc[lo:hi] for v in model_vars})
@@ -716,9 +718,12 @@ def baseline_2026(levels: pd.DataFrame, end: str = BRIDGE_END) -> SVARFit:
     return fit(d, baseline_spec_2026(), (str(d.index[0] + 2), end))
 
 
-def indicator_bands(f: SVARFit, reps: int = 500, indicators: list[tuple] | None = None) -> pd.DataFrame:
-    """Indikator IRF (bawaan INDICATORS) dengan persentil bootstrap 5/16/84/95 pada horizon titik estimasi."""
-    boot, th, v = bootstrap_irf(f, reps, PEAK_H), irf(f, PEAK_H), f.variables
+def indicator_bands(f: SVARFit, reps: int = 500, indicators: list[tuple] | None = None,
+                    boot: np.ndarray | None = None) -> pd.DataFrame:
+    """Indikator IRF (bawaan INDICATORS) dengan persentil bootstrap 5/16/84/95 pada horizon titik estimasi. `boot` =
+    keluaran `bootstrap_irf(f, reps, PEAK_H)` yang sudah dihitung."""
+    boot = bootstrap_irf(f, reps, PEAK_H) if boot is None else boot
+    th, v = irf(f, PEAK_H), f.variables
     rows = []
     for shock, resp, h in indicators or INDICATORS:
         path = th[:, v.index(resp), v.index(shock)]
@@ -1494,6 +1499,144 @@ def equity_lambda_report(levels: pd.DataFrame) -> pd.DataFrame:
     return runs
 
 
+# ---------------------------------------------------------------- kanal fiskal (Fase 3)
+
+# Desain dan aturan keputusan a priori: metode-fase3.md (bagian A, 2026-12-23, disetujui pengguna; rincian mekanis ditulis
+# sebelum estimasi). FIS = bunga/pendapatan pemerintah pusat, jumlah 4 kuartal, % (`laut.fiskal`), menggantikan ULN/PDB
+# sebagai penentu premi risiko (pers. 5.19). Urutan (a) … IRATE → FIS → REER; (b) FIS terakhir.
+FISCAL_FILE = "fiskal_kuartalan.csv"
+# FIS mulai 2002Q4; Hamilton memakan 11 kuartal dan VAR 2 lag, jadi 2006Q1 (n = 83) untuk ketiga de-tren dan baseline.
+FISCAL_START, FISCAL_START_ALT, FISCAL_END = "2006Q1", "2007Q2", "2026Q3"
+FISCAL_BASE, FISCAL_MAIN, FISCAL_LAST = "tanpa (sampel sama)", "FIS utama (a)", "FIS terakhir (b)"
+# nama → (variabel, terakhir, awal sampel); tiga yang terakhir hanya kepekaan, bukan jalan kedua untuk lolos
+FISCAL_RUNS = {FISCAL_BASE: (None, False, FISCAL_START), FISCAL_MAIN: ("FIS", False, FISCAL_START),
+               FISCAL_LAST: ("FIS", True, FISCAL_START), "bunga/perpajakan": ("FIS_TAX", False, FISCAL_START),
+               "rasio kuartalan SA": ("FIS_Q", False, FISCAL_START), "mulai 2007Q2": ("FIS", False, FISCAL_START_ALT),
+               "tanpa, mulai 2007Q2": (None, False, FISCAL_START_ALT)}
+FISCAL_EPISODES = ["2008Q4", "2013Q3", "2015Q3", "2018Q4", "2020Q1", "2025Q4"]
+FISCAL_VALID = {"COMM": "komoditas", "RGDPSA": "PDB"}   # guncangan yang harus menurunkan FIS (cek validitas)
+FISCAL_BP = 0.5                                         # pp: guncangan BI Rate untuk skenario Fase 4 (b)
+
+
+def fiscal_levels(levels: pd.DataFrame) -> pd.DataFrame:
+    """`levels` + FIS (`int_rev`), FIS_TAX (`int_tax`), dan FIS_Q: rasio kuartalan bunga/pendapatan, % (log disesuaikan
+    musiman dengan STL, jendela musiman 7, robust; dua sisi seperti filter HP)."""
+    from statsmodels.tsa.seasonal import STL
+    t = pd.read_csv(PROC / FISCAL_FILE)
+    t.index = pd.PeriodIndex(t.pop("period"), freq="Q")
+    q = np.log(t["int"] / t["rev"])
+    seasonal = STL(q.to_numpy(), period=4, seasonal=7, robust=True).fit().seasonal
+    return levels.join(pd.DataFrame({"FIS": t["int_rev"], "FIS_TAX": t["int_tax"], "FIS_Q": 100 * np.exp(q - seasonal)}))
+
+
+def with_fiscal(spec: Spec, var: str = "FIS", last: bool = False) -> Spec:
+    """`with_premium`, tetapi persamaan `var` memuat secara kontemporer SEMUA variabel sebelum dirinya: PDB, harga,
+    komoditas, dan suku bunga adalah komponen rasionya. Persamaan lain sama dengan `with_premium`."""
+    s = with_premium(spec, var, last=last)
+    return replace(s, contemp={**s.contemp, var: list(s.variables[:s.variables.index(var)])})
+
+
+def fiscal_data(levels: pd.DataFrame, trend: str = BASELINE_2026["trend"], end: str = FISCAL_END) -> pd.DataFrame:
+    """Data baseline 2026 + ketiga ukuran FIS, semuanya di-de-tren dengan `trend` s.d. `end` (FIS sejak data mulai)."""
+    return prepare(fiscal_levels(levels), trend_sample=("2000Q1", end), dummies=BASE_DUMMIES, extra=FISCAL_VARS,
+                   **{**BASELINE_2026, "trend": trend})
+
+
+def fiscal_fit(data: pd.DataFrame, run: str = FISCAL_MAIN, end: str = FISCAL_END) -> SVARFit:
+    """Satu baris FISCAL_RUNS pada keluaran `fiscal_data`."""
+    var, last, start = FISCAL_RUNS[run]
+    base, sample = baseline_spec_2026(), (start, end)
+    return fit(data, drop_idle_dummies(base if var is None else with_fiscal(base, var, last), data, sample), sample)
+
+
+def _fiscal_row(f: SVARFit, var: str | None, hd_start: str) -> dict:
+    """`_premium_row` (tanda a priori −1; kolom `premi` → `fis`) + syarat modulus < 1 + cek validitas persamaan FIS:
+    respons FIS terhadap guncangan FISCAL_VALID, rata-rata h = 0..4 (penentu), nilai h = 4, dan minimum h = 0..4."""
+    row = {k.replace("premi", "fis"): x for k, x in _premium_row(f, var, hd_start, FISCAL_EPISODES).items()}
+    if var is None:
+        return row
+    row["fis_pangsa_galat"] = row["REER_fis"] / row["REER_galat"]
+    row["fis_lolos"] = row["fis_lolos"] and row["maks_modulus"] < 1
+    if f.variables[-1] == var:
+        row["tanda_REER_dampak"] = None      # urutan (b): respons REER di dampak nol menurut konstruksi
+    th, v = irf(f, 4), f.variables
+    for shock in FISCAL_VALID:
+        path = th[:, v.index(var), v.index(shock)]
+        row.update({f"{shock}→fis_rata": path.mean(), f"{shock}→fis_h4": path[4], f"{shock}→fis_min": path.min()})
+    row["valid"] = all(row[f"{shock}→fis_rata"] < 0 for shock in FISCAL_VALID)
+    return row
+
+
+def fiscal_runs(levels: pd.DataFrame, trends: tuple[str, ...] = STAB_TRENDS, end: str = FISCAL_END,
+                hd_start: str = BRIDGE_HD_START) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(ringkasan FISCAL_RUNS per de-tren, jalur kumulatif HD REER sejak `hd_start` untuk baseline, (a), dan (b))."""
+    rows, paths = [], []
+    for trend in trends:
+        d = fiscal_data(levels, trend, end)
+        for name, (var, _, start) in FISCAL_RUNS.items():
+            f, tag = fiscal_fit(d, name, end), {"de_tren": trend, "varian": name}
+            rows.append({**tag, "awal": start, "akhir": end, **_fiscal_row(f, var, hd_start)})
+            if name in (FISCAL_BASE, FISCAL_MAIN, FISCAL_LAST):
+                gap, contrib = historical_decomposition(f, hd_start)
+                c = pd.DataFrame(contrib[:, f.variables.index("EXRATE")], index=gap.index, columns=f.variables)
+                paths.append(c.assign(galat=gap["EXRATE"], **tag).rename_axis("kuartal").reset_index())
+    return pd.DataFrame(rows), pd.concat(paths, ignore_index=True)
+
+
+def fiscal_verdict(fr: pd.DataFrame) -> str:
+    """Aturan a priori, dibaca berurutan: validitas persamaan FIS di (a), lalu (a), lalu (b); semuanya di semua de-tren."""
+    ok = lambda name, col: bool(fr.loc[fr.varian == name, col].astype(bool).all())
+    if not ok(FISCAL_MAIN, "valid"):
+        return "persamaan fiskal tidak teridentifikasi"
+    if not ok(FISCAL_MAIN, "fis_lolos"):
+        return "tidak lolos"
+    return "lolos" if ok(FISCAL_LAST, "fis_lolos") else "lolos, bergantung urutan"
+
+
+def scaled_response(f: SVARFit, shock: str, resp: str, size: float, boot: np.ndarray | None = None) -> pd.DataFrame:
+    """Respons `resp` (h = 0..PEAK_H) terhadap guncangan `shock` yang menaikkan `shock` sebesar `size` di dampak; persentil
+    5/16/84/95 bila `boot` (`bootstrap_irf(f, reps, PEAK_H)`) ada, tiap ulangan diskalakan dengan dampaknya sendiri."""
+    i, k = f.variables.index(resp), f.variables.index(shock)
+    scale = lambda th: size * th[..., i, k] / np.asarray(th[..., 0, k, k])[..., None]
+    out = pd.DataFrame({"shock": shock, "respons": resp, "h": range(PEAK_H + 1), "nilai": scale(irf(f, PEAK_H))})
+    if boot is not None:
+        q = np.percentile(scale(boot), [5, 16, 84, 95], axis=0)
+        out = out.assign(**dict(zip(["p05", "p16", "p84", "p95"], q)))
+    return out
+
+
+def fiscal_report(levels: pd.DataFrame) -> pd.DataFrame:
+    """Tulis output/…/svar_fiskal*.csv dan cetak putusan aturan a priori."""
+    fr, hd = fiscal_runs(levels)
+    fr.to_csv(OUT / "svar_fiskal.csv", index=False, float_format="%.6g")
+    hd.to_csv(OUT / "svar_fiskal_hd.csv", index=False, float_format="%.6g")
+    fits = {t: fiscal_fit(fiscal_data(levels, t)) for t in STAB_TRENDS}
+    main = fits[BASELINE_2026["trend"]]
+    boot = bootstrap_irf(main, 500, PEAK_H)
+    ind = [x for x in INDICATORS if x[0] == "IRATE"] + [("FIS", r, h) for r in PREMIUM_RESPONSES for h in (0, 4, None)]
+    ind += [(shock, "FIS", h) for shock in FISCAL_VALID for h in (0, 4)]
+    fb = indicator_bands(main, indicators=ind, boot=boot)
+    fb.to_csv(OUT / "svar_fiskal_indikator.csv", index=False, float_format="%.6g")
+    bp = pd.concat([scaled_response(f, "IRATE", r, FISCAL_BP, boot if f is main else None).assign(de_tren=t)
+                    for t, f in fits.items() for r in ("FIS", "IRATE")], ignore_index=True)
+    bp.to_csv(OUT / "svar_fiskal_birate.csv", index=False, float_format="%.6g")
+    print(f"\nKanal fiskal (FIS = bunga/pendapatan 4 kuartal; sampel {FISCAL_START}–{FISCAL_END}; lolos bila FIS ≥ "
+          f"{PREMIUM_SHARE:g} galat REER {BRIDGE_HD_START}–{FISCAL_END}, tanda sama, modulus < 1, 3 de-tren, urutan (a)): "
+          f"{fiscal_verdict(fr).upper()}")
+    print("Cek validitas (dibaca lebih dulu): respons FIS terhadap guncangan 1 SD, h = 0..4")
+    has = fr.varian.map(lambda n: FISCAL_RUNS[n][0] is not None)
+    print(fr.loc[has, ["de_tren", "varian", "valid"] + [f"{s}→fis_{m}" for s in FISCAL_VALID for m in ("rata", "h4", "min")]]
+          .round(3).to_string(index=False))
+    print(fr[["de_tren", "varian", "n", "maks_modulus", "REER_galat", "REER_sendiri", "REER_ekst", "REER_fis",
+              "fis_pangsa_galat", "fis_lolos", "p_F_REER", "p_LR_blok", "IRATE→EXRATE"]].round(3).to_string(index=False))
+    print(fr.loc[has, ["de_tren", "varian", "fis→EXRATE_h0", "fis→EXRATE_h4", "fis→RGDPSA_h4", "fis→RGNESA_h4", "fis→IRATE_h4",
+                       "tanda_REER_dampak"]].round(3).to_string(index=False))
+    print(fb.round(3).to_string(index=False))
+    print(f"\nRespons FIS (pp) terhadap BI Rate +{100 * FISCAL_BP:.0f} bp di dampak:\n"
+          + bp[bp.respons == "FIS"].round(3).to_string(index=False))
+    return fr
+
+
 # ---------------------------------------------------------------- gambar
 
 LABEL = {"WRGDPSA": "World GDP", "COMM": "Commodity prices", "FEDFUNDS": "Fed funds rate", "TT": "Terms of trade",
@@ -1646,6 +1789,7 @@ def main_ekstensi() -> None:
     print(eb.round(3).to_string(index=False))
     premium_report(levels)
     equity_report(levels)
+    fiscal_report(levels)
     st_eq, st_sys, st_cusum = stability_tests(levels)
     st_eq.to_csv(OUT / "svar_stabilitas.csv", index=False, float_format="%.6g")
     st_sys.to_csv(OUT / "svar_stabilitas_sistem.csv", index=False, float_format="%.6g")
@@ -1657,8 +1801,9 @@ def main_ekstensi() -> None:
                                                                           values="cusum_p").round(3).to_string())
 
 BAGIAN = {"replikasi": main_replikasi, "ekstensi": main_ekstensi,
-          # hanya satu kanal (keduanya sudah termasuk ekstensi): premi Indonesia (spread SUN−UST) dan premi ekuitas (q)
+          # hanya satu kanal (semuanya sudah termasuk ekstensi): premi Indonesia (spread SUN−UST), premi ekuitas (q), fiskal
           "premi": lambda: premium_report(load_levels()), "ekuitas": lambda: equity_report(load_levels()),
+          "fiskal": lambda: fiscal_report(load_levels()),
           # λ harian (instrumen EIDO, `laut.event.passthrough`) dibawa ke SVAR; tidak termasuk ekstensi
           "lambda": lambda: equity_lambda_report(load_levels())}
 

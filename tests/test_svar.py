@@ -574,3 +574,79 @@ def test_msci_passthrough_is_small_fragile_and_leaves_equity_channel_inconclusiv
     assert not svar.ordering_test(fits, m["lambda"], m["se"]).signifikan.all()        # aturan 1: 2 dari 3
     no_oct = event.passthrough(ret, [e for e in event.PASS_EVENTS if e != "2026-10-15"])
     assert no_oct["lambda"] < 0                                                       # aturan 3: tanda berbalik
+
+
+@pytest.fixture(scope="module")
+def fiscal_hamilton():
+    return svar.fiscal_data(svar.load_levels())
+
+
+def test_fiscal_channel_structure_follows_registered_design(fiscal_hamilton):
+    d = fiscal_hamilton
+    base, a, b = (svar.fiscal_fit(d, r) for r in (svar.FISCAL_BASE, svar.FISCAL_MAIN, svar.FISCAL_LAST))
+    assert str(d.index[0]) == "2005Q3" and a.sample == b.sample == base.sample == ("2006Q1", "2026Q3") and len(a.index) == 83
+    assert a.variables == [*CH4_VARS[:-1], "FIS", "EXRATE"] and b.variables == [*CH4_VARS, "FIS"]
+    zero = lambda f, eq: [r[0] for r in f.spec.regressors(eq) if r[1] == 0 and r[0] in f.variables]
+    assert zero(a, "FIS") == CH4_VARS[:-1] and zero(b, "FIS") == CH4_VARS     # semua variabel sebelum dirinya
+    assert "FIS" in zero(a, "EXRATE") and not any("FIS" in zero(b, eq) for eq in CH4_VARS)
+    for f in (a, b):
+        assert f.spec.dummies["FIS"] == svar.COVID
+        assert {r for r in f.spec.regressors("FIS") if r[1] > 0} == {(v, lag) for v in f.variables for lag in (1, 2)}
+        for eq in CH4_VARS:
+            lags = {r[1] for r in f.spec.regressors(eq) if r[0] == "FIS" and r[1] > 0}
+            assert lags == (set() if eq in svar.EXTERNAL else {1, 2})
+            assert [v for v in zero(f, eq) if v != "FIS"] == zero(base, eq)   # tidak ada restriksi nol baru
+            if eq in svar.EXTERNAL:
+                assert np.allclose(f.equations[eq].coef, base.equations[eq].coef)
+        gap, contrib = svar.historical_decomposition(f, svar.BRIDGE_HD_START)
+        assert np.allclose(contrib.sum(axis=2), gap.to_numpy())
+
+
+def test_fiscal_ratios_are_detrended_like_other_variables_and_quarterly_ratio_has_no_seasonality():
+    from laut.build import detrend
+    lv = svar.load_levels()
+    fl = svar.fiscal_levels(lv)
+    assert str(fl["FIS"].first_valid_index()) == "2002Q4" and fl["FIS"].loc["2026Q3"] == pytest.approx(17.5559)
+    for trend in svar.STAB_TRENDS:
+        d = svar.fiscal_data(lv, trend)
+        assert np.allclose(d["FIS"], detrend(fl["FIS"], ("2000Q1", svar.FISCAL_END), trend, svar.COVID_GAP).loc[d.index])
+    raw = pd.read_csv(svar.PROC / svar.FISCAL_FILE, index_col="period")
+    q = 100 * raw["int"] / raw["rev"]
+    q.index = pd.PeriodIndex(q.index, freq="Q")
+    swing = lambda s: (np.log(s) - np.log(s).rolling(5, center=True).mean()).groupby(s.index.quarter).mean().abs().max()
+    assert swing(fl["FIS_Q"].dropna()) < 0.25 * swing(q)
+
+
+def test_fiscal_verdict_reads_validity_first_then_ordering():
+    yes, two = (True,) * 3, (True, True, False)
+
+    def fr(valid, a, b, other=yes):
+        rows = [{"varian": svar.FISCAL_MAIN, "valid": v, "fis_lolos": x} for v, x in zip(valid, a)]
+        rows += [{"varian": svar.FISCAL_LAST, "valid": False, "fis_lolos": x} for x in b]
+        rows += [{"varian": "bunga/perpajakan", "valid": True, "fis_lolos": x} for x in other]
+        return pd.DataFrame(rows + [{"varian": svar.FISCAL_BASE}])
+    assert svar.fiscal_verdict(fr(two, yes, yes)) == "persamaan fiskal tidak teridentifikasi"
+    assert svar.fiscal_verdict(fr(yes, two, yes)) == "tidak lolos"                      # kepekaan bukan jalan kedua
+    assert svar.fiscal_verdict(fr(yes, yes, two)) == "lolos, bergantung urutan"
+    assert svar.fiscal_verdict(fr(yes, yes, yes)) == "lolos"
+
+
+def test_scaled_response_hits_requested_impact(fiscal_hamilton):
+    f = svar.fiscal_fit(fiscal_hamilton)
+    own = svar.scaled_response(f, "IRATE", "IRATE", 0.5, svar.bootstrap_irf(f, 20, svar.PEAK_H))
+    assert own.loc[0, ["nilai", "p05", "p95"]].to_numpy(dtype=float) == pytest.approx(0.5)
+    th, i, k = svar.irf(f, 8), f.variables.index("FIS"), f.variables.index("IRATE")
+    assert np.allclose(svar.scaled_response(f, "IRATE", "FIS", 0.5).nilai, th[:, i, k] * 0.5 / f.sigma[k])
+
+
+def test_fiscal_equation_is_not_identified_and_contribution_is_below_quarter_anyway():
+    fr, hd = svar.fiscal_runs(svar.load_levels())
+    assert svar.fiscal_verdict(fr) == "persamaan fiskal tidak teridentifikasi"
+    a = fr[fr.varian == svar.FISCAL_MAIN].set_index("de_tren")
+    assert list(a.index) == list(svar.STAB_TRENDS) and list(a.valid) == [True, True, False]
+    assert (a["COMM→fis_rata"] < 0).all()                                        # komoditas: tanda benar di 3/3
+    assert (a.loc["kinked", ["RGDPSA→fis_rata", "RGDPSA→fis_h4", "RGDPSA→fis_min"]] > 0).all()   # gagal di ketiga bacaan
+    assert (a.fis_pangsa_galat < svar.PREMIUM_SHARE).all() and not fr.fis_lolos.fillna(False).astype(bool).any()
+    assert (a.maks_modulus < 1).all()
+    end = hd[(hd.varian == svar.FISCAL_MAIN) & (hd.kuartal == pd.Period(svar.FISCAL_END, "Q"))].set_index("de_tren")
+    assert np.allclose(end.FIS, a.REER_fis) and np.allclose(end[[*CH4_VARS, "FIS"]].sum(axis=1), end.galat)

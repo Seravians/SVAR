@@ -256,6 +256,8 @@ Dibuat `laut.fiskal` (2026-12-23). Pemerintah **pusat**, triliun Rp. Arus per ku
 | `eop`, `gdp4`, `rgdp4` | Rp/US$ akhir kuartal; PDB nominal dan riil, jumlah empat kuartal (IMF QNEA) |
 | `int_rev`, `int_tax`, `pb_gdp`, `bal_gdp`, `debt_gdp`, `fx_share` | rasio %, arus dijumlahkan empat kuartal |
 
+Di SVAR (`svar.fiscal_levels`): `FIS` = `int_rev`, `FIS_TAX` = `int_tax`, `FIS_Q` = `int`/`rev` kuartalan, log disesuaikan musiman dengan STL.
+
 **Sumber.**
 - **Arus 2002Q1–2023Q2:** arsip IMF IFS lewat DBnomics (`idn_fis_*`). **Arus 2023Q3–:** APBN KiTa, ditranskripsi ke `data/raw/fiskal/apbn_kita.csv`
   dengan GUID dan halaman. `laut.fiskal unduh` memeriksa bahwa setiap angka tercetak di halaman itu (38 baris, semua cocok). Lima baris 2026Q3 berasal

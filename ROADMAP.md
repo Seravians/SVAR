@@ -216,12 +216,17 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
 - [x] Kanal energi: COMM dipecah minyak/non-BBM (+ batu bara). Selesai 2026-10-28 (`svar.split_comm`, `energy_runs`):
       aturan a priori gagal, baseline tetap; minyak naik → apresiasi riil
 - [ ] Variabel kebijakan: BI-Rate vs IndONIA/indikator stance (DF, GWM, DNDF tidak tertangkap BI-Rate)
+- [ ] **Keputusan pengguna:** kepekaan awal sampel baseline. IRATE→REER +0,85 (mulai 2003Q2) menjadi −0,57 (mulai 2006Q1) di Hamilton tanpa variabel
+      tambahan (2026-12-23, `diagnostik_awal_sampel.csv`). Usul: laporkan di paper dan jalankan skenario Fase 4 (b)/(c) di beberapa awal sampel
 - [ ] Blok fiskal (desain tahap 2: `docs/metode-fase3.md`)
   - [x] Tahap 1: pipeline kuartalan APBN dan utang 2002Q1–2026Q3, generalisasi pers. 5.13, r − g. Selesai 2026-12-23 (`laut.fiskal`;
         utang/PDB cocok dengan angka resmi 41,26% dan 40,30%)
   - [x] Desain a priori bagian A (kanal fiskal di SVAR) disetujui pengguna 2026-12-23
-  - [ ] **Keputusan pengguna:** setujui desain bagian B (stochastic DSA)
-  - [ ] A: `FIS` = bunga/pendapatan sebagai penentu premi di persamaan REER, 2006Q1–2026Q3
+  - [x] Desain bagian B (stochastic DSA, fan chart) disetujui pengguna 2026-12-23
+  - [x] A: `FIS` = bunga/pendapatan sebagai penentu premi di persamaan REER, 2006Q1–2026Q3. Selesai 2026-12-23 (`svar.fiscal_runs`,
+        `laut.svar fiskal`): **persamaan fiskal tidak teridentifikasi** (respons FIS terhadap PDB salah tanda di tren patah); aturan ¼ juga
+        gagal di 3/3. Baseline tetap. Respons FIS terhadap BI Rate berbeda tanda antar-de-tren, jadi tidak dipakai di Fase 4 (b)
+  - [ ] Fase 4 (b): dampak BI Rate +50 bp ke beban bunga lewat akuntansi *refixing* (data = prasyarat B)
   - [ ] B, prasyarat: profil jatuh tempo dan *refixing* DJPPR; jalur resmi 2027–2031; sumber resmi batas 60% dan 3% PDB
   - [ ] B: simulasi, uji mundur 2015Q4–2023Q4, lalu fan chart
   - [ ] Rutin per kuartal: baris APBN KiTa baru + rincian valas utang 2026Q3 (diperlukan untuk dekomposisi 2026Q4)
