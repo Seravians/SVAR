@@ -7,7 +7,27 @@ gap COVID 2020Q1–Q4 + `IRATE_ADJ` + pergeseran level inflasi 2015Q4, sampel 20
 2026-10-28 (baseline tetap). Event study MSCI tahap 1 selesai 2026-10-28, tahap 2 (rupiah) 2026-10-29,
 peristiwa November ditambahkan 2026-12-23. Premi
 Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (aturan a priori gagal, baseline tetap).
-Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). Blok fiskal: tahap 1
+(data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) disetujui, belum diestimasi. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-23 (sesi ketiga): blok fiskal tahap 1
+- **Lingkup:** permintaan pengguna "Start fiscal block". Data, akuntansi utang, dan desain tahap 2. **Tidak ada estimasi.**
+- **Kode:** `laut.fiskal` (olah + laporan, tanpa jaringan; `unduh` untuk SEKI/SSKI dan cek transkripsi), 7 seri baru di `laut.sources`,
+  `data/raw/fiskal/apbn_kita.csv`, `tests/test_fiskal.py`. Paket baru di `.venv` dan `requirements.txt`: `xlrd` (membaca `.xls` BI).
+- **Hasil** (F426–F429; rincian `metode-fase3.md`):
+  - Bunga/pendapatan 17,6% di 2026Q3, di atas 15% sejak 2023Q2 (basis pemerintah pusat).
+  - Utang/PDB +0,9 pp sejak 2020Q4: bunga, primer, kurs, dan SFA menambah 21,0 pp; pertumbuhan dan inflasi mengurangi 20,0 pp.
+  - i − g = −3,7 pp di 2026Q3 karena deflator, bukan pertumbuhan riil. Rasio tetap tidak turun setahun terakhir karena kurs dan SFA.
+- **Cacat sumber** (F432–F433): IFS kumulatif tanpa keterangan sejak 2020Q3 dan 2001 salinan 2003; QPSD 2015Q2 salinan dan 2024Q3 salah; QGFS ditolak.
+- **Verifikasi:** test **192/192 lolos** (+14). Utang/PDB 41,25% dan 40,31% (resmi 41,26% dan 40,30%). Semua 38 baris transkripsi cocok dengan halaman yang dicatat.
+- **Masalah terbuka:** (1) rincian valas utang 2026Q3 belum ada; (2) profil jatuh tempo dan jalur resmi 2027–2031 belum dicari (prasyarat DSA); (3) profil
+  kuartalan 2005 (bunga) dan 2013 (belanja) lemah.
+
+**Tugas berikutnya (24/12 →):**
+1. **Tugas pengembangan:** estimasi kanal fiskal di SVAR (bagian A, **disetujui pengguna 2026-12-23**, belum dimulai). Aturan putusan dan test ditulis sebelum estimasi.
+2. **Keputusan pengguna:** (a) desain bagian B (stochastic DSA); (b) ikut HIEEC (5/1, US$35) atau tidak.
+3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
+4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
 
 ## 2026-12-23 (sesi kedua): estimasi kanal premi ekuitas
 - **Lingkup:** satu tugas pengembangan atas permintaan pengguna, sesuai desain a priori 2026-11-04 (sampel 2003Q2–2026Q2, n = 93).
@@ -27,11 +47,7 @@ Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 
 - **Masalah terbuka:** (1) arah kausal saham–rupiah di 2026Q2 tidak teridentifikasi dengan restriksi nol kuartalan; (2) `laut.event` dan
   dokumen tahap 2 menulis JISDOR ditetapkan pagi, padahal terbit sore sejak 5/4/2021 (halaman BI perlu dibaca langsung).
 
-**Tugas berikutnya (24/12 →):**
-1. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
-2. **Tugas pengembangan:** blok fiskal (pipeline APBN kuartalan, r − g), bila pengguna setuju.
-3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
-4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
+**Tugas berikutnya:** lihat sesi ketiga 23/12 di atas (blok fiskal tahap 1 selesai).
 
 ## 2026-12-23 (Rabu malam): mengejar workflow yang terlewat 10/11–22/12
 - **Lingkup:** pengguna meminta semua tinjauan berita dan run yang terlewat dan masih bisa dipulihkan. Tidak ada tugas pengembangan.

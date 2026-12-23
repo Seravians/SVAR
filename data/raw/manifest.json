@@ -544,5 +544,94 @@
     "first": "1947-01",
     "last": "2026-11",
     "n": 958
+  },
+  "idn_fis_rev": {
+    "source": "dbnomics",
+    "args": [
+      "IMF",
+      "IFS",
+      "Q.ID.BCG_GR_G01_CA_XDC"
+    ],
+    "desc": "Pendapatan negara, pemerintah pusat (budgetary), juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)",
+    "fetched_utc": "2026-12-23T14:43:57+00:00",
+    "first": "2000Q1",
+    "last": "2023Q2",
+    "n": 94
+  },
+  "idn_fis_tax": {
+    "source": "dbnomics",
+    "args": [
+      "IMF",
+      "IFS",
+      "Q.ID.BCG_GRT_G01_CA_XDC"
+    ],
+    "desc": "Penerimaan perpajakan, pemerintah pusat, juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)",
+    "fetched_utc": "2026-12-23T14:43:59+00:00",
+    "first": "2000Q1",
+    "last": "2023Q2",
+    "n": 94
+  },
+  "idn_fis_int": {
+    "source": "dbnomics",
+    "args": [
+      "IMF",
+      "IFS",
+      "Q.ID.BCG_GEI_G01_CA_XDC"
+    ],
+    "desc": "Pembayaran bunga utang, pemerintah pusat, juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)",
+    "fetched_utc": "2026-12-23T14:44:00+00:00",
+    "first": "2000Q1",
+    "last": "2023Q2",
+    "n": 94
+  },
+  "idn_fis_bal": {
+    "source": "dbnomics",
+    "args": [
+      "IMF",
+      "IFS",
+      "Q.ID.BCG_GXCCB_G01_CA_XDC"
+    ],
+    "desc": "Surplus/defisit kas, pemerintah pusat, juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)",
+    "fetched_utc": "2026-12-23T14:44:02+00:00",
+    "first": "2000Q1",
+    "last": "2023Q2",
+    "n": 94
+  },
+  "idn_debt_cg": {
+    "source": "worldbank",
+    "args": [
+      "DP.DOD.DECT.CR.CG",
+      20
+    ],
+    "desc": "WB QPSD: utang bruto pemerintah pusat, Rp, akhir kuartal (2015Q2 salinan 2014Q2, 2024Q3 salah)",
+    "fetched_utc": "2026-12-23T14:44:07+00:00",
+    "first": "2010Q1",
+    "last": "2026Q2",
+    "n": 66
+  },
+  "idn_debt_cg_fx": {
+    "source": "worldbank",
+    "args": [
+      "DP.DOD.DECF.CR.CG",
+      20
+    ],
+    "desc": "WB QPSD: utang pemerintah pusat berdenominasi valas, Rp, akhir kuartal",
+    "fetched_utc": "2026-12-23T14:44:14+00:00",
+    "first": "2010Q1",
+    "last": "2026Q2",
+    "n": 66
+  },
+  "idn_usd_eop": {
+    "source": "dbnomics",
+    "args": [
+      "IMF",
+      "IFS",
+      "Q.ID.ENDE_XDC_USD_RATE"
+    ],
+    "desc": "Kurs Rp/US$ akhir kuartal (IMF IFS, arsip s.d. 2025Q2; lanjutannya JISDOR)",
+    "fetched_utc": "2026-12-23T14:44:16+00:00",
+    "first": "1967Q1",
+    "last": "2025Q2",
+    "n": 234
   }
 }

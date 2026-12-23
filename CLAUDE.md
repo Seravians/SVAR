@@ -93,7 +93,7 @@ pengguna, backlog): `ROADMAP.md`. Centang di sana saat tugas selesai.
   alasan di `docs/metode-fase3.md`).
 - **Fase 3, ekstensi krisis** (berjalan; desain: `docs/metode-fase3.md`, status per butir: `ROADMAP.md`). Tambahkan blok keuangan,
   fiskal, dan lingkungan. Uji stabilitas 2005Q3, 2016Q3, 2020Q1, dan 2026Q1 selesai 2026-10-24.
-  Hitung dinamika utang r − g.
+  Dinamika utang r − g selesai 2026-12-23 (`laut.fiskal`); kanal fiskal di SVAR disetujui (belum diestimasi), stochastic DSA menunggu persetujuan desain.
 - **Fase 4, skenario.** Buat forecast kondisional untuk (a) MSCI Standalone (besaran guncangan dari event study; pembanding
   outflow: pasif US$5,6 mlr, F006; pasif + aktif US$4,3–13,1 mlr, F156),
   (b) kenaikan BI Rate +50 bp, (c) depresiasi rupiah, (d) karhutla berkepanjangan. Sertakan pita ketidakpastian.
@@ -129,6 +129,7 @@ PYTHONPATH=src .venv/bin/python -m laut.svar                      # SVAR Bab 4: 
 PYTHONPATH=src .venv/bin/python -m laut.markets jisdor-history    # riwayat penuh JISDOR BI sejak 2013 (ekspor Excel) → bi_jisdor.csv
 PYTHONPATH=src .venv/bin/python -m laut.sbn_benchmark             # yield SUN benchmark harian DJPPR 2007– (5/10/15/20 th; cek harga→yield; diperbarui mingguan) → sun_benchmark_harian.csv, sun10y_bulanan.csv
 PYTHONPATH=src .venv/bin/python -m laut.equity                    # indeks saham bulanan Yahoo (IHSG, KOSPI, TAIEX, KLCI, Sensex; bulan berjalan tidak diarsip) + cek IHSG bulanan vs arsip harian → yahoo_1mo_<nama>.csv; lalu `laut.build` untuk EQ_REL (kanal premi ekuitas)
+PYTHONPATH=src .venv/bin/python -m laut.fiskal                    # blok fiskal: APBN kuartalan 2002Q1–, utang, dekomposisi Δ utang/PDB, r − g (tanpa jaringan) → fiskal_kuartalan.csv + output/YYYY-MM-DD/fiskal_*; `laut.fiskal unduh` = SEKI/SSKI + cek transkripsi APBN KiTa terhadap PDF. Kuartal baru: `docs/data.md` "Blok fiskal"
 PYTHONPATH=src .venv/bin/python -m laut.event                     # event study pengumuman MSCI (EIDO/IHSG + plasebo peer + SBN asing + rupiah JISDOR vs FX Asia H.10) → output/YYYY-MM-DD/event_msci*
 PYTHONPATH=src .venv/bin/python -m pytest -q tests                # test
 systemctl --user link $PWD/deploy/systemd/laut-markets{,-alert}.service && systemctl --user enable --now $PWD/deploy/systemd/laut-markets.timer   # pasang timer (setelah mengubah unit: systemctl --user daemon-reload)

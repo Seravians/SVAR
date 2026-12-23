@@ -9,3 +9,5 @@ data/raw/firms/api/*_SP/
 data/backup/
 # Disertasi (rujukan lokal; DOI di CLAUDE.md)
 38180_SOURCE01_3_A.pdf
+# PDF APBN KiTa: bisa diunduh ulang (`laut.fiskal unduh`; sha256 di data/raw/fiskal/manifest.json)
+data/raw/fiskal/kita_pdf/

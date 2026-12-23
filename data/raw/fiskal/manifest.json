@@ -1,0 +1,50 @@
+{
+  "0A507D22-85E0-4666-97A7-0345A0EDE5F7": {
+    "sha256": "343501b970f78ef2cc3e515483a72b26fe172a8f3aa64fc774b646daf051a9d9",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/0A507D22-85E0-4666-97A7-0345A0EDE5F7"
+  },
+  "0D2E0C55-CAB0-4079-BFE8-1CECF76D8C25": {
+    "sha256": "d97f1111b8cc05c4d5c574a2485fa674c88f41d012fa57c75a54f0d21a1cc5fd",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/0D2E0C55-CAB0-4079-BFE8-1CECF76D8C25"
+  },
+  "5191DD57-7234-481F-B086-91D3DB56FBD4": {
+    "sha256": "6416121c64c8b8eaf55c93d10f1a410f2bb78f235319075c0ec42c97d8cd63ee",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/5191DD57-7234-481F-B086-91D3DB56FBD4"
+  },
+  "80C5E9DF-A324-4411-B088-4714479A7418": {
+    "sha256": "e52591a18037500dcc261843c6ec17367094c5aede9f94b28271ddd945fd1d2f",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/80C5E9DF-A324-4411-B088-4714479A7418"
+  },
+  "A8C3771A-0803-4AFC-904A-52570E09A8DB": {
+    "sha256": "9600a7792425b70ea1eea1e65d591f42ccdec2edd4f4f1884b7a00c3e68057b5",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/A8C3771A-0803-4AFC-904A-52570E09A8DB"
+  },
+  "DBFD3119-B9A4-4550-88B6-8117068A6322": {
+    "sha256": "d96e25531b4c89d4dc8b8221e20690368667146cb24771a548a356ca78dd8f26",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/DBFD3119-B9A4-4550-88B6-8117068A6322"
+  },
+  "F420EAB5-E41A-4DDC-84E9-E17B7F9F262F": {
+    "sha256": "b59c99f8f586b6acdb2e3a924b9eff7ead0da56b3cb3788d2d3909fb47a593a8",
+    "url": "https://api-djppr.kemenkeu.go.id/web/api/v1/media/F420EAB5-E41A-4DDC-84E9-E17B7F9F262F"
+  },
+  "seki_4_1.xls": {
+    "fetched_utc": "2026-12-23T14:43:56+00:00",
+    "sha256": "b7652b46a7da53f9b72dcf221fca8718d3e5cda7434a95c289c5d20b59f7b8a8",
+    "url": "https://www.bi.go.id/SEKI/tabel/TABEL4_1.xls"
+  },
+  "seki_4_2.xls": {
+    "fetched_utc": "2026-12-23T14:43:56+00:00",
+    "sha256": "b211b970766ebc33b7332fedd7bb5c4e30e81f34c12db12c0ae8eb428ae636be",
+    "url": "https://www.bi.go.id/SEKI/tabel/TABEL4_2.xls"
+  },
+  "seki_4_3.xls": {
+    "fetched_utc": "2026-12-23T14:43:56+00:00",
+    "sha256": "72ab3ca5f5bb5cb2556b58a91bda03304d9e44de5342c6de5fd3dd1fc5d8464f",
+    "url": "https://www.bi.go.id/SEKI/tabel/TABEL4_3.xls"
+  },
+  "sski_15.xls": {
+    "fetched_utc": "2026-12-23T14:43:56+00:00",
+    "sha256": "fb728b5cc3d535e1d1dfd774ad966d1755557890543ea24fd96c0f354dfc95e7",
+    "url": "https://www.bi.go.id/id/statistik/ekonomi-keuangan/sski/Documents/Tabel_15.xls"
+  }
+}

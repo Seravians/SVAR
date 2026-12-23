@@ -244,14 +244,52 @@ pemekaran 2022) + buffer pantai 0,02°.
   dan sensor/ambang sendiri, jadi angka harian tidak bisa langsung dibandingkan. NRT diganti SP ±2–3 bulan kemudian,
   jadi angka kuartal berjalan masih bisa direvisi kecil.
 
+## Blok fiskal (`data/processed/fiskal_kuartalan.csv`, 2002Q1–2026Q3)
+
+Dibuat `laut.fiskal` (2026-12-23). Pemerintah **pusat**, triliun Rp. Arus per kuartal; stok utang dan kurs di akhir kuartal.
+
+| Kolom | Isi |
+|-------|-----|
+| `rev`, `tax`, `int`, `bal`, `pb` | pendapatan negara dan hibah; perpajakan (termasuk kepabeanan dan cukai); bunga; saldo; keseimbangan primer = saldo + bunga |
+| `mutu` | selisih arus kuartalan terhadap LKPP sebelum patokan: `baik` ≤1%, `sedang` ≤5%, `lemah` >5%, `belum diaudit` |
+| `debt`, `debt_fx`, `sumber_utang` | utang total dan valas; sumbernya |
+| `eop`, `gdp4`, `rgdp4` | Rp/US$ akhir kuartal; PDB nominal dan riil, jumlah empat kuartal (IMF QNEA) |
+| `int_rev`, `int_tax`, `pb_gdp`, `bal_gdp`, `debt_gdp`, `fx_share` | rasio %, arus dijumlahkan empat kuartal |
+
+**Sumber.**
+- **Arus 2002Q1–2023Q2:** arsip IMF IFS lewat DBnomics (`idn_fis_*`). **Arus 2023Q3–:** APBN KiTa, ditranskripsi ke `data/raw/fiskal/apbn_kita.csv`
+  dengan GUID dan halaman. `laut.fiskal unduh` memeriksa bahwa setiap angka tercetak di halaman itu (38 baris, semua cocok). Lima baris 2026Q3 berasal
+  dari ledger (F009, F011, F312). Kuartal IV 2023–2025 = LKPP setahun dikurangi kumulatif September.
+- **Patokan:** SEKI IV.1–IV.3 (LKPP). Arus tahun lengkap diskalakan proporsional; saldo = pendapatan − belanja.
+- **Utang:** World Bank QPSD 2010Q1–; SSKI Tabel 15 untuk 2021Q1–2024Q4 (SSKI berhenti Desember 2024); 2026Q3 sementara dari F398.
+- **Bunga** = keseimbangan primer − saldo bila tidak dicetak (cara F396). Bila dicetak, keduanya harus cocok (toleransi 0,15 T).
+
+**Cacat sumber dan perlakuannya.** `tests/test_fiskal.py` gagal bila cacat bertanda * diperbaiki sumbernya, supaya koreksinya ditinjau ulang.
+- IFS **2001 = salinan 2003***, dan 2000 memuat tahun anggaran April–Desember. Keduanya tidak dipakai.
+- IFS **kumulatif sejak 2020Q3*** tanpa keterangan. Didiferensikan; jumlah setahun kembali cocok dengan LKPP (≤0,5%).
+- IFS **bunga 2005 −17,4%** dan **belanja 2013 −17,5%** terhadap LKPP. Totalnya dipatok, tetapi profil kuartalan dua tahun itu lemah.
+- QPSD **2015Q2 = salinan 2014Q2*** (2.507,52). Dipakai 2.864,18 (Bappenas, Laporan Ekonomi TW II 2015).
+- QPSD 2024Q3 9.142,47, padahal SSKI dan APBN KiTa 8.473,90. Ini salah satu alasan SSKI dipakai untuk 2021–2024.
+- **IMF QGFS ditolak:** sejak 2020 kumulatifnya didiferensikan dengan cara salah (bunga 2022 berjumlah 572 T; LKPP 386 T).
+
+**Validasi.** Utang/PDB 2026Q2 41,25% (resmi 41,26%, F007) dan 2026Q3 40,31% (resmi 40,30%, F398). Pendapatan kumulatif IFS terhadap teks APBN KiTa
+untuk 16 kuartal 2018–2023: selisih ≤0,15%, kecuali 2022Q2 (+1,4%) dan 2023Q1 (−0,4%).
+
+**Batasan.** (1) APBN KiTa merevisi angka lama: keseimbangan primer Q1 2025 17,5 T di edisi TW III 2025, 21,9 T di edisi TW I 2026. Pendapatan, saldo, dan
+primer selalu diambil dari edisi yang sama. (2) Valuasi valas memakai US$ saja; bagian yen dan euro jatuh ke residu. (3) Belum ada utang kuartalan
+sebelum 2010. (4) Belum ada profil jatuh tempo dan *refixing*. (5) Angka 2026 belum diaudit.
+
+**Menambah kuartal:** tulis baris di `apbn_kita.csv`, jalankan `laut.sources idn_debt_cg idn_debt_cg_fx`, `laut.fiskal unduh`, lalu `laut.fiskal`. Rincian valas
+2026Q3 harus terisi lebih dulu supaya dekomposisi 2026Q4 bisa dihitung.
+
 ## Belum tersedia
 - **PDB pengeluaran ADHK 2000, triwulanan 2000–2014** (uji vintage RGNESA, Fase 2): BPS tabel dinamis 1634
   `bps.go.id/id/statistics-table/2/MTYzNCMy/` ("[Seri 2000] 2. PDB Triwulanan Atas Dasar Harga Konstan Menurut
   Pengeluaran"; ADHB = tabel 1624). Halaman hanya menyajikan 2014 tanpa interaksi. Pilihan: kunci WebAPI BPS
   (`webapi.bps.go.id`, gratis, `var/1634/th/100:111`) atau unduhan manual per tahun ke `data/raw/bps_seri2000/`.
   Salinan data.go.id (paket `seri-2000-2-pdb-triwulanan-...`) menunjuk ke IP privat dan tidak bisa diunduh.
-- Blok krisis (Fase 3): IHSG, yield SBN 10 th (arsip harian PHEI baru mulai 2026-10-19), CDS 5 th, dan beban bunga
-  APBN. Kepemilikan SBN harian sudah tersedia (lihat di atas). Lihat `docs/metode-fase3.md` untuk sumber dan metode.
+- Blok krisis (Fase 3): IHSG, yield SBN 10 th (arsip harian PHEI baru mulai 2026-10-19), dan CDS 5 th. Beban bunga APBN
+  tersedia sejak 2026-12-23 ("Blok fiskal"). Kepemilikan SBN harian sudah tersedia (lihat di atas). Lihat `docs/metode-fase3.md` untuk sumber dan metode.
 - **Yield SBN 10 th 2003Q2–2007Q1** (premi Indonesia untuk awal sampel SVAR). Sejak 2026-11-01, 2007-03 s.d. terbaru
   tersedia dari DJPPR (`laut.sbn_benchmark`), jadi kanal premi diuji di 2007Q4–2026Q2 (n = 75; data 2007Q2 + 2 lag). Sudah dicek dan tidak
   memadai: ADB AsianBondsOnline (portal hanya spread 2y–10y dan volatilitas, 2006–), BI SSKI Tabel 15 (akhir bulan

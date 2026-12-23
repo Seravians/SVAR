@@ -225,6 +225,21 @@ CATALOG: dict[str, tuple] = {
     "idn_gdp_nom_sa": (imf, ("QNEA", "IDN.B1GQ.V.SA.XDC.Q"), "PDB nominal SA, Rp"),
     "idn_usd_rate": (bis, ("WS_XRU", "M.ID.IDR.A"), "Kurs Rp/US$, rata-rata bulanan (BIS)"),
     "us_tbill_3m": (fred, ("TB3MS",), "US 3-month Treasury bill, % (proksi r* Bab 5)"),
+    # Blok fiskal (Fase 3, `laut.fiskal`). Arsip IFS berhenti 2023Q2; 2001 salinan 2003, dan kumulatif sejak 2020Q3
+    "idn_fis_rev": (dbnomics, ("IMF", "IFS", "Q.ID.BCG_GR_G01_CA_XDC"),
+                    "Pendapatan negara, pemerintah pusat (budgetary), juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)"),
+    "idn_fis_tax": (dbnomics, ("IMF", "IFS", "Q.ID.BCG_GRT_G01_CA_XDC"),
+                    "Penerimaan perpajakan, pemerintah pusat, juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)"),
+    "idn_fis_int": (dbnomics, ("IMF", "IFS", "Q.ID.BCG_GEI_G01_CA_XDC"),
+                    "Pembayaran bunga utang, pemerintah pusat, juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)"),
+    "idn_fis_bal": (dbnomics, ("IMF", "IFS", "Q.ID.BCG_GXCCB_G01_CA_XDC"),
+                    "Surplus/defisit kas, pemerintah pusat, juta Rp (IMF IFS, arsip; kumulatif sejak 2020Q3)"),
+    "idn_debt_cg": (worldbank, ("DP.DOD.DECT.CR.CG", 20),
+                    "WB QPSD: utang bruto pemerintah pusat, Rp, akhir kuartal (2015Q2 salinan 2014Q2, 2024Q3 salah)"),
+    "idn_debt_cg_fx": (worldbank, ("DP.DOD.DECF.CR.CG", 20),
+                       "WB QPSD: utang pemerintah pusat berdenominasi valas, Rp, akhir kuartal"),
+    "idn_usd_eop": (dbnomics, ("IMF", "IFS", "Q.ID.ENDE_XDC_USD_RATE"),
+                    "Kurs Rp/US$ akhir kuartal (IMF IFS, arsip s.d. 2025Q2; lanjutannya JISDOR)"),
     # Kurs mitra (mata uang lokal per US$, rata-rata bulanan) untuk varian rupiah WRGDPSA (disertasi §3.5)
     **{f"{c}_usd_rate": (bis, ("WS_XRU", f"M.{iso}.{cur}.A"), f"Kurs {cur}/US$, rata-rata bulanan (BIS)")
        for c, iso, cur in [("chn", "CN", "CNY"), ("jpn", "JP", "JPY"), ("sgp", "SG", "SGD"), ("ea", "XM", "EUR"),

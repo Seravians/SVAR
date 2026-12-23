@@ -32,7 +32,7 @@ Karena itu tidak ada satu metode yang cukup. Yang dibutuhkan adalah kombinasi al
 |--------------------------|-----------------|------|
 | #1 Sensitivitas output gap | BN (AR(4)), HP, Hamilton, dan fungsi produksi; bandingkan IRF Bab 5 | QNEA (ada) |
 | #2 Kointegrasi jangka panjang | VECM untuk sampel 2000–2026 (n≈106) sebagai robustness, bukan model utama | ada |
-| #3 Variabel fiskal di SVAR moneter | Blok fiskal: bunga/penerimaan, defisit primer, utang/PDB; generalisasi pers. 5.13 ke utang pemerintah | APBN KiTa/DJPPR (perlu pipeline kuartalan) |
+| #3 Variabel fiskal di SVAR moneter | Blok fiskal: bunga/penerimaan, defisit primer, utang/PDB; generalisasi pers. 5.13 ke utang pemerintah | `laut.fiskal` ✅ 2026-12-23 (2002Q1–2026Q3) |
 | #4 Interaksi moneter–fiskal | Skenario bersama BI Rate × defisit (Fase 4); model mikrofondasi di luar cakupan | — |
 | Penguji: kelebihan likuiditas eksplisit | Rasio SBN bank (DJPPR, harian sejak 2014) + instrumen BI ÷ DPK/aset bank; masuk persamaan kredit (5.14) | DJPPR (ada); DPK/aset bank (SPI OJK, belum) |
 
@@ -98,7 +98,10 @@ Karena itu tidak ada satu metode yang cukup. Yang dibutuhkan adalah kombinasi al
 - **Mengapa penting:** fakta F007–F011 menunjukkan **rasio utang/PDB rendah (41%), tapi bunga sudah menyerap 28% pajak**.
   Fan chart bisa menjawab pertanyaan yang benar: berapa probabilitas bunga/penerimaan melewati ambang tertentu jika
   yield SBN naik X bp setelah downgrade MSCI.
-- **Celah:** spesifikasi guncangan r − g stokastik versi IMF terbaru (MAC DSA 2021) belum dibaca.
+- **Versi IMF terbaru (SRDSF, dibaca lewat kutipan 2026-12-23):** fan chart memakai *block bootstrap* data tahunan: blok dua tahun berurutan dari
+  semua penggerak utang, tiga blok untuk enam tahun, 10.000 jalur, lalu guncangan tanpa rata-rata ditambahkan ke baseline
+  ([Staff Guidance Note, 8/8/2022, par. 58–61](https://www.imf.org/-/media/files/publications/pp/2022/english/ppea2022039.pdf)). SFA opsional. Dipakai sebagai
+  pembanding di desain blok fiskal (bagian B). Dokumennya belum dibaca penuh.
 
 ### 4. Capital flows at risk (regresi kuantil)
 - **Apa:** distribusi arus portofolio ke depan, bersyarat pada kondisi keuangan global dan variabel domestik.
@@ -880,6 +883,73 @@ tidak diubah setelah melihat hasil. Cek kedua ujung Tahap 2 lolos (selisih ≤ 0
   koefisien (a) akan melebih-lebihkan dampak langsung. Selang ini hanya mencakup dampak langsung enam hari bursa, termasuk respons
   BI; arus keluar bertahap tidak tercakup dan perlu asumsi sendiri.
 - **Yang bisa mengubah kesimpulan:** peristiwa baru (review Februari dan Mei, keputusan ≤30/6/2027). Aturan dan kode tidak perlu diubah.
+
+**Blok fiskal tahap 1: data dan akuntansi utang (2026-12-23, `laut.fiskal`; `output/2026-12-23/fiskal_*`).** Identitas akuntansi, bukan estimasi, jadi tidak
+memerlukan aturan a priori. Sumber dan cacat data: `docs/data.md`.
+- **Generalisasi pers. (5.13) ke utang pemerintah pusat:** D_t = D_{t−1} + bunga − primer + (E_t/E_{t−1} − 1)·D^{valas}_{t−1} + SFA_t, dibagi PDB nominal
+  empat kuartal. Identitasnya eksak; SFA (*stock-flow adjustment*) adalah residu.
+- **Bunga/pendapatan 17,6% di 2026Q3** (jumlah empat kuartal). Titik terendah 7,4% (2013Q1); puncak sejak 2004 19,3% (2021Q1), lalu 19,1% (2025Q3) dan 19,0%
+  (2026Q1). Di atas 15% selama 14 kuartal berturut-turut sejak 2023Q2, **basis pemerintah pusat**. Ambang S&P (F409) memakai *general government*.
+- **Utang/PDB hanya naik 0,9 pp dari 2020Q4 ke 2026Q3**, tetapi komponennya besar (pp PDB):
+
+  | Primer | Bunga | Pertumbuhan riil | Inflasi (deflator) | Kurs | SFA | Total |
+  |---|---|---|---|---|---|---|
+  | +2,5 | +12,6 | −10,8 | −9,2 | +2,8 | +3,1 | +0,9 |
+
+- **i − g = −3,7 pp di 2026Q3** (bunga efektif 6,0%, PDB nominal +9,7%), karena deflator naik 4,1%, bukan karena pertumbuhan riil (5,4%). Setahun sebelumnya
+  −1,2 pp, dan di 2024Q1–Q4 positif (0,0 s.d. 1,3 pp). Dengan yield SUN 10 th 7,16%, selisih marjinalnya −2,6 pp.
+- **Selisih yang negatif belum menurunkan rasio.** Keseimbangan primer penstabil −1,35% PDB dan aktualnya −0,19%, jadi rasio seharusnya turun ±1,2 pp dalam
+  setahun. Kenyataannya tetap (40,30 → 40,31): pelemahan kurs dan SFA menghabiskan seluruh selisih itu.
+- **Kepekaan mekanis:** depresiasi 10% menambah utang/PDB 1,25 pp (porsi valas 30,3%, 2026Q2). SFA rata-rata +0,41 pp per tahun (2011–2025 tanpa 2020, SD 0,47),
+  jadi proyeksi dengan SFA nol cenderung terlalu rendah.
+
+**Desain a priori blok fiskal tahap 2 (diusulkan 2026-12-23; BELUM DIESTIMASI). Bagian A disetujui pengguna 2026-12-23; bagian B belum diputuskan.** Dua bagian yang berdiri sendiri.
+
+***Bagian A: kanal fiskal di SVAR (saran #3 disertasi).***
+- **Pertanyaan:** apakah beban bunga pemerintah menjelaskan depresiasi riil 2024–2026 lewat premi risiko? Di (5.19), ζ bergantung pada d̂ (ULN/PDB). Di sini
+  penentunya diganti dengan bunga/pendapatan pemerintah pusat, `FIS`.
+- **Ukuran:** `int_rev` (jumlah empat kuartal, %), di-de-tren dengan metode yang sama seperti variabel lain karena (5.19) ditulis dalam gap. Utang/PDB tidak
+  dipakai: serinya baru mulai 2010, terlalu pendek untuk 11 persamaan.
+- **Sampel:** `int_rev` mulai 2002Q4. Hamilton memakan 11 kuartal dan VAR dua lag, jadi **2006Q1–2026Q3, n = 83**. Baseline dan ketiga de-tren diestimasi ulang di sampel
+  itu. Profil bunga 2005 yang lemah masih masuk lewat lag awal dan jumlah empat kuartal 2006Q1–Q3, jadi dilaporkan juga sampel mulai 2007Q2. Tahun 2013 tidak
+  bermasalah (yang lemah belanjanya, bukan bunga atau pendapatan).
+- **Identifikasi, dua urutan:**
+  - (a) *Utama:* … IRATE → FIS → REER. Bunga kuartal ini adalah kupon utang lama, dan dampak langsung kurs kecil sekali: porsi bunga valas 7,1% (F009), sehingga
+    depresiasi 1% menaikkan `int_rev` 0,003 pp di kuartal yang sama. Sisi pendapatan migas belum dihitung.
+  - (b) *Kedua:* FIS terakhir. Realisasi APBN terbit sesudah bulannya berakhir, jadi pasar bisa saja baru bereaksi di kuartal berikutnya.
+- **Restriksi per persamaan:**
+  - FIS memuat secara kontemporer semua variabel sebelum dirinya, karena PDB, harga, komoditas, dan suku bunga adalah komponen rasionya; ditambah lag semua variabel.
+  - FIS masuk secara kontemporer hanya di REER (UIP dengan premi), dan sebagai lag di semua persamaan domestik.
+  - Blok luar negeri tidak berubah. Dummy COVID yang sama dengan REER.
+- **Tanda a priori:** guncangan FIS positif → REER turun. Absorpsi turun dan IRATE naik diperkirakan, tetapi tidak dijadikan syarat.
+- **Cek validitas persamaan FIS (dibaca lebih dulu):** guncangan COMM dan PDB positif harus menurunkan FIS dalam empat kuartal di 3/3 de-tren. Bila tidak, hasil A ditulis
+  "persamaan fiskal tidak teridentifikasi" dan HD-nya tidak ditafsirkan.
+- **Aturan keputusan:** sama dengan kanal spread dan ekuitas. Kontribusi FIS ≥ ¼ galat HD REER 2024Q1–2026Q3, tanda sama, 3/3 de-tren, modulus < 1. Bila (a) lolos dan (b)
+  < ¼, ditulis "lolos, bergantung urutan". Baseline tidak diubah di langkah ini.
+- **Kepekaan (bukan jalan kedua untuk lolos):** `int_tax`; rasio kuartalan yang disesuaikan musiman, karena jumlah empat kuartal menimbulkan autokorelasi buatan.
+- **Keluaran yang dipakai apa pun putusannya:** respons FIS terhadap guncangan IRATE, bahan skenario Fase 4 (b) (BI Rate +50 bp).
+- **Transparansi, desain ini tidak buta:** `int_rev` sudah terlihat *turun* dari 19,0 ke 17,6 selama 2026, saat rupiah melemah. **Dugaan saya: A tidak lolos.** FIS
+  hanya mungkin berperan di 2024–2025.
+- **Keterbatasan:** yang diukur adalah realisasi, bukan berita. Rencana anggaran diketahui pasar lebih dulu (Leeper, Walker & Yang), sehingga guncangan FIS bisa salah waktu.
+
+***Bagian B: stochastic DSA.***
+- **Pertanyaan:** seberapa besar peluang bunga/pendapatan dan utang/PDB melewati ambang sampai 2031Q4? `int_rev` sudah di atas 15%, jadi P(>15%) tidak informatif.
+  Yang dilaporkan: **P(kembali <15%)**, **P(>20%)**, P(utang/PDB >60%), dan peluang utang tidak stabil.
+- **Mesin:** identitas tahap 1, per kuartal, 2026Q4–2031Q4, 10.000 jalur, seed tetap. Bunga efektif menyesuaikan bertahap ke yield pasar menurut porsi *refixing*.
+- **Titik tengah** dari proyeksi resmi (PDB, inflasi, keseimbangan primer). Model hanya memberi sebaran, bukan arah.
+- **Dua sumber guncangan:**
+  - (B1) vektor residual `baseline_2026` diambil bersama, supaya korelasi PDB, inflasi, suku bunga, dan REER terjaga. Dummy COVID menghapus dua kuartal terburuk, jadi ekornya
+    terlalu tipis.
+  - (B2) pembanding cara IMF: blok dua tahun dari penggerak utang historis (pertumbuhan, bunga, primer, kurs, inflasi), 2010–2026. COVID ikut.
+- **Primer:** jalur resmi tetap, dan sebagai pembanding aturan reaksi terhadap utang (Bohn 1998; Celasun dkk. 2006). **SFA:** rata-rata historis +0,41 pp per tahun, dan nol.
+- **Uji sebelum dipakai:** simulasi mundur dari 2015Q4–2023Q4 (9 titik awal, horizon 4 dan 8 kuartal). Pita 80% harus memuat realisasi di ≥ 11 dari 18 pasangan, terpisah untuk
+  utang/PDB dan bunga/pendapatan. Bila gagal, fan chart hanya ilustrasi dan peluangnya tidak dikutip di paper.
+- **Prasyarat data, belum ada:** (1) profil jatuh tempo dan *refixing* dari DJPPR; (2) jalur resmi 2027–2031; (3) sumber resmi batas 60% dan 3% PDB untuk ledger; (4) konversi
+  pemerintah pusat → *general government* bila ambang S&P mau dipakai. Tanpa (1) dan (2), B tidak dimulai.
+
+**Rujukan** (metadata dicek di Crossref 23/12; isi lengkap belum dibaca): Blanchard & Perotti 2002 (10.1162/003355302320935043) untuk identifikasi fiskal dengan informasi kelembagaan;
+Favero & Giavazzi 2007 (10.3386/w12822) untuk VAR fiskal yang memuat utang; Leeper, Walker & Yang 2009 (10.3386/w14630); Bohn 1998 (10.1162/003355398555793); Celasun,
+Debrun & Ostry 2006 (10.5089/9781451863277.001).
 
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
