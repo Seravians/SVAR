@@ -125,10 +125,11 @@ def tabel_svar(r: pd.DataFrame, shock: str, horizons: tuple[int, ...] = H_LAPOR)
     for (resp, h), g in r.groupby(["respons", "h"], sort=False):
         b = g[g["de_tren"] == base].set_index("awal")
         tanda = np.sign(b["nilai"])
-        sama = tanda.nunique() == 1 and tanda.iloc[0] != 0
+        nol = b["nilai"].abs().max() < 1e-9          # urutan rekursif: respons dampak nol menurut konstruksi
+        sama = tanda.nunique() == 1 and not nol
         row = {"respons": resp, "h": h, "min": b["nilai"].min(), "maks": b["nilai"].max(),
-               "arah": ("naik" if tanda.iloc[0] > 0 else "turun") if sama else "tidak teridentifikasi",
-               "pita_tanpa_nol": int(((b["p05"] > 0) | (b["p95"] < 0)).sum())}
+               "arah": "nol menurut urutan" if nol else ("naik" if tanda.iloc[0] > 0 else "turun") if sama else "tidak teridentifikasi",
+               "pita_tanpa_nol": 0 if nol else int(((b["p05"] > 0) | (b["p95"] < 0)).sum())}
         for t in svar.STAB_TRENDS:
             if t != base:
                 row[f"tanda_{t}"] = int((np.sign(g.loc[g["de_tren"] == t, "nilai"]) == tanda.iloc[0]).sum()) if sama else None

@@ -79,3 +79,9 @@ def test_direction_is_reported_only_when_all_four_sample_starts_agree():
     assert (t.at["EXRATE", "min"], t.at["EXRATE", "maks"], t.at["EXRATE", "pita_tanpa_nol"]) == (-4.0, -1.0, 3)
     assert t.at["EXRATE", "tanda_hp"] == 3 and t.at["EXRATE", "tanda_kinked"] == 4
     assert t.at["EXRATE", "2003Q2"] == "-1.00 [-3.00; 0.50]"
+
+
+def test_responses_that_are_zero_by_ordering_are_labelled_as_such():
+    r = pd.DataFrame([{"shock": "IRATE", "respons": "RGDPSA", "h": 0, "nilai": 1e-15 * (-1) ** i, "p05": -1e-15, "p95": 1e-15, "de_tren": t, "awal": s}
+                      for t in svar.STAB_TRENDS for i, s in enumerate(svar.START_DATES)])
+    assert sk.tabel_svar(r, "IRATE", (0,)).at[0, "arah"] == "nol menurut urutan"

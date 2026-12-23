@@ -1159,6 +1159,34 @@ Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan 
 - ***SVAR:*** `svar.start_fits` × `START_SHOCKS`, 500 ulangan bootstrap untuk de-tren baseline, h = 0, 1, 2, 4, 8. Satuan (c) = REER −10 poin log: sama dengan depresiasi nominal 10% hanya bila harga belum bergerak. Model linear,
   jadi bisa diskalakan. Kolom `arah` diisi hanya bila tanda sama di keempat awal sampel; `tanda_hp` dan `tanda_kinked` = jumlah awal sampel yang bertanda sama dengan arah itu.
 
+**Hasil skenario (b), BI Rate +50 bp (2026-12-23; `output/2026-12-23/skenario_birate_*.csv`, `skenario_dinamis.csv`, `skenario_svar.png`).**
+- **Akuntansi statis, posisi 30 Sep 2026** (triliun Rp; penerusan adalah asumsi):
+
+  | Blok | Paparan | Setahun penuh, 50% | Setahun penuh, 100% | 12 bulan pertama, 100% |
+  |---|---|---|---|---|
+  | (A) SBN mengambang | 501,0 (461,0) | 1,3 (1,2) | 2,5 (2,3) | 2,1 (1,9) |
+  | (B) SBN rupiah jatuh tempo ≤1 tahun | 580,2 | 1,5 | 2,9 | 1,6 |
+  | (C) Pembiayaan baru, porsi rupiah | 661,5 | 1,7 | 3,3 | 1,7 |
+  | **Jumlah** | **1.742,7** | **4,4** | **8,7** | **5,3** |
+
+  Pada penerusan 0% dampaknya nol. Pada 100%, setahun penuh = **0,25 pp pendapatan** dan 1,3% bunga UU 2027.
+- **Pembanding resmi:** NK 2026 (F455) menyiratkan +9,5 T untuk yield +50 bp. Besarnya sebanding dengan 8,7 T di sini, tetapi cakupannya berbeda: angka resmi hanya untuk SBN 10 tahun, angka ini memuat kupon mengambang.
+- **Dinamis (permanen sejak 2027Q1, penerusan 100%):** bunga/pendapatan +0,12 pp di 2027 dan **+0,8 pp di 2031Q4**; utang/PDB +0,3 pp di 2031Q4. Pada penerusan 50% kira-kira separuhnya. Dampak besar baru
+  datang ketika stok lama berganti.
+- **SVAR, empat awal sampel** (Hamilton; rentang titik estimasi; tabel lengkap dengan pita 90% di CSV):
+
+  | Respons | h = 1 | h = 4 | h = 8 |
+  |---|---|---|---|
+  | REER (poin log; dampak h = 0: turun, −1,01 s.d. −0,29) | −1,53 s.d. 0,36, tidak teridentifikasi | naik, 0,15 s.d. 1,43 | naik, 0,42 s.d. 1,48 |
+  | Absorpsi | −0,03 s.d. 0,23, tidak teridentifikasi | turun, −0,27 s.d. −0,10 | turun, −0,37 s.d. −0,12 |
+  | PDB | −0,05 s.d. 0,21, tidak teridentifikasi | −0,25 s.d. 0,10, tidak teridentifikasi | turun, −0,31 s.d. −0,12 |
+  | Inflasi (pp) | turun, −0,11 s.d. 0,00 | −0,09 s.d. 0,17, tidak teridentifikasi | turun, −0,09 s.d. −0,02 |
+
+  - Rupiah riil melemah di dampak dan menguat di h = 8, sama tandanya di HP dan tren patah (4 dari 4). Hanya 1 (h = 0) dan 3 (h = 8) dari 4 pita 90% yang tidak memuat nol.
+  - **Penurunan PDB dan absorpsi bergantung pada filter Hamilton.** Di h = 8, tanda PDB sama hanya di 1 dari 4 awal sampel HP dan 0 dari 4 tren patah; absorpsi 2 dan 1. Jadi biaya output kenaikan BI Rate tidak bisa
+    disebut sebagai temuan.
+  - Inflasi turun di h = 8 di 12 dari 12 kombinasi, tetapi kecil dan semua pita memuat nol.
+
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran
    level inflasi 2015Q4 di CPIPI (`baseline_2026()`), sampel 2003Q2–2026Q3, plus uji stabilitas (2005Q3,
