@@ -1,0 +1,13 @@
+de_tren,awal,alasan,n,maks_modulus,IRATE→RGNESA,IRATE→RGDPSA,IRATE→CPIPI,IRATE→EXRATE
+hamilton,2003Q2,baseline (awal data de-tren Hamilton),94,0.898658,-0.123481,-0.0723822,-0.0690413,0.846705
+hamilton,2005Q3,BI rate menjadi suku bunga acuan,85,0.948056,-0.230156,-0.186649,0.0365057,0.521882
+hamilton,2006Q1,sampel kanal fiskal,83,0.949477,-0.185055,-0.148428,0.0473843,-0.569099
+hamilton,2007Q4,sampel kanal premi Indonesia,76,0.971008,0.118448,0.111806,0.0913514,-0.804457
+hp,2003Q2,baseline (awal data de-tren Hamilton),94,0.906585,0.0527836,0.0470631,0.0678915,-0.736578
+hp,2005Q3,BI rate menjadi suku bunga acuan,85,0.970588,0.0531664,0.0498323,0.0611787,-0.793849
+hp,2006Q1,sampel kanal fiskal,83,0.964833,0.0825894,0.0509719,0.0530313,-0.817151
+hp,2007Q4,sampel kanal premi Indonesia,76,0.972111,0.0698304,0.0892273,0.0720055,-1.25573
+kinked,2003Q2,baseline (awal data de-tren Hamilton),94,0.955999,0.0683534,0.0618136,0.0686139,-0.678434
+kinked,2005Q3,BI rate menjadi suku bunga acuan,85,0.968818,0.110216,0.0609625,0.0770444,-0.749712
+kinked,2006Q1,sampel kanal fiskal,83,0.956075,0.124092,0.0563431,0.0733455,-0.803736
+kinked,2007Q4,sampel kanal premi Indonesia,76,0.997188,0.109331,0.130221,0.160919,-1.3585

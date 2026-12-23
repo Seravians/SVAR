@@ -17,8 +17,10 @@ Pemakaian: PYTHONPATH=src .venv/bin/python -m laut.svar  → output/YYYY-MM-DD/s
 from __future__ import annotations
 
 import re
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field, replace
 from datetime import date
+from functools import partial
 
 import numpy as np
 import pandas as pd
@@ -1637,6 +1639,54 @@ def fiscal_report(levels: pd.DataFrame) -> pd.DataFrame:
     return fr
 
 
+# ---------------------------------------------------------------- kepekaan awal sampel baseline
+
+# Tanda IRATE→REER baseline berubah menurut awal sampel (ditemukan 2026-12-23). Keputusan pengguna 2026-12-23: dilaporkan di
+# paper, dan skenario Fase 4 (b)/(c) dijalankan di semua awal sampel ini, bukan hanya baseline (metode-fase3.md). Tanggalnya
+# sudah dipakai proyek ini untuk alasan lain sebelum kepekaan ini diketahui, jadi tidak dipilih dari hasilnya.
+START_DATES = {"2003Q2": "baseline (awal data de-tren Hamilton)", "2005Q3": "BI rate menjadi suku bunga acuan",
+               FISCAL_START: "sampel kanal fiskal", PREMIUM_START: "sampel kanal premi Indonesia"}
+# guncangan → besaran di dampak. BI Rate +50 bp = skenario (b). REER −10 (log ×100) hanya satuan acuan bagi (c): model linear.
+START_SHOCKS = {"IRATE": 0.5, "EXRATE": -10.0}
+START_RESPONSES = ["EXRATE", "RGNESA", "RGDPSA", "CPIPI", "IRATE"]
+
+
+def start_fits(levels: pd.DataFrame, trends: tuple[str, ...] = STAB_TRENDS, end: str = BRIDGE_END) -> dict:
+    """{(de-tren, awal sampel): baseline 2026}; hanya awal sampel yang berbeda, de-tren tetap 2000Q1–`end`."""
+    out = {}
+    for trend in trends:
+        d = prepare(levels, trend_sample=("2000Q1", end), dummies=BASE_DUMMIES, **{**BASELINE_2026, "trend": trend})
+        for start in START_DATES:
+            out[(trend, start)] = fit(d, drop_idle_dummies(baseline_spec_2026(), d, (start, end)), (start, end))
+    return out
+
+
+def start_responses(fits: dict, boots: dict | None = None) -> pd.DataFrame:
+    """Respons START_RESPONSES terhadap START_SHOCKS, h = 0..PEAK_H; pita bila `boots` memuat kunci fit itu."""
+    rows = [scaled_response(f, shock, r, size, (boots or {}).get(key)).assign(de_tren=key[0], awal=key[1])
+            for key, f in fits.items() for shock, size in START_SHOCKS.items() for r in START_RESPONSES if r != shock]
+    return pd.concat(rows, ignore_index=True)
+
+
+def start_report(levels: pd.DataFrame, reps: int = 500) -> pd.DataFrame:
+    """Tulis output/…/svar_awal_sampel*.csv. Bootstrap de-tren baseline, satu proses per awal sampel."""
+    fits = start_fits(levels)
+    ind = pd.DataFrame([{"de_tren": t, "awal": s, "alasan": START_DATES[s], "n": len(f.index), "maks_modulus": companion_max_modulus(f),
+                         **{f"{q}→{r}": x for (q, r), x in indicator_values(f).items() if q == "IRATE"}} for (t, s), f in fits.items()])
+    keys = [k for k in fits if k[0] == BASELINE_2026["trend"]]
+    with ProcessPoolExecutor(len(keys)) as ex:
+        boots = dict(zip(keys, ex.map(partial(bootstrap_irf, reps=reps, horizon=PEAK_H), [fits[k] for k in keys])))
+    resp = start_responses(fits, boots)
+    ind.to_csv(OUT / "svar_awal_sampel.csv", index=False, float_format="%.6g")
+    resp.to_csv(OUT / "svar_awal_sampel_respons.csv", index=False, float_format="%.6g")
+    print("\nKepekaan awal sampel baseline 2026 (nilai |respons| terbesar h ≤ 8, shock 1 SD):\n" + ind.round(3).to_string(index=False))
+    h = resp[(resp.de_tren == BASELINE_2026["trend"]) & resp.h.isin([0, 1, 4, 8])]
+    print("\nRespons Hamilton [p05; p95] terhadap BI Rate +50 bp dan REER −10:")
+    print(h.assign(x=h.apply(lambda r: f"{r.nilai:.2f} [{r.p05:.2f}; {r.p95:.2f}]", axis=1))
+          .pivot(index=["shock", "respons", "h"], columns="awal", values="x").to_string())
+    return ind
+
+
 # ---------------------------------------------------------------- gambar
 
 LABEL = {"WRGDPSA": "World GDP", "COMM": "Commodity prices", "FEDFUNDS": "Fed funds rate", "TT": "Terms of trade",
@@ -1790,6 +1840,7 @@ def main_ekstensi() -> None:
     premium_report(levels)
     equity_report(levels)
     fiscal_report(levels)
+    start_report(levels)
     st_eq, st_sys, st_cusum = stability_tests(levels)
     st_eq.to_csv(OUT / "svar_stabilitas.csv", index=False, float_format="%.6g")
     st_sys.to_csv(OUT / "svar_stabilitas_sistem.csv", index=False, float_format="%.6g")
@@ -1803,7 +1854,7 @@ def main_ekstensi() -> None:
 BAGIAN = {"replikasi": main_replikasi, "ekstensi": main_ekstensi,
           # hanya satu kanal (semuanya sudah termasuk ekstensi): premi Indonesia (spread SUN−UST), premi ekuitas (q), fiskal
           "premi": lambda: premium_report(load_levels()), "ekuitas": lambda: equity_report(load_levels()),
-          "fiskal": lambda: fiscal_report(load_levels()),
+          "fiskal": lambda: fiscal_report(load_levels()), "awal": lambda: start_report(load_levels()),
           # λ harian (instrumen EIDO, `laut.event.passthrough`) dibawa ke SVAR; tidak termasuk ekstensi
           "lambda": lambda: equity_lambda_report(load_levels())}
 

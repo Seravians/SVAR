@@ -20,15 +20,16 @@ teridentifikasi, baseline tetap); bagian B disetujui, menunggu data. FIRMS: S-NP
   - Guncangan PDB tidak menurunkan bunga/pendapatan di tren patah (+0,05, pita 90% [−0,04; 0,12]). COMM benar di 3/3.
   - Tanpa cek itu pun aturan ¼ gagal: FIS/galat 0,09 (Hamilton), −0,08 (HP), −0,14 (tren patah).
   - Respons FIS terhadap BI Rate +50 bp berbeda tanda antar-de-tren, jadi tidak dipakai untuk skenario Fase 4 (b). Usul: akuntansi *refixing*.
-- **Temuan sampingan, menyangkut baseline:** IRATE→REER +0,85 bila sampel mulai 2003Q2, −0,57 bila mulai 2006Q1 (Hamilton, tanpa FIS). Episode 2005Q3–Q4
-  hanya menjelaskan sebagian (dengan dummy: +0,42). Absorpsi dan PDB berbalik tanda mulai 2007Q2.
-- **Verifikasi:** test **197/197 lolos** (+5). Dua run `laut.svar fiskal` identik. Kanal ekuitas tidak berubah setelah refaktor.
-- **Masalah terbuka:** (1) kepekaan awal sampel baseline (di atas); (2) cek validitas memakai rata-rata h = 0..4, pilihan yang ditetapkan sebelum hasil
+- **Kepekaan awal sampel baseline** (`svar.start_fits`, `start_report`, `laut.svar awal`; tanpa FIS): respons REER terbesar terhadap BI Rate +0,85 bila sampel mulai
+  2003Q2, −0,57 bila mulai 2006Q1 (Hamilton). Bentuk jalurnya sama di 12/12 kombinasi: turun di dampak, naik di h = 5..8. Episode 2005Q3–Q4 hanya menjelaskan sebagian.
+  **Keputusan pengguna:** dilaporkan di paper (draf paragraf EN sudah ada), dan skenario Fase 4 (b)/(c) memakai empat awal sampel. Aturannya di `metode-fase3.md`.
+- **Verifikasi:** test **198/198 lolos** (+6). Dua run `laut.svar fiskal` identik. Kanal ekuitas tidak berubah setelah refaktor.
+- **Masalah terbuka:** cek validitas memakai rata-rata h = 0..4, pilihan yang ditetapkan sebelum hasil
   tetapi tidak tertulis di desain yang disetujui (dua bacaan lain memberi putusan yang sama).
 
 **Tugas berikutnya (24/12 →):**
 1. **Tugas pengembangan:** prasyarat bagian B: profil jatuh tempo dan *refixing* DJPPR, jalur resmi 2027–2031, sumber resmi batas 60% dan 3% PDB.
-2. **Keputusan pengguna:** (a) perlakuan kepekaan awal sampel baseline di paper dan skenario Fase 4; (b) ikut HIEEC (5/1, US$35) atau tidak.
+2. **Keputusan pengguna:** ikut HIEEC (5/1, US$35) atau tidak.
 3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, yield Desember, cek PCPS 2026Q4.
 4. Januari: tenggat WYE Research Prize (≈2/2) masuk jendela ≤30 hari; cek AYEC 11.0.
 

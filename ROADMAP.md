@@ -216,8 +216,8 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
 - [x] Kanal energi: COMM dipecah minyak/non-BBM (+ batu bara). Selesai 2026-10-28 (`svar.split_comm`, `energy_runs`):
       aturan a priori gagal, baseline tetap; minyak naik → apresiasi riil
 - [ ] Variabel kebijakan: BI-Rate vs IndONIA/indikator stance (DF, GWM, DNDF tidak tertangkap BI-Rate)
-- [ ] **Keputusan pengguna:** kepekaan awal sampel baseline. IRATE→REER +0,85 (mulai 2003Q2) menjadi −0,57 (mulai 2006Q1) di Hamilton tanpa variabel
-      tambahan (2026-12-23, `diagnostik_awal_sampel.csv`). Usul: laporkan di paper dan jalankan skenario Fase 4 (b)/(c) di beberapa awal sampel
+- [x] Kepekaan awal sampel baseline (`laut.svar awal`, 4 awal sampel × 3 de-tren). Selesai 2026-12-23: respons REER terbesar terhadap BI Rate berbalik tanda,
+      tetapi bentuk jalurnya sama di 12/12 (turun di dampak, naik di h = 5..8). Diputuskan pengguna: dilaporkan di paper, skenario (b)/(c) di 4 awal sampel
 - [ ] Blok fiskal (desain tahap 2: `docs/metode-fase3.md`)
   - [x] Tahap 1: pipeline kuartalan APBN dan utang 2002Q1–2026Q3, generalisasi pers. 5.13, r − g. Selesai 2026-12-23 (`laut.fiskal`;
         utang/PDB cocok dengan angka resmi 41,26% dan 40,30%)
@@ -238,7 +238,9 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
       F349; `docs/data.md`). Area terbakar (SiPongi) sebagai pembanding.
       Indeks ENSO/IOD (ONI, DMI kuartalan; F110) sebagai variabel eksogen atau instrumen bagi hotspot, agar shock
       karhutla terpisah dari respons kebijakan
-- [ ] Fase 4: skenario (a)–(d) dengan pita ketidakpastian. Besaran skenario MSCI diambil dari event study.
+- [ ] Fase 4: skenario (a)–(d) dengan pita ketidakpastian. Besaran skenario MSCI diambil dari event study. Skenario (b) dan (c) dijalankan di keempat
+      `svar.START_DATES`, aturan pelaporan di `metode-fase3.md` ("Kepekaan awal sampel baseline")
+- [ ] Fase 6: masukkan paragraf dan tabel kepekaan awal sampel ke bagian *Robustness* (draf EN di `metode-fase3.md`)
 
 ### F. Menunggu data atau peristiwa eksternal
 

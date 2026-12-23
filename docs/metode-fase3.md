@@ -998,15 +998,39 @@ Aturan dan rincian mekanis di atas tidak diubah setelah melihat hasil.
   Usul: hitung dampaknya lewat akuntansi (porsi utang yang *refixing* × 50 bp). Datanya sama dengan prasyarat (1) bagian B.
 - **Keterbatasan:** jumlah empat kuartal membawa 2020 ke 2021Q1–Q3; realisasi, bukan berita anggaran; 34 parameter untuk 83 observasi di persamaan FIS.
 
-**Temuan sampingan: tanda BI Rate → REER di baseline bergantung pada awal sampel** (tanpa FIS; ditemukan setelah hasil, tidak didesain sebelumnya).
-- Hamilton, respons dengan |nilai| terbesar h ≤ 8, menurut awal sampel: +0,85 (2003Q2, baseline), +0,78 (2005Q1), +0,52 (2005Q3), **−0,57 (2006Q1)**, −0,78 (2007Q2). HP dan tren patah negatif di
-  semua awal sampel.
-- Pita 90%: 2003Q2 h = 4 +0,85 [0,01; 1,32]; 2006Q1 h = 1 −0,57 [−1,07; −0,05] dan h = 4 +0,11 [−0,34; 0,55].
-- Episode 2005 (`IRATE_ADJ` 6,7 → 11,5% dan REER +16 poin log, 2005Q2 → 2006Q1) menjelaskan sebagian saja: dengan dummy 2005Q3–Q4 di semua persamaan domestik responsnya
-  +0,42, tetap positif. Sisanya berasal dari 2003Q2–2005Q2.
-- Tanda absorpsi dan PDB tetap negatif s.d. awal 2006Q3, lalu positif mulai 2007Q2. Inflasi menjadi positif (kecil) mulai 2005Q3.
-- Akibatnya, klaim "empat tanda moneter sesuai teori" hanya berlaku untuk sampel yang memuat 2003–2005. Di paper harus ditulis bersama kepekaan ini, dan skenario Fase 4 (b) dan (c)
-  perlu memakai pita atau beberapa awal sampel, bukan satu titik.
+**Kepekaan awal sampel baseline (2026-12-23, `laut.svar awal`; `output/2026-12-23/svar_awal_sampel*.csv`).** Ditemukan saat estimasi kanal fiskal, tanpa FIS di model.
+Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan (c) dijalankan di beberapa awal sampel.
+- **Awal sampel (`svar.START_DATES`):** 2003Q2 (baseline), 2005Q3 (BI rate menjadi acuan), 2006Q1 (kanal fiskal), 2007Q4 (kanal premi Indonesia). Keempatnya sudah dipakai proyek ini
+  untuk alasan lain sebelum kepekaan ini diketahui, jadi tidak dipilih dari hasilnya. De-tren tetap 2000Q1–2026Q3.
+- **Yang berubah: respons terbesar, bukan bentuk jalurnya.** Indikator lama (|respons| terbesar h ≤ 8, Hamilton) berbalik dari +0,85 (2003Q2) dan +0,52 (2005Q3) ke −0,57 (2006Q1) dan
+  −0,80 (2007Q4). Di ke-12 kombinasi (4 awal × 3 de-tren), REER **turun di dampak dan naik di h = 5..8**. Kuartal pembalikannya yang bergeser, antara h = 1 dan h = 5.
+- **Respons REER terhadap BI Rate +50 bp (Hamilton; poin log ×100, pita 90%):**
+
+  | h | 2003Q2 | 2005Q3 | 2006Q1 | 2007Q4 |
+  |---|---|---|---|---|
+  | 0 | −0,29 [−1,23; 0,44] | −0,58 [−1,40; 0,21] | −1,01 [−1,96; −0,20] | −0,71 [−1,66; 0,21] |
+  | 4 | +1,43 [0,02; 2,49] | +0,60 [−0,35; 1,49] | +0,20 [−0,70; 1,13] | +0,15 [−1,01; 1,67] |
+  | 8 | +0,42 [−0,51; 1,07] | +0,72 [0,10; 1,48] | +0,77 [0,07; 1,32] | +1,48 [0,49; 2,32] |
+
+- **Respons lain (tanda, h):**
+  - PDB terhadap BI Rate: negatif kecil di Hamilton (2007Q4 baru sejak h = 6), positif kecil di hampir semua horizon HP dan tren patah. Jadi tandanya bergantung de-tren.
+  - BI Rate terhadap depresiasi riil: naik di h = 5..8, 12/12, dan pita 90% Hamilton tidak memuat nol di keempat awal sampel. Inflasi: naik di h = 2..5, 12/12, tetapi
+    pita Hamilton memuat nol kecuali di 2007Q4 h = 4.
+  - PDB terhadap depresiasi riil: naik di Hamilton, turun di HP dan tren patah. Tandanya tidak teridentifikasi.
+- **Episode 2005** (`IRATE_ADJ` 6,7 → 11,5% dan REER +16 poin log, 2005Q2 → 2006Q1) menjelaskan sebagian saja: dengan dummy 2005Q3–Q4 di semua persamaan domestik, indikator Hamilton turun
+  dari +0,85 ke +0,42.
+- **Aturan skenario Fase 4 (b) dan (c), ditetapkan sebelum skenario dibuat:**
+  1. Dijalankan di keempat awal sampel dengan de-tren baseline. Yang dilaporkan adalah rentang titik estimasi dan pita 90% tiap awal sampel, bukan satu angka.
+  2. Arah dampak hanya disebut bila tandanya sama di keempat awal sampel pada horizon itu; selain itu ditulis "arah tidak teridentifikasi".
+  3. Tanda di HP dan tren patah dilaporkan sebagai kepekaan.
+- **Koreksi:** klaim "keempat tanda moneter sesuai teori" di blok baseline memakai |respons| terbesar h ≤ 8 dan hanya berlaku untuk sampel 2003Q2– dengan Hamilton.
+- **Draf paragraf paper (EN, bagian *Robustness*):**
+
+  > The response of the real exchange rate to a policy rate shock depends on the start of the sample. With Hamilton-filtered data, the largest response within eight quarters is an
+  > appreciation when estimation starts in 2003Q2 or 2005Q3, and a depreciation when it starts in 2006Q1 or 2007Q4. The shape of the response is more stable than its peak: across four start
+  > dates and three de-trending methods, the rupiah depreciates in real terms on impact and appreciates from the fifth to the eighth quarter. The timing of the reversal is not robust. After a
+  > 50 basis point increase, the response at four quarters ranges from 0.15 to 1.43 log points (×100), and only the 2003Q2 sample yields a 90 per cent band that excludes zero, narrowly. We
+  > therefore report policy rate and exchange rate scenarios for all four start dates and make no claim about direction where the signs differ.
 
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran

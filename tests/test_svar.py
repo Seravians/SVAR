@@ -650,3 +650,17 @@ def test_fiscal_equation_is_not_identified_and_contribution_is_below_quarter_any
     assert (a.maks_modulus < 1).all()
     end = hd[(hd.varian == svar.FISCAL_MAIN) & (hd.kuartal == pd.Period(svar.FISCAL_END, "Q"))].set_index("de_tren")
     assert np.allclose(end.FIS, a.REER_fis) and np.allclose(end[[*CH4_VARS, "FIS"]].sum(axis=1), end.galat)
+
+
+def test_start_date_sensitivity_of_baseline_reer_response_to_policy_rate(base2026):
+    fits = svar.start_fits(svar.load_levels())
+    assert list(svar.START_DATES) == ["2003Q2", "2005Q3", "2006Q1", "2007Q4"] and len(fits) == 12
+    h = {s: fits[("hamilton", s)] for s in svar.START_DATES}
+    assert np.allclose(h["2003Q2"].A0, base2026.A0) and h["2003Q2"].sample == base2026.sample      # baris pertama = baseline
+    peak = {s: svar.indicator_values(f)[("IRATE", "EXRATE")] for s, f in h.items()}
+    assert peak["2003Q2"] > 0.5 and peak["2005Q3"] > 0 and peak["2006Q1"] < 0 and peak["2007Q4"] < 0   # tanda berbalik
+    assert all(svar.indicator_values(fits[(t, s)])[("IRATE", "EXRATE")] < 0 for t in ("hp", "kinked") for s in svar.START_DATES)
+    paths = svar.start_responses(fits).query("shock == 'IRATE' and respons == 'EXRATE'")
+    assert (paths[paths.h == 0].nilai < 0).all() and (paths[paths.h == 8].nilai > 0).all()           # turun dulu, lalu naik: 12/12
+    r = svar.start_responses({("hamilton", "2003Q2"): h["2003Q2"]}).set_index(["shock", "respons", "h"]).nilai
+    assert r[("EXRATE", "IRATE", 0)] == 0 and r[("IRATE", "EXRATE", 4)] * h["2003Q2"].sigma[8] / 0.5 == pytest.approx(peak["2003Q2"])
