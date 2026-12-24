@@ -119,8 +119,36 @@ def uji_mundur() -> str:
                    _baris("Variant", "Debt/GDP", "Interest/revenue", "Debt/GDP", "Interest/revenue")], b)
 
 
+def karhutla_daya() -> str:
+    """Daya uji F hotspot di persamaan PDB; dihitung sebelum koefisien hotspot dibaca. Tanpa desimal: galat simulasi ±1,5 poin (1.000 set)."""
+    d = pd.read_csv(O24 / "karhutla_daya.csv").set_index("dampak_%")
+    b = [_baris(angka(x), *(f"{100 * d.at[x, k]:.0f}" for k in ("daya_holm", "daya_5%"))) for x in (0.0, 0.13, 0.25, 0.5, 0.75, 1.0)]
+    return _tabel("F478", "output/2026-12-24/karhutla_daya.csv", "rrr",
+                  [_baris("True fall in GDP (per cent)", "Holm threshold", "5 per cent level")], b)
+
+
+DASAR_PDB = {0.0: "None", 0.13: r"World Bank\tnote{a}", 0.25: "Assumed", 0.5: "Assumed"}
+
+
+def karhutla_fiskal() -> str:
+    """Lapisan 1, titik tengah resmi. Kasus belanja saja tidak punya versi 'tidak pulih'."""
+    f = pd.read_csv(O24 / "karhutla_fiskal.csv")
+    f = f[f.titik_tengah == "resmi"].assign(hilang=lambda x: x["PDB_2027_%"].abs()).set_index(["hilang", "belanja_T", "PDB_pulih", "kuartal"])
+    u, r = f["Δ utang/PDB (pp)"], f["Δ bunga/pendapatan (pp)"]
+    def sel(s, *k): return angka(s.get(k, float("nan")))
+    b = []
+    for kasus in (((0.0, 60),), tuple((h, 0) for h in DASAR_PDB if h), tuple((h, 60) for h in DASAR_PDB if h)):
+        b += [_baris(angka(h), DASAR_PDB[h], g, sel(u, h, g, True, "2027Q4"), sel(u, h, g, True, "2031Q4"), sel(r, h, g, True, "2031Q4"),
+                     sel(u, h, g, False, "2031Q4"), sel(r, h, g, False, "2031Q4")) for h, g in kasus] + [r"\addlinespace"]
+    return _tabel("F394, F262, F480, F482", "output/2026-12-24/karhutla_fiskal.csv", "rlrrrrrr",
+                  [r"\multicolumn{3}{@{}c}{Assumptions for 2027} & \multicolumn{3}{c}{GDP recovers in 2028} & \multicolumn{2}{c@{}}{GDP does not recover} \\",
+                   r"\cmidrule(r){1-3}\cmidrule(lr){4-6}\cmidrule(l){7-8}",
+                   _baris("GDP loss", "Basis", "Spending", "Debt", "Debt", "Interest", "Debt", "Interest"),
+                   _baris("(per cent)", "", "(Rp trillion)", "2027Q4", "2031Q4", "2031Q4", "2031Q4", "2031Q4")], b[:-1])
+
+
 TABEL = {"identification": identifikasi, "replication": replikasi, "stability": stabilitas, "start_dates": awal_sampel, "coverage": cakupan, "channels": kanal,
-         "backtest": uji_mundur}
+         "backtest": uji_mundur, "fire_power": karhutla_daya, "fire_fiscal": karhutla_fiskal}
 
 
 def main() -> int:

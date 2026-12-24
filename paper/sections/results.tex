@@ -1,4 +1,60 @@
 \section{Results}
 \label{sec:results}
+
 \placeholder{(i) Event study of the MSCI announcements; (ii) policy rate and exchange rate scenarios for the four sample starts; (iii) MSCI reclassification scenario. The MSCI results wait for the final decision, due by 30 June 2027, and for the event window that follows it.}
-% F005: batas waktu keputusan MSCI. Skenario (a) versi sebelum keputusan, (b), (c), dan (d) sudah dihitung: F456, F457, F475--F480, docs/metode-fase3.md.
+% F005: batas waktu keputusan MSCI. Skenario (a) versi sebelum keputusan (F476, F477) DITAHAN sampai keputusan itu (keputusan pengguna 2026-12-24); (b) dan (c) sudah dihitung: F456, F457, F475.
+
+\subsection{Prolonged fires}
+\label{sec:res_fires}
+
+% F480; output/2026-12-24/karhutla_fiskal.csv (titik tengah resmi; selisih terhadap versi pasar maks 0.025 pp utang)
+\Cref{tab:fire_fiscal} gives the calibrated results. If GDP in 2027 is 0.13 per cent lower and emergency spending rises by Rp60 trillion, the ratio of debt to GDP is 0.28 percentage points higher at the end of 2027 and 0.19 points higher at the end of 2031. Most of this comes from the spending, which is an upper bound. The fall in GDP alone adds 0.07 points in 2027 and 0.01 points in 2031. With an assumed fall of 0.50 per cent, debt is 0.47 points higher at the end of 2027, and GDP contributes slightly more than the spending. In every case in which GDP recovers, the ratio of interest to revenue in 2031 rises by less than 0.1 points.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{A second severe fire season: calibrated effect on debt and interest}
+\label{tab:fire_fiscal}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\input{tables/fire_fiscal}
+\begin{tablenotes}\footnotesize
+\item Differences from the path given by the official projections, in percentage points. ``Debt'' is the ratio of central government debt to GDP, and ``Interest'' the ratio of interest payments to revenue. The spending of Rp60 trillion is an upper bound, because it includes floods.
+\item[a] Estimate for El Ni\~no without wildfires \citep{worldbank2026}, used here as a lower bound.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% F480; output/2026-12-24/karhutla_fiskal.csv
+The recovery of GDP matters more over time than the size of the first loss. If GDP stays below the official path until 2031, debt at the end of 2031 is between 0.31 and 0.66 points higher, instead of between 0.19 and 0.23, when the spending is included. If market forecasts replace the official projections, no difference in the debt ratio changes by more than 0.03 points.
+
+% F020 (biaya 2015), F478; output/2026-12-24/karhutla_daya.csv
+These effects are small compared with published estimates of fire losses, such as US\$16.1 billion, or about 1.9 per cent of GDP, for 2015 \citep{worldbank2016}. The two are not comparable: a loss of this kind is not a fall in GDP of the same size. Our scenario also leaves out damage to health and to the environment, and effects on neighbouring countries.
+
+% F478
+The VAR could detect only a large effect (\cref{tab:fire_power}). For a probability of detection of 80 per cent, the fall in GDP would have to be 0.73 per cent. If the true effect were 0.13 per cent, the test would find it 4 per cent of the time, and if it were 0.50 per cent, 45 per cent of the time.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Power of the test for an effect of hotspots on output (per cent of samples)}
+\label{tab:fire_power}
+\small
+\input{tables/fire_power}
+\begin{tablenotes}\footnotesize
+\item Share of 1,000 simulated data sets in which the joint $F$ test rejects. The fall in GDP is an average over four quarters. The Holm threshold is the strictest one, 0.05/3. The first row is the size of the test, which is slightly above its nominal level.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% F479; output/2026-12-24/karhutla_uji.csv
+With this power, we do not detect an effect of hotspots. The $p$-values of the joint test are 0.97 for absorption, 0.44 for output and 0.44 for inflation, and all equal one after the correction for three tests. The first condition of \cref{sec:fires} fails, so the calibration stands. The result does not show that fires have no effect on GDP, because effects of the size we calibrate would usually go undetected.
+
+% F479; output/2026-12-24/karhutla_{pengganda,musim}.csv
+The other two conditions are met. The cumulative effect on output is negative for all 12 combinations of filter and starting quarter, although it is close to zero with the Hodrick--Prescott filter. With the Hamilton filter, the point estimates imply that a season like 2026 lowers GDP by 0.27 to 0.41 per cent on average over four quarters. Only one of the four 90 per cent bands excludes zero, and each band contains all three calibrated values. The VAR therefore cannot choose among them.
+
+% F479; output/2026-12-24/karhutla_musim.csv; keputusan pengguna 2026-12-24: bukan temuan
+The point estimates for inflation are negative, whereas a rise in food prices would imply a positive sign. In three of the four samples the band excludes zero. We do not interpret this as a result: the joint test does not reject, and the sign of the inflation response was not among the conditions we set in advance.
+
+% F479, F481, F483; output/2026-12-24/karhutla_uji.csv
+Nor can the data separate fires from El Ni\~no. The correlation between the hotspot measure and the Oceanic Ni\~no Index is 0.44, and 0.73 in the second half of the year. With the index in the model, the $p$-value for hotspots in the output equation is 0.75. The index itself is not significant either, with a $p$-value of 0.10 before the correction and 0.29 after it.

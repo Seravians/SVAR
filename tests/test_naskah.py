@@ -37,7 +37,7 @@ def test_every_table_file_names_its_source_on_the_first_line():
 def test_numbers_in_prose_carry_a_source_comment():
     """Tiap paragraf yang memuat angka desimal atau persen didahului komentar sumber (ID ledger, disertasi, atau berkas).
     Lingkungan tabel yang memuat \\input{tables/...} dilewati: sumbernya ada di berkas tabel itu (test di atas)."""
-    for f in (PAPER / "sections" / f"{n}.tex" for n in ("data", "methodology", "robustness")):
+    for f in (PAPER / "sections" / f"{n}.tex" for n in ("data", "methodology", "results", "robustness")):
         for par in re.split(r"\n\s*\n", f.read_text(encoding="utf-8")):
             isi = re.sub(r"(?<!\\)%.*", "", par)
             if re.search(r"\d\.\d|\d+ per cent", isi) and r"\input{tables/" not in isi:

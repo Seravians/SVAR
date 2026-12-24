@@ -1303,9 +1303,11 @@ sebagai bawaan paper pada 2026-12-24. Yang ditambahkan di sini hanya hal yang be
 - **Lapisan 2 GAGAL di syarat (i):** p uji F 0,97 (absorpsi), 0,44 (PDB), 0,44 (inflasi); p Holm 1,00 di ketiganya. Dilaporkan sebagai **"tidak terdeteksi"**, dan lapisan 1 tetap dipakai. Karena daya uji rendah, ini tidak membuktikan
   dampaknya nol.
 - Syarat (ii) dan (iii) terpenuhi: dampak kumulatif PDB negatif di 12 dari 12 kombinasi, juga tanpa musim 2015 dan tanpa 2026Q3. Di HP besarnya hampir nol (−0,00 s.d. −0,25 per 100 poin log HOT; Hamilton −0,67 s.d. −0,86).
-- **Pelengkap, bukan putusan.** Dampak musim 2026 pada rata-rata PDB setahun menurut titik estimasi Hamilton −0,27 s.d. −0,41%, dengan satu dari empat pita 90% tanpa nol; HP −0,10 s.d. +0,01%. Rentang ini memuat ketiga angka kalibrasi.
+- **Pelengkap, bukan putusan.** Dampak musim 2026 pada rata-rata PDB setahun menurut titik estimasi Hamilton −0,27 s.d. −0,41%, dengan satu dari empat pita 90% tanpa nol; HP −0,10 s.d. +0,01%. Keempat *pita* 90% Hamilton memuat ketiga angka kalibrasi (koreksi 24/12: titik estimasinya sendiri tidak mencapai −0,50%).
 - **Tanda inflasi tidak terduga:** musim 2026 dikaitkan dengan inflasi yang *lebih rendah* 0,56–0,73 pp (Hamilton; negatif di 12 dari 12 kombinasi, tiga dari empat pita tanpa nol), padahal kenaikan harga pangan karena El Niño menyiratkan tanda sebaliknya.
   Uji F a priori tidak signifikan, jadi ini **bukan temuan**. Tidak diselidiki lebih lanjut supaya tidak mencari spesifikasi setelah melihat hasil.
+- **Koreksi sumber (24/12, saat menulis paper; F482):** angka −0,13 pp Bank Dunia adalah dampak **El Niño tanpa kebakaran** (Box A.3 hlm. 26: kebakaran, kesehatan, dan pariwisata tidak tercakup, "likely to be conservative"), untuk El Niño
+  yang sedang berlangsung. Di paper dipakai sebagai batas bawah, bukan taksiran dampak karhutla. Rancangan dan angkanya tidak berubah.
 - **ENSO:** korelasi HOT–ONI 0,44 (0,73 di kuartal III–IV). Dengan ONI di model, p HOT untuk PDB 0,75, dan ONI sendiri juga tidak signifikan (p 0,10; Holm 0,29). Hotspot dan El Niño tidak bisa dipisahkan di data ini.
 - **Lapisan 1, selisih terhadap titik tengah resmi** (PDB pulih di 2028; level pasar hampir sama):
 

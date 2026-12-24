@@ -65,3 +65,18 @@ The maturity profile of government securities is built from the official list of
 % docs/metode-fase3.md, "Event study pengumuman MSCI" dan tahap 2; F458 untuk JISDOR
 The event study uses daily total returns on the iShares MSCI Indonesia ETF (EIDO), the Jakarta Composite Index, an emerging market ETF and four Asian country ETFs. The exchange rate is JISDOR, the reference rate of Bank Indonesia. Since April 2021 JISDOR has been the weighted average of interbank transactions between 09:00 and 15:00 Jakarta time, published at 15:15. % docs/data.md: kepemilikan SBN harian DJPPR
 Foreign holdings of government bonds are daily figures from the Ministry of Finance. The Asian currency basket is a simple average of six currencies against the dollar, taken from the H.10 release of the Federal Reserve. The H.10 rates are set at noon in New York, after JISDOR is published on the same date, and the regressions allow for this difference in timing.
+
+\subsection{Fire activity and El Ni\~no}
+\label{sec:data_fires}
+
+% docs/data.md, "Hotspot karhutla NASA FIRMS" dan "Seri tersambung untuk model"; F079 (orbit Terra), F349 (rasio NOAA-20 1.003, 3077 hari)
+Fire activity is measured by the number of active fires, or hotspots, that satellites detect over Indonesia. The data come from the Fire Information for Resource Management System of NASA, and we keep only detections classified as vegetation fires. No single instrument covers the whole sample, so we join three. We use MODIS on the Terra satellite until 2011Q4 \citep{giglio2016}, VIIRS on Suomi NPP from January 2012 to 1 November 2026 \citep{schroeder2014}, and VIIRS on NOAA-20 after that. Terra counts are raised to the level of Suomi NPP with the average ratio of the two instruments in each calendar quarter of 2012--2021. Later years are not used for this ratio, because the orbit of Terra has drifted since then. NOAA-20 needs almost no adjustment: on the 3,077 days covered by both satellites, its count is 1.003 times that of Suomi NPP.
+
+% docs/metode-fase3.md, "(d) Seri HOT"; F483
+The model uses the logarithm of the quarterly count, times 100, less its median for the same quarter of 2001--2025. We call this the hotspot measure. A value of zero is a typical quarter. The measure was 111 in 2026Q3 and 172 in 2026Q4, where the last quarter contains data up to 22 December and is not extrapolated. In the severe season of 2015 the values were 129 and 215.
+
+% F483; batasan: docs/data.md dan docs/metode-fase3.md, "Hasil skenario (d)"
+The measure has three limits. First, it counts detections. It does not measure burned area, emissions or damage, and fires can be missed under cloud or smoke. Second, the change of instrument in 2012 is corrected only on average, and counts for the most recent months are preliminary. Third, a logarithm relative to a seasonal median gives as much weight to unusually quiet quarters as to severe ones. The lowest value, $-181$ in 2010Q3 and in 2025Q1, is as far from zero as the peaks of severe seasons. The value for 2014Q1 is 222, above that of 2015Q4, although it reflects 145 thousand detections against 370 thousand. Part of the variation used in estimation therefore has little to do with economic damage. We noticed this third limit after building the series, and we did not change the design.
+
+% F481
+The strength of El Ni\~no is measured by the Oceanic Ni\~no Index of the National Oceanic and Atmospheric Administration, a three-month average of sea surface temperature anomalies. It rose from 2.16~\textdegree C in July--September 2026 to 2.73~\textdegree C in September--November.

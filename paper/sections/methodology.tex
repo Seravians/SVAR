@@ -75,6 +75,24 @@ We simulate this identity around official projections, with 10,000 paths. The pr
 % F452; docs/metode-fase3.md "Bagian B: stochastic DSA"
 Before running any simulation, we set a test. From each of nine year-ends, 2015Q4--2023Q4, we simulated the next four and eight quarters with the official projections and the debt structure of that date. The 80 per cent band had to contain the outcome in at least 11 of the 18 cases, separately for the ratio of debt to GDP and the ratio of interest to revenue. \Cref{sec:rob_debt} reports the outcome.
 
+\subsection{Prolonged fires}
+\label{sec:fires}
+
+% docs/metode-fase3.md, "(d) Karhutla berkepanjangan": rancangan 2026-12-23, disetujui dan dirinci 2026-12-24
+This scenario asks what would follow if the fire season of 2027 were as severe as that of 2026. The hotspot measure in 2027Q3 and 2027Q4 is set to its values in the same quarters of 2026, and the comparison is a season at the median. Because 2026 was also a year of strong El Ni\~no, the scenario combines the two and does not separate them. It has two layers. The first is a calibration, and it gives our main result. The second is a test of whether the VAR contains enough information to replace the calibration. The design was written before any coefficient on hotspots was estimated.
+
+% F482 (Bank Dunia: tanpa kebakaran, "likely to be conservative"), F394; 0.25 dan 0.50 = asumsi, keputusan d3
+\paragraph{Calibration.} Real GDP in 2027 is lower by 0.13, 0.25 or 0.50 per cent. The loss falls in the last two quarters of the year, and GDP recovers fully in 2028Q1. Only the first value has an external source. The \citet[p.~26]{worldbank2026} estimates that El Ni\~no could lower growth in 2027 by 0.13 percentage points, mainly through heat and drought. That estimate refers to the El Ni\~no already under way. It does not include wildfires, and its authors consider it likely to be conservative. We therefore use it as a lower bound and not as an estimate of the effect of fires. The values of 0.25 and 0.50 per cent are our own assumptions.
+
+% F262: "paling tidak" sekitar Rp60 T untuk banjir Sumatera bagian utara, karhutla, dll. (outlook APBN 2026, 30 Okt 2026); docs/metode-fase3.md "(d) Lapisan 1, fiskal"
+The fiscal effect follows from the debt identity, \cref{eq:debt}, without random shocks. Revenue falls in proportion to nominal GDP, and primary spending in rupiah does not. Emergency spending adds Rp60 trillion, divided equally between the two quarters and not offset by cuts elsewhere. In October 2026 the government gave this figure as the approximate minimum of additional disaster spending in that year. It covers floods in northern Sumatra as well as fires. We found no separate figure for fires, so we treat the full amount as an upper bound for them. Prices, interest rates and the exchange rate do not respond. We report differences from the path given by the official projections, with a sensitivity check in which GDP stays below that path until 2031.
+
+% docs/metode-fase3.md, "(d) Lapisan 2, uji"
+\paragraph{Test in the VAR.} The hotspot measure and its first two lags enter the equations for absorption, output and inflation as exogenous variables. Exogeneity is an assumption, since fires also depend on land clearing and not only on the weather. The estimate from the VAR replaces the assumed fall in GDP only if three conditions hold. First, a joint $F$ test of the three coefficients in the output equation must reject at the 5 per cent level, after the correction of \citet{holm1979} for the three equations. Second, the cumulative effect on output over quarters zero to four must have the same sign for all four starting quarters under at least two of the three filters. Third, that sign must not depend on the season of 2015 or on 2026Q3.
+
+% docs/metode-fase3.md, "(d) Daya uji"; F478
+Severe fire seasons are few, so we computed the power of the $F$ test before we looked at the coefficients. We generated 1,000 artificial data sets from the baseline model without hotspots, added an effect of known size to the output equation and recorded how often the test rejected. The size of an effect is the fall in GDP, averaged over four quarters, that a season like 2026 would cause. We also repeat the test with the Oceanic Ni\~no Index and its first two lags in the same three equations.
+
 \subsection{Event study}
 \label{sec:event}
 
