@@ -104,7 +104,7 @@ pengguna, backlog): `ROADMAP.md`. Centang di sana saat tugas selesai.
   Pita 90% di paper dan skenario = **Kilian** (keputusan pengguna 2026-12-24).
   (b) dan (c) dijalankan di keempat awal sampel `svar.START_DATES`, dan kepekaan itu dilaporkan di paper (keputusan pengguna 2026-12-23).
 - **Fase 5, aplikasi.** Dashboard interaktif untuk IRF, skenario, dan indikator terkini dari ledger.
-- **Fase 6, paper.** Draf Data, Methodology, dan Robustness ada di `paper/` (2026-12-23); bagian lain masih placeholder. Draf LaTeX: pendahuluan, metodologi (mengutip disertasi), data, hasil, skenario, dan kesimpulan.
+- **Fase 6, paper.** Draf Data, Methodology, Robustness (2026-12-23), dan Results §4.1 karhutla (2026-12-24) ada di `paper/`; bagian lain masih placeholder, dan skenario (a) ditahan sampai keputusan MSCI. Draf LaTeX: pendahuluan, metodologi (mengutip disertasi), data, hasil, skenario, dan kesimpulan.
   Pengguna adalah **penulis tunggal**. Ayah disebut di *acknowledgements* (atas permintaannya; ia tidak ikut meneliti),
   dan disertasinya dikutip sebagai rujukan. Paper **baru dikirim setelah keputusan final MSCI** (≤30 Jun 2027, F005)
   dan jendela event study [0,+20], jadi ±Agustus 2027. Venue: `research/kompetisi-venue.md`.

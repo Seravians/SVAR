@@ -12,7 +12,7 @@ perkiraan pola rilis biasa, belum dicek ke kalender resmi.*
 | 3 Ekstensi krisis | Sampel s.d. 2026, uji break, blok keuangan/fiskal/lingkungan, event study MSCI | ▶ **berjalan.** Jembatan ✅ (23 Okt): baseline `baseline_2026()` = PDB dunia volume + filter Hamilton + `IRATE_ADJ`, sampel 2003Q2–2026Q2. Uji break ✅ (24 Okt): tidak ada patahan kebijakan 2005Q3/2016Q3/2026Q1; rezim inflasi ±2015. Gap COVID ✅ (25 Okt): gema Hamilton hilang, baseline kini dengan `trend_gap` 2020Q1–Q4. Persamaan inflasi ✅ (26 Okt): pergeseran level 2015Q4 (tanggal QLR) masuk baseline; sasaran BI hanya menjelaskan sebagian. Premi risiko global ✅ (27 Okt): VIX tidak menjelaskan depresiasi riil 2024–26; baseline tetap. Kanal energi ✅ (28 Okt): baseline tetap. Event study MSCI tahap 1 ✅ (28 Okt), tahap 2 rupiah ✅ (29 Okt). Kanal premi Indonesia (spread SUN−UST) ✅ (2 Nov): aturan a priori gagal, baseline tetap. Kanal premi ekuitas ✅ (23 Des): aturan a priori gagal, baseline tetap. Langkah berikut: instrumen eksternal/arus portofolio (blok keuangan) atau blok fiskal. Data blok lingkungan siap | replikasi cocok ✅ (23 Okt) | Nov–Des 2026 |
 | 4 Skenario | MSCI Standalone, BI Rate +50 bp, depresiasi, karhutla + pita ketidakpastian | ✅ (b) dan (c) 23 Des; (a) versi sebelum keputusan MSCI dan (d) 24 Des. Sisa: ulangi (a) dengan CAR keputusan MSCI | baseline 2026 + blok krisis | Jan–Feb 2027 |
 | 5 Aplikasi | Dashboard IRF, skenario, indikator ledger | menunggu Fase 4 (dashboard indikator bisa lebih awal) | arsip harian; hasil Fase 4 | Mar 2027 |
-| 6 Paper | Draf LaTeX (EN), penulis tunggal | ▶ draf Data, Methodology, Robustness 23 Des (`paper/`); sisanya menunggu Fase 3–4 | hasil Fase 3–4; keputusan MSCI | draf lengkap ±**30 Jun 2027** (kecuali bagian keputusan); **kirim ≥ Agu 2027** |
+| 6 Paper | Draf LaTeX (EN), penulis tunggal | ▶ draf Data, Methodology, Robustness 23 Des dan Results §4.1 (karhutla) 24 Des (`paper/`); sisanya menunggu Fase 3–4 | hasil Fase 3–4; keputusan MSCI | draf lengkap ±**30 Jun 2027** (kecuali bagian keputusan); **kirim ≥ Agu 2027** |
 
 Target bersifat usulan. Patokannya kalender MSCI (F005): konsultasi berakhir 30 Apr 2027 dan keputusan paling lambat
 30 Jun 2027. **Keputusan pengguna 2026-10-30:** paper baru dikirim setelah keputusan final dan jendela event study
@@ -254,7 +254,10 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
 - [x] Fase 4 (b) dan (c): selesai 2026-12-23 (`laut.skenario`; F456, F457)
 - [x] Fase 4 (a) dan (d): disetujui dan dijalankan 2026-12-24 (`laut.skenario`, `laut.skenario_karhutla`; F476–F480). (a) arah tidak teridentifikasi, hanya batas atas; (d) hotspot
       tidak terdeteksi di SVAR (p 0,44, daya rendah), jadi kalibrasi yang dipakai
-- [ ] Fase 6: tulis skenario (d) karhutla di paper (keputusan pengguna 2026-12-24). Skenario (a) **ditahan** sampai keputusan MSCI
+- [x] Fase 6: skenario (d) karhutla di paper. Selesai 2026-12-24 (§2.4, §3.6, §4.1; Tabel 4–5; F478–F483)
+- [ ] Fase 6: skenario (a) di paper **ditahan** sampai keputusan MSCI (keputusan pengguna 2026-12-24)
+- [ ] Fase 6: hasil skenario (b) dan (c) di bagian Results (F456, F457, F475)
+- [ ] Event study keputusan MSCI: cara menangani ARB 7% yang berlaku s.d. 30/6/2027 (F486); perlu persetujuan pengguna
 - [ ] Fase 4 (a), pembaruan: CAR keputusan MSCI menggantikan sisa guncangan setelah [0,+20] (≤30 Jun 2027), aturan lain tetap
 - [ ] (Usulan, perlu desain a priori baru) ukuran hotspot dalam jumlah titik atau hanya kuartal III–IV; simpangan log memberi bobot besar pada musim sepi
 - [x] Pita bawaan paper: Kilian (keputusan pengguna 2026-12-24; F465, F475)

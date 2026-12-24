@@ -10,7 +10,27 @@ Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (atura
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). Blok fiskal: tahap 1
 (data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) diestimasi 2026-12-23 (persamaan fiskal tidak
 teridentifikasi, baseline tetap); bagian B (stochastic DSA) disimulasikan 2026-12-23, uji mundur gagal, fan chart hanya ilustrasi. Fase 4 (b) dan (c) selesai
-2026-12-23; (a, versi sebelum keputusan MSCI) dan (d) selesai 2026-12-24. Pita paper = Kilian sejak 2026-12-24. Bab 5 direplikasi sebagian. Draf paper (Data, Methodology, Robustness) ada di `paper/`. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+2026-12-23; (a, versi sebelum keputusan MSCI) dan (d) selesai 2026-12-24. Pita paper = Kilian sejak 2026-12-24. Bab 5 direplikasi sebagian. Draf paper (Data, Methodology, Robustness, dan Results §4.1 karhutla) ada di `paper/`. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-24 (Kamis malam, sesi kedua): skenario (d) di paper, tinjauan berita, venue nasional
+- **Paper, skenario (d) karhutla:** §2.4 (data hotspot dan ONI, tiga batasan ukuran), §3.6 (kalibrasi, uji SVAR, aturan a priori, daya uji), §4.1 (hasil). Tabel 4 (fiskal) dan 5 (daya uji) dibuat `laut.naskah` (F478, F480).
+  Kalibrasi ditulis sebagai hasil utama; "tidak terdeteksi" selalu bersama daya uji. Tidak ada estimasi ulang. Skenario (a) tetap ditahan. Lima rujukan baru, metadatanya dicek di Crossref/OpenAlex.
+- **Temuan saat menulis:**
+  1. **Angka −0,13 pp Bank Dunia tidak mencakup kebakaran** (F482, Box A.3 hlm. 26): dampak El Niño lewat panas dan kekeringan, "likely to be conservative". Di paper ditulis sebagai batas bawah, bukan taksiran dampak karhutla.
+     Slide yang dirujuk tinjauan 23/12 tidak memuat angka itu; sumbernya laporan lengkap.
+  2. Rp60 T diucapkan pemerintah sebagai "paling tidak" untuk semua bencana 2026 (F262). Di paper tetap batas atas *untuk karhutla*, dengan alasan yang disebut (termasuk banjir, tidak ada angka terpisah).
+  3. `metode-fase3.md` dikoreksi: yang memuat ketiga angka kalibrasi adalah keempat pita 90%, bukan rentang titik estimasinya.
+  4. Respons inflasi yang negatif **disebut** di paper dalam satu paragraf pendek, termasuk bahwa tiga dari empat pita tidak memuat nol, dengan alasan mengapa tidak ditafsirkan. Kalau dihilangkan, pembaca tidak tahu. Bisa dihapus bila pengguna tidak setuju.
+- **Berita** (`research/2026-12-24-tinjauan-berita.md`; F484–F493): hari tenang. **ARB 7% diperpanjang sampai 30/6/2027** (F486), jadi masih berlaku saat keputusan MSCI dan bisa berubah di dalam jendela [0,+20].
+- **Venue nasional:** 4 entri baru, tidak ada yang cocok sekarang. Tenggat ≤30 hari: KISMA 31/12, DAICEB 10/1, WECC 22/1; ketiganya **tidak disarankan**, jadi tidak perlu tindakan kecuali pengguna berminat.
+- **Rutin:** `laut.markets`, `laut.djppr` (tidak ada rilis baru, s.d. 22/12), `laut.gdelt`, `laut.firms` ✅ (s.d. 23/12; bursa libur 24–25/12). Berkas timer ikut di-commit.
+- **Verifikasi:** test **289/289 lolos** (+2, tabel baru); PDF 14 halaman tanpa rujukan yang hilang.
+
+**Tugas berikutnya (25/12 →):**
+1. **Perlu persetujuan pengguna:** (i) ukuran hotspot lain untuk (d); (ii) galat proyeksi pendapatan resmi sebagai sumber guncangan DSA; (iii) cara menangani ARB 7% di event study keputusan MSCI (F486). Butir 3–15 di sesi keenam masih menunggu tinjauan.
+2. Paper: hasil skenario (b) dan (c) di bagian Results (angka F456, F457, F475 sudah ada).
+3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, cek PCPS 2026Q4; pantau nilai *debt switching* (F470, F488). WYE Research Prize (≈2/2) masuk jendela ≤30 hari pada 3/1.
+4. Cek kewajiban valas BI (F491, status `?`) di IRFCL/SDDS.
 
 ## 2026-12-24 (Kamis malam): skenario Fase 4 (a) dan (d), pita Kilian di paper
 - **Keputusan pengguna:** rancangan (a) dan (d) disetujui (semua saran); pita Kilian menjadi bawaan paper; HIEEC (5/1) dan AEDC ADB (15/1) dilewati.
