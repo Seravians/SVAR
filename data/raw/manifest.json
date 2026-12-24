@@ -633,5 +633,14 @@
     "first": "1967Q1",
     "last": "2025Q2",
     "n": 234
+  },
+  "noaa_oni": {
+    "source": "noaa_oni",
+    "args": [],
+    "desc": "Oceanic Niño Index NOAA CPC, anomali SST Niño3.4, °C (rata-rata tiga bulan, dicatat di bulan tengah)",
+    "fetched_utc": "2026-12-24T11:48:13+00:00",
+    "first": "1950-01",
+    "last": "2026-10",
+    "n": 922
   }
 }

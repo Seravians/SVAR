@@ -9547,6 +9547,7 @@ date,series,source,n_all,n_veg,n_veg_high,frp_veg_mw
 2026-12-20,modis,nrt,3,3,0,27.9
 2026-12-21,modis,nrt,65,60,19,1236.2
 2026-12-22,modis,nrt,13,10,3,232.8
+2026-12-23,modis,nrt,7,6,1,72.2
 2018-04-01,n20,yearly,95,76,2,453.9
 2018-04-02,n20,yearly,89,78,0,498.2
 2018-04-03,n20,yearly,113,103,0,603.4
@@ -12728,6 +12729,7 @@ date,series,source,n_all,n_veg,n_veg_high,frp_veg_mw
 2026-12-20,n20,nrt,139,110,0,573.6
 2026-12-21,n20,nrt,100,79,0,462.5
 2026-12-22,n20,nrt,94,46,0,328.4
+2026-12-23,n20,nrt,73,47,1,304.4
 2000-11-01,terra,yearly,40,40,18,1247.6
 2000-11-02,terra,yearly,43,43,4,696.7
 2000-11-03,terra,yearly,3,3,0,66.6
@@ -22276,6 +22278,7 @@ date,series,source,n_all,n_veg,n_veg_high,frp_veg_mw
 2026-12-20,terra,nrt,0,0,0,0.0
 2026-12-21,terra,nrt,0,0,0,0.0
 2026-12-22,terra,nrt,0,0,0,0.0
+2026-12-23,terra,nrt,0,0,0,0.0
 2012-01-20,viirs,yearly,95,85,0,476.6
 2012-01-21,viirs,yearly,381,376,0,3678.2
 2012-01-22,viirs,yearly,228,222,0,1540.8
