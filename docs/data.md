@@ -251,6 +251,10 @@ pemekaran 2022) + buffer pantai 0,02°.
   dan sensor/ambang sendiri, jadi angka harian tidak bisa langsung dibandingkan. NRT diganti SP ±2–3 bulan kemudian,
   jadi angka kuartal berjalan masih bisa direvisi kecil.
 
+- **Seri tersambung untuk model (2026-12-24, `skenario_karhutla.seri_hot`, `output/2026-12-24/karhutla_hot.csv`).** Setara S-NPP: Terra s.d. 2011Q4 (dikali rasio S-NPP/Terra per kuartal kalender 2012–2021), S-NPP
+  2012Q1–1/11/2026 (hari hilang diisi NOAA-20/1,003), lalu NOAA-20/1,003. `HOT` = 100·log dikurangi median kuartal yang sama 2001–2025. Tidak ditulis ke `data/processed/`.
+- **Kontrol El Niño:** `data/raw/noaa_oni.csv` (`laut.sources noaa_oni`), ONI NOAA CPC bulanan menurut bulan tengah musim; kuartal I–IV = JFM, AMJ, JAS, OND.
+
 ## Blok fiskal (`data/processed/fiskal_kuartalan.csv`, 2002Q1–2026Q3)
 
 Dibuat `laut.fiskal` (2026-12-23). Pemerintah **pusat**, triliun Rp. Arus per kuartal; stok utang dan kurs di akhir kuartal.

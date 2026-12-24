@@ -55,8 +55,8 @@ demikian, dan dengan tulisan yang benar-benar terpisah.*
 |---|---|---|
 | ~~2026-12-17~~ | ~~WYE Essay Prize (putaran musim dingin)~~ | **lewat** tanpa keputusan (workflow tidak berjalan 10/11–22/12); putaran berikutnya belum dicek |
 | ~~2026-12-31~~ | ~~AIUEC (Athens) — abstrak~~ | khusus S1, jadi pengguna belum eligible; siklus 2028 ada di tabel target |
-| **2027-01-05** (6/1 11.59 WIB) | Harvard International Economics Essay Contest | **≤30 hari, perlu keputusan pengguna.** SMA/gap year; ≤1.500 kata; opsi "pertanyaan sendiri"; biaya US$35, permohonan keringanan ditutup 4/12; esai pemenang diterbitkan di situs HUEA |
-| 2027-01-15 | ADB Asian Economic Development Conference 2027 (CfP) | **≤30 hari, perlu keputusan pengguna.** Hanya paper lengkap. Saran: lewati, karena paper baru dikirim setelah keputusan MSCI |
+| ~~2027-01-05~~ | ~~Harvard International Economics Essay Contest~~ | **dilewati** (keputusan pengguna 2026-12-24). SMA/gap year; ≤1.500 kata; opsi "pertanyaan sendiri"; biaya US$35, permohonan keringanan ditutup 4/12; esai pemenang diterbitkan di situs HUEA |
+| ~~2027-01-15~~ | ~~ADB Asian Economic Development Conference 2027 (CfP)~~ | **dilewati** (keputusan pengguna 2026-12-24): paper baru dikirim setelah keputusan MSCI. Pantau edisi 2028 |
 | 2027-01-30 | Golden Quill; NARASI (daftar s.d. 5/1) | ⚠ komersial, tidak disarankan (lihat tabel nasional) |
 | ≈2027-02-02 | WYE Research Prize — Research Papers | paper 3.000–8.000 kata; tanggal TBC |
 | 2027-04-03 | Minds Underground Economics Essay | usia 15–18; topik "Who really benefits from a weak currency?" |

@@ -100,7 +100,8 @@ pengguna, backlog): `ROADMAP.md`. Centang di sana saat tugas selesai.
 - **Fase 4, skenario.** Buat forecast kondisional untuk (a) MSCI Standalone (besaran guncangan dari event study; pembanding
   outflow: pasif US$5,6 mlr, F006; pasif + aktif US$4,3–13,1 mlr, F156),
   (b) kenaikan BI Rate +50 bp, (c) depresiasi rupiah, (d) karhutla berkepanjangan. Sertakan pita ketidakpastian.
-  Status 2026-12-23: (b) dan (c) selesai (`laut.skenario`); rancangan (a) dan (d) ditulis dan **menunggu persetujuan pengguna**, jangan dijalankan sebelum itu.
+  Status 2026-12-24: semua sudah dijalankan. (a) hanya memberi batas atas (arah rupiah tidak teridentifikasi) dan diulang dengan CAR keputusan MSCI nanti; (d) hotspot **tidak terdeteksi** di SVAR (daya uji rendah), jadi kalibrasi yang dipakai (F476–F480).
+  Pita 90% di paper dan skenario = **Kilian** (keputusan pengguna 2026-12-24).
   (b) dan (c) dijalankan di keempat awal sampel `svar.START_DATES`, dan kepekaan itu dilaporkan di paper (keputusan pengguna 2026-12-23).
 - **Fase 5, aplikasi.** Dashboard interaktif untuk IRF, skenario, dan indikator terkini dari ledger.
 - **Fase 6, paper.** Draf Data, Methodology, dan Robustness ada di `paper/` (2026-12-23); bagian lain masih placeholder. Draf LaTeX: pendahuluan, metodologi (mengutip disertasi), data, hasil, skenario, dan kesimpulan.
@@ -137,7 +138,8 @@ PYTHONPATH=src .venv/bin/python -m laut.equity                    # indeks saham
 PYTHONPATH=src .venv/bin/python -m laut.fiskal                    # blok fiskal: APBN kuartalan 2002Q1–, utang, dekomposisi Δ utang/PDB, r − g (tanpa jaringan) → fiskal_kuartalan.csv + output/YYYY-MM-DD/fiskal_*; `laut.fiskal unduh` = SEKI/SSKI + cek transkripsi APBN KiTa terhadap PDF. Kuartal baru: `docs/data.md` "Blok fiskal"
 PYTHONPATH=src .venv/bin/python -m laut.profil_utang              # data bagian B: profil jatuh tempo/refixing SBN per seri, indikator risiko resmi, proyeksi resmi, batas hukum (tanpa jaringan) → sbn_seri.csv, utang_refixing.csv, utang_jatuh_tempo.csv, sulni_pinjaman.csv; `laut.profil_utang unduh` = 42 dokumen (±580 MB, gitignored) + cek transkripsi
 PYTHONPATH=src .venv/bin/python -m laut.dsa                       # stochastic DSA: fan chart 2026Q4–2031Q4 + kepekaan → output/YYYY-MM-DD/dsa_*; `laut.dsa uji` = uji mundur 2015Q4–2023Q4 (gagal, F452: fan chart hanya ilustrasi)
-PYTHONPATH=src .venv/bin/python -m laut.skenario                  # Fase 4 (b) BI Rate +50 bp dan (c) depresiasi 10%: akuntansi + SVAR empat awal sampel → output/YYYY-MM-DD/skenario_*
+PYTHONPATH=src .venv/bin/python -m laut.skenario                  # Fase 4 (a) MSCI Standalone, (b) BI Rate +50 bp, (c) depresiasi 10%: akuntansi + SVAR empat awal sampel, pita Kilian → output/YYYY-MM-DD/skenario_* (±15 detik)
+PYTHONPATH=src .venv/bin/python -m laut.skenario_karhutla         # Fase 4 (d): seri hotspot tersambung, daya uji, uji SVAR, kalibrasi fiskal → output/YYYY-MM-DD/karhutla_*; `daya` = hanya daya uji
 PYTHONPATH=src .venv/bin/python -m laut.bab5                      # replikasi Bab 5 (IV, pers. 5.14–5.22; dua bacaan kredit; pembanding data digitasi Gbr 5.2) → output/YYYY-MM-DD/bab5_*
 PYTHONPATH=src .venv/bin/python -m laut.svar pita                 # pita bootstrap Kilian 1998 vs bawaan, simulasi cakupan (±70 detik) → svar_pita_{kilian,cakupan}.csv
 PYTHONPATH=src .venv/bin/python -m laut.naskah && (cd paper && latexmk -pdf main.tex)   # tabel paper dari berkas hasil, lalu PDF (gitignored)

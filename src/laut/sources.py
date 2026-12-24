@@ -21,6 +21,7 @@ IMF = "https://api.imf.org/external/sdmx/2.1/data/{agency},{flow}/{key}?startPer
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
 BIS = "https://stats.bis.org/api/v1/data/{flow}/{key}?format=csv"
 OECD = "https://sdmx.oecd.org/public/rest/data/{agency},{flow},{version}/{key}?startPeriod={start}&format=csvfile"
+ONI_URL = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 BI_TARGET = "https://www.bi.go.id/id/statistik/indikator/target-inflasi.aspx"
 
 
@@ -161,6 +162,21 @@ def bi_inflation_target(url: str = BI_TARGET) -> pd.Series:
     return parse_bi_target(_get(url))
 
 
+def parse_oni(txt: str) -> pd.Series:
+    """Tabel ONI NOAA CPC (musim tiga bulanan) → anomali Niño3.4 menurut bulan tengah musim: DJF = Januari, …, NDJ = Desember."""
+    df = pd.read_csv(io.StringIO(txt), sep=r"\s+")
+    bulan = dict(zip("DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ".split(), range(1, 13)))
+    idx = pd.PeriodIndex([f"{y}-{bulan[m]:02d}" for m, y in zip(df["SEAS"], df["YR"])], freq="M")
+    s = pd.Series(df["ANOM"].astype(float).values, index=idx).sort_index()
+    if s.index.has_duplicates or len(s) != (s.index[-1] - s.index[0]).n + 1:
+        raise ValueError("tabel ONI bolong atau memuat musim ganda")
+    return s
+
+
+def noaa_oni(url: str = ONI_URL) -> pd.Series:
+    return parse_oni(_get(url))
+
+
 # nama -> (fungsi, argumen, keterangan). Kunci IMF QNEA: COUNTRY.INDICATOR.PRICE_TYPE(Q=riil,V=nominal).S_ADJ.UNIT.FREQ
 CATALOG: dict[str, tuple] = {
     # Indonesia, neraca nasional (IMF QNEA)
@@ -240,6 +256,8 @@ CATALOG: dict[str, tuple] = {
                        "WB QPSD: utang pemerintah pusat berdenominasi valas, Rp, akhir kuartal"),
     "idn_usd_eop": (dbnomics, ("IMF", "IFS", "Q.ID.ENDE_XDC_USD_RATE"),
                     "Kurs Rp/US$ akhir kuartal (IMF IFS, arsip s.d. 2025Q2; lanjutannya JISDOR)"),
+    # Skenario karhutla (Fase 4 d): kontrol El Niño
+    "noaa_oni": (noaa_oni, (), "Oceanic Niño Index NOAA CPC, anomali SST Niño3.4, °C (rata-rata tiga bulan, dicatat di bulan tengah)"),
     # Kurs mitra (mata uang lokal per US$, rata-rata bulanan) untuk varian rupiah WRGDPSA (disertasi §3.5)
     **{f"{c}_usd_rate": (bis, ("WS_XRU", f"M.{iso}.{cur}.A"), f"Kurs {cur}/US$, rata-rata bulanan (BIS)")
        for c, iso, cur in [("chn", "CN", "CNY"), ("jpn", "JP", "JPY"), ("sgp", "SG", "SGD"), ("ea", "XM", "EUR"),

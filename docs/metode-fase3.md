@@ -1212,7 +1212,7 @@ Keputusan pengguna 2026-12-23: dilaporkan di paper, dan skenario Fase 4 (b) dan 
   - **Kenaikan PDB hanya ada di Hamilton:** 0 dari 4 awal sampel di HP dan 0 dari 4 di tren patah setanda. Arah dampak depresiasi ke PDB tidak disebut sebagai temuan.
 - **(b) dan (c) tidak saling lepas:** respons BI Rate di (c) menimbulkan biaya bunga tambahan seperti di (b). Kedua akuntansi tidak menghitungnya, dan tidak dijumlahkan di sini.
 
-**Fase 4, skenario (a) MSCI Standalone dan (d) karhutla berkepanjangan: rancangan a priori (2026-12-23). MENUNGGU PERSETUJUAN; belum ada yang dihitung.** Pilihan yang disarankan ditandai ▸, alternatifnya ada di
+**Fase 4, skenario (a) MSCI Standalone dan (d) karhutla berkepanjangan: rancangan a priori (2026-12-23). DISETUJUI pengguna 2026-12-24 (semua saran ▸).** Pilihan yang disarankan ditandai ▸, alternatifnya ada di
 tabel keputusan di bawah. Yang sudah terlihat saat menulis: hasil event study, selang λ, respons SVAR skenario (c), dan seri hotspot s.d. 2026Q4. Yang belum: koefisien hotspot mana pun di SVAR.
 
 ***(a) MSCI Standalone***
@@ -1256,7 +1256,77 @@ tabel keputusan di bawah. Yang sudah terlihat saat menulis: hasil event study, s
 | d3 | Besaran PDB | −0,13 (sumber), −0,25 dan −0,50 (asumsi) | hanya −0,13 |
 | d4 | Seri hotspot | sambungan Terra → S-NPP → NOAA-20 | Terra dengan koreksi orbit |
 
-**Pita bootstrap terkoreksi bias (Kilian 1998), opsi (2026-12-23; `laut.svar pita`, `output/2026-12-23/svar_pita_{kilian,cakupan}.csv`).** Pita bawaan (persentil sederhana) tetap yang dipakai, sesuai permintaan pengguna.
+***Rincian mekanis (a) dan (d), ditulis 2026-12-24 sebelum koefisien hotspot atau angka skenario (a) dihitung*** (`laut.skenario`, `laut.skenario_karhutla`). Pengguna menyetujui semua saran ▸ dan pita Kilian
+sebagai bawaan paper pada 2026-12-24. Yang ditambahkan di sini hanya hal yang belum ditentukan rancangan.
+- **Pita.** Semua respons SVAR skenario (a), (b), dan (c) memakai pita 90% Kilian (500 ulangan) di sekitar titik OLS. (b) dan (c) dihitung ulang dengan pita itu; titiknya tidak berubah.
+- **(a) Satuan.** S dibaca dari `event_msci.csv` (IHSG, "Dimson EEM"); λ dari `event_passthrough.csv` (H = 5). λ·S_sisa negatif = rupiah melemah, dalam poin log ×100. Dibaca sebagai perubahan REER, jadi harga dianggap belum
+  bergerak, sama dengan skenario (c).
+- **(a) SVAR.** Model linear: respons = respons (c) × Δrupiah/(−10). Untuk tiap (S, π) dilaporkan rentang atas kedua ujung λ × empat awal sampel, dan *batas* = |respons| terbesar yang masih ada di dalam pita Kilian.
+  Aturan arah butir 7 diterapkan apa adanya.
+- **(a) Akuntansi.** Δutang/PDB dan Δbunga = angka skenario (c) × (exp(−Δrupiah/100) − 1)/0,10.
+- **(d) Seri HOT.** Harian: Terra s.d. 31/12/2011; S-NPP 20/1/2012–1/11/2026, hari S-NPP yang hilang diisi NOAA-20/1,003 bila ada (sejak 2018-04); NOAA-20/1,003 sesudahnya. Nilai kuartal = rata-rata per hari yang tercakup × jumlah hari
+  kuartal. Pengecualian: 2026Q4 = jumlah teramati s.d. 22/12, tidak diekstrapolasi, karena akhir Desember musim hujan. Terra dinaikkan ke satuan S-NPP dengan rata-rata log(S-NPP/Terra) **per kuartal kalender**, 2012Q1–2021Q4.
+  HOT = 100·log(nilai) − median 100·log kuartal yang sama 2001–2025. Tidak di-de-tren.
+- **(d) Lapisan 1, PDB.** Kehilangan jatuh di 2027Q3–Q4, sama besar, sehingga jumlah PDB riil 2027 turun 0,13 / 0,25 / 0,50%. Utama: pulih penuh di 2028Q1. Kepekaan: tingkat PDB 2028–2031 tetap lebih rendah sebesar persentase tahunan itu.
+- **(d) Lapisan 1, fiskal** (`laut.dsa` tanpa guncangan, titik tengah resmi dan pasar). Pendapatan turun sebanding PDB nominal (elastisitas 1); belanja primer dalam rupiah tidak ikut turun, jadi saldo primer turun sebesar kehilangan
+  pendapatan ditambah belanja darurat Rp60 T (separuh di 2027Q3, separuh di Q4, tanpa realokasi). Kasus: PDB saja, belanja saja, keduanya. Dilaporkan: selisih utang/PDB, bunga/pendapatan, dan bunga setahun di 2027Q4 dan 2031Q4.
+- **(d) Lapisan 2, uji.** HOT_t, HOT_{t−1}, HOT_{t−2} masuk lewat kanal dummy (`with_exog`) ke persamaan absorpsi, PDB, dan inflasi; sampel s.d. 2026Q3.
+  - (i) Uji F tiga koefisien per persamaan, Hamilton, awal 2003Q2; Holm atas tiga persamaan. Lolos bila **sedikitnya persamaan PDB** p-Holm < 0,05, karena yang digantikan adalah asumsi PDB. Persamaan lain dilaporkan.
+  - (ii) *Dampak kumulatif PDB h = 4* = jumlah pengganda dinamis PDB h = 0..4 terhadap impuls HOT satu kuartal, lewat seluruh sistem. Satu de-tren dihitung setuju bila keempat awal sampelnya bertanda sama dengan baseline
+    (Hamilton, 2003Q2). Syarat: sedikitnya dua dari tiga de-tren setuju.
+  - (iii) *Tanpa 2015Q3–Q4*: dummy impuls di ketiga persamaan untuk semua kuartal yang memuat HOT 2015Q3–Q4 pada lag 0–2, jadi 2015Q3–2016Q2. *Tanpa 2026Q3*: dummy 2026Q3. Tanda (ii) di baseline harus bertahan di keduanya.
+- **(d) Daya uji, dihitung sebelum koefisien dibaca.** Data dibangkitkan dari baseline tanpa HOT (1.000 set, residu diundi) ditambah dampak β·HOT_t di persamaan PDB pada kuartal yang sama saja. Uji F yang sama, pada ambang Holm terketat
+  (0,05/3) dan 0,05. β terkecil dengan daya 80% diterjemahkan ke dampak musim 2026 pada rata-rata PDB setahun, supaya bisa dibandingkan dengan −0,13 / −0,25 / −0,50%. Ukuran uji pada β = 0 ikut dilaporkan.
+- **(d) Pelengkap, bukan bagian putusan:** dampak musim 2026 menurut lapisan 2 (HOT 2026Q3 dan Q4) pada rata-rata PDB dan inflasi empat kuartal, dengan pita Kilian, di keempat awal sampel. Gunanya menunjukkan rentang yang tidak bisa ditolak data.
+- **(d) ENSO:** ONI NOAA (JFM, AMJ, JAS, OND = kuartal I–IV) lag 0–2 ditambahkan ke persamaan yang sama; uji F HOT diulang dengan ONI ada, dan uji F ONI dengan HOT ada.
+
+**Hasil skenario (a), MSCI Standalone, versi sebelum keputusan (2026-12-24; `output/2026-12-24/skenario_msci_{guncangan,svar,arus}.csv`).**
+- **Rupiah** (poin log ×100; negatif = melemah), seluruh selang λ [−0,035; 0,067]; π adalah asumsi:
+
+  | S (CAR IHSG 15/10) | π = 0,25 | π = 0,5 | π = 0,75 |
+  |---|---|---|---|
+  | tengah, −5,1 | −1,02 s.d. +0,54 | **−0,34 s.d. +0,18** | −0,11 s.d. +0,06 |
+  | berat, −14,7 | −2,96 s.d. +1,55 | −0,99 s.d. +0,51 | −0,33 s.d. +0,17 |
+
+- **Arah tidak teridentifikasi** untuk semua respons di semua kasus, seperti yang sudah pasti menurut butir 7. Yang informatif hanya batasnya.
+- **Batas dampak langsung** (|respons| terbesar di dalam pita Kilian, empat awal sampel): kasus terberat (−14,7; π = 0,25) BI Rate 0,69 pp dan PDB 0,82% di h = 8, inflasi 0,99 pp di h = 1; utang/PDB paling banyak +0,37 pp dan bunga
+  +Rp3,7 T. Kasus tengah dengan π = 0,5: BI Rate 0,08 pp, PDB 0,09%, utang/PDB +0,04 pp, bunga +Rp0,4 T.
+- **π sama pentingnya dengan ukuran guncangan:** dari 0,75 ke 0,25 batasnya naik sembilan kali. Tidak ada data yang menentukan π.
+- **Arus keluar taksiran pihak lain** terhadap cadangan devisa US$147,9 mlr: 5,6 mlr = 3,8%; 4,3–13,1 mlr = 2,9–8,9%. Tidak dikonversi menjadi rupiah atau yield.
+- **Bacaan yang benar:** dampak *langsung lewat reaksi harga enam hari bursa* terbatas. Bukan "Standalone tidak berbahaya": arus bertahap, premi risiko, dan reaksi SBN tidak tercakup. Batasnya juga bergantung pada selang λ 90% dan asumsi π,
+  jadi bukan batas mutlak.
+- **Tabel satuan untuk asumsi pembaca:** per depresiasi 10%: utang/PDB +1,23 pp, bunga +Rp12,2 T, BI Rate +0,50 s.d. +0,81 pp di h = 8. Per BI Rate +50 bp: bunga 0 / 4,4 / 8,7 T pada penerusan 0 / 50 / 100%.
+
+**Hasil skenario (d), karhutla berkepanjangan (2026-12-24; `output/2026-12-24/karhutla_*.csv`).**
+- **Daya uji (dihitung lebih dulu):** dampak terkecil yang terdeteksi dengan peluang 80% adalah penurunan PDB setahun **0,73%** (ambang Holm; 0,65% pada 5%). Bila dampak sebenarnya −0,13% (Bank Dunia), peluang mendeteksinya 4%; −0,25% 11%;
+  −0,50% 45%. Ukuran uji sedikit di atas nominal (7,2% pada 5%).
+- **Lapisan 2 GAGAL di syarat (i):** p uji F 0,97 (absorpsi), 0,44 (PDB), 0,44 (inflasi); p Holm 1,00 di ketiganya. Dilaporkan sebagai **"tidak terdeteksi"**, dan lapisan 1 tetap dipakai. Karena daya uji rendah, ini tidak membuktikan
+  dampaknya nol.
+- Syarat (ii) dan (iii) terpenuhi: dampak kumulatif PDB negatif di 12 dari 12 kombinasi, juga tanpa musim 2015 dan tanpa 2026Q3. Di HP besarnya hampir nol (−0,00 s.d. −0,25 per 100 poin log HOT; Hamilton −0,67 s.d. −0,86).
+- **Pelengkap, bukan putusan.** Dampak musim 2026 pada rata-rata PDB setahun menurut titik estimasi Hamilton −0,27 s.d. −0,41%, dengan satu dari empat pita 90% tanpa nol; HP −0,10 s.d. +0,01%. Rentang ini memuat ketiga angka kalibrasi.
+- **Tanda inflasi tidak terduga:** musim 2026 dikaitkan dengan inflasi yang *lebih rendah* 0,56–0,73 pp (Hamilton; negatif di 12 dari 12 kombinasi, tiga dari empat pita tanpa nol), padahal kenaikan harga pangan karena El Niño menyiratkan tanda sebaliknya.
+  Uji F a priori tidak signifikan, jadi ini **bukan temuan**. Tidak diselidiki lebih lanjut supaya tidak mencari spesifikasi setelah melihat hasil.
+- **ENSO:** korelasi HOT–ONI 0,44 (0,73 di kuartal III–IV). Dengan ONI di model, p HOT untuk PDB 0,75, dan ONI sendiri juga tidak signifikan (p 0,10; Holm 0,29). Hotspot dan El Niño tidak bisa dipisahkan di data ini.
+- **Lapisan 1, selisih terhadap titik tengah resmi** (PDB pulih di 2028; level pasar hampir sama):
+
+  | Kasus | Utang/PDB 2027Q4 | Utang/PDB 2031Q4 | Bunga/pendapatan 2031Q4 |
+  |---|---|---|---|
+  | PDB −0,13% saja (sumber: Bank Dunia) | +0,07 pp | +0,01 pp | +0,01 pp |
+  | Belanja Rp60 T saja (batas atas) | +0,21 pp | +0,18 pp | +0,07 pp |
+  | PDB −0,13% + Rp60 T | **+0,28 pp** | **+0,19 pp** | +0,08 pp |
+  | PDB −0,25% (asumsi) + Rp60 T | +0,34 pp | +0,21 pp | +0,08 pp |
+  | PDB −0,50% (asumsi) + Rp60 T | +0,47 pp | +0,23 pp | +0,09 pp |
+
+  Bila PDB tidak pulih: +0,31 / +0,42 / +0,66 pp utang/PDB di 2031Q4. Pada −0,13% dampak fiskal terutama berasal dari belanja darurat; pada −0,50% kehilangan PDB sama besarnya di 2027Q4
+  (+0,26 pp), lalu hilang bila PDB pulih. Semuanya kecil terhadap rasio 41%. Kehilangan pendapatan −0,13% PDB = Rp4,6 T dengan
+  elastisitas 1; sensitivitas resmi (F455) menyiratkan Rp2,7 T.
+- **Kelemahan rancangan yang terlihat setelah serinya dihitung** (tidak diubah): simpangan log dari median kuartal memberi bobot besar pada musim sepi. 2014Q1 (145 ribu titik) bernilai 222, lebih tinggi daripada 2015Q3 (453 ribu titik; 129). Ukuran dalam
+  satuan jumlah titik atau hanya kuartal III–IV mungkin lebih tepat, tetapi itu desain baru yang perlu ditulis dan disetujui dulu.
+- **Sambungan sensor:** simpangan baku log(S-NPP/Terra) sesudah faktor kuartal 0,17; terbesar −0,37 di 2019Q3.
+
+**Pita bootstrap terkoreksi bias (Kilian 1998), bawaan paper sejak 2026-12-24 (2026-12-23; `laut.svar pita`, `output/2026-12-23/svar_pita_{kilian,cakupan}.csv`).** Pada 2026-12-23 hanya opsi.
+  **Keputusan pengguna 2026-12-24:** Kilian menjadi pita paper dan skenario (a)–(c) (`skenario.respons_svar`, `naskah.awal_sampel`). Fungsi `bootstrap_irf` sendiri tetap tanpa koreksi, supaya replikasi dan keluaran kanal
+  sebelum 24/12 bisa direproduksi. "Bawaan" di bawah berarti persentil sederhana.
 - **Metode.** *Bootstrap-after-bootstrap:* bias koefisien struktural (A0 dan lag; restriksi nol tetap nol) ditaksir dari 500 undian, dikurangkan dari estimasi, data dibangkitkan dari model terkoreksi, dan tiap estimasi ulang
   dikoreksi dengan bias yang sama. Koreksi diperkecil sampai modulus < 1. Dipakai lewat `bootstrap_irf(..., koreksi=True)`.
 - **OLS mengecilkan persistensi.** Modulus akar terbesar naik dari 0,90 ke 0,95 (awal 2003Q2) dan dari 0,97 ke 0,98 (awal 2007Q4).
@@ -1271,7 +1341,7 @@ tabel keputusan di bawah. Yang sudah terlihat saat menulis: hasil event study, s
 - **Status 33 dari 256 sel berubah** (4 awal sampel × 8 pasangan × h = 1–8): 26 kehilangan status "tanpa nol", 7 mendapatkannya. Yang menyentuh skenario:
   - (b) Penguatan REER di h = 8: pita tanpa nol **3 dari 4 → 0 dari 4**. Penurunan PDB di h = 8: 2 → 1. Absorpsi di h = 8 tetap 2.
   - (c) **BI Rate naik sesudah depresiasi, h = 8: tetap 4 dari 4.** Di h = 4: 3 → 2. Inflasi h = 4: tetap 1, tetapi awal sampelnya berpindah (2007Q4 → 2003Q2).
-- **Saran:** jadikan pita Kilian bawaan di paper, karena pita bawaan mengklaim 90% dan hanya mencakup 64–73% di horizon dua tahun. Keputusan pengguna. Titik estimasi dan putusan kanal (aturan a priori) tidak bergantung pada pita.
+- **Saran:** jadikan pita Kilian bawaan di paper, karena pita bawaan mengklaim 90% dan hanya mencakup 64–73% di horizon dua tahun. Disetujui 2026-12-24. Titik estimasi dan putusan kanal (aturan a priori) tidak bergantung pada pita.
 
 **Fase 3 (ekstensi):**
 1. **Baseline:** SVAR Bab 4 dengan WRGDPSA volume, filter Hamilton (gap COVID 2020Q1–Q4), `IRATE_ADJ`, pergeseran

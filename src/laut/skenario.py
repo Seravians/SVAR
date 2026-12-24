@@ -1,9 +1,13 @@
-"""Fase 4: skenario (b) BI Rate +50 bp dan (c) depresiasi rupiah 10%. Rincian dan aturan: docs/metode-fase3.md "Fase 4, skenario (b) dan (c)".
+"""Fase 4: skenario (a) MSCI Standalone, (b) BI Rate +50 bp, dan (c) depresiasi rupiah 10%. Rincian dan aturan: docs/metode-fase3.md
+"Fase 4, skenario (b) dan (c)" serta "skenario (a) MSCI Standalone dan (d)". Skenario (d) ada di `laut.skenario_karhutla`.
 
 Dua lapisan yang tidak dijumlahkan: akuntansi (paparan refixing, valuasi valas) dan respons SVAR di empat awal sampel.
-Keluaran: output/YYYY-MM-DD/skenario_{birate,kurs}_{akuntansi,dinamis,svar}.csv dan skenario_svar.png
+(a) = pantulan saham (event study) × λ ke rupiah, lalu diskalakan dari (c); hasilnya batas atas, bukan ramalan.
+Pita SVAR: 90% terkoreksi bias (Kilian 1998).
+Keluaran: output/YYYY-MM-DD/skenario_{birate,kurs}_{akuntansi,svar}.csv, skenario_msci_{guncangan,svar,arus}.csv, skenario_dinamis.csv,
+skenario_svar_respons.csv, dan skenario_svar.png
 
-Pemakaian: PYTHONPATH=src .venv/bin/python -m laut.skenario    # (b) dan (c), ±1 menit (bootstrap 4 awal sampel paralel)
+Pemakaian: PYTHONPATH=src .venv/bin/python -m laut.skenario    # (a), (b), (c), ±1 menit (bootstrap 4 awal sampel paralel)
 """
 from __future__ import annotations
 
@@ -26,6 +30,12 @@ SKB_2022_NOL = 40.0                      # F440: juga berbeban nol, serinya tida
 SBN_NETO_2027, PENDAPATAN_2027 = 833.70, 3435.1      # F443, F399
 SENS_YIELD, SENS_REV, SENS_BELANJA = 1.9, 5.3, 6.1   # F455: per +0,1 pp; per +Rp100/US$
 H_LAPOR = (0, 1, 2, 4, 8)
+# (a): masukan dari event study yang dikunci (peristiwa 15/10/2026); diganti dengan CAR keputusan MSCI bila sudah ada
+EVENT = ROOT / "output" / "2026-12-23"
+JENDELA_S = {"tengah": "[+0,+5]", "berat": "[+0,+1]"}
+PI = (0.25, 0.5, 0.75)                   # asumsi: bagian kenaikan peluang Standalone yang sudah ada di harga sejak 15/10
+ARUS = {"pasif MSCI (F006)": 5.6, "pasif + aktif, bawah (F156)": 4.3, "pasif + aktif, atas (F156)": 13.1}   # US$ mlr
+CADEV = 147.9                            # US$ mlr, akhir Nov 2026 (F388)
 
 
 # ---------------------------------------------------------------- (b) akuntansi
@@ -109,11 +119,11 @@ def dinamis(d: dict) -> pd.DataFrame:
 
 
 def respons_svar(levels: pd.DataFrame, reps: int = 500) -> pd.DataFrame:
-    """`svar.start_responses` untuk 4 awal sampel × 3 de-tren; pita bootstrap untuk de-tren baseline."""
+    """`svar.start_responses` untuk 4 awal sampel × 3 de-tren; pita terkoreksi bias (Kilian) untuk de-tren baseline."""
     fits = svar.start_fits(levels)
     keys = [k for k in fits if k[0] == svar.BASELINE_2026["trend"]]
     with ProcessPoolExecutor(len(keys)) as ex:
-        boots = dict(zip(keys, ex.map(partial(svar.bootstrap_irf, reps=reps, horizon=svar.PEAK_H), [fits[k] for k in keys])))
+        boots = dict(zip(keys, ex.map(partial(svar.bootstrap_irf, reps=reps, horizon=svar.PEAK_H, koreksi=True), [fits[k] for k in keys])))
     return svar.start_responses(fits, boots)
 
 
@@ -139,6 +149,54 @@ def tabel_svar(r: pd.DataFrame, shock: str, horizons: tuple[int, ...] = H_LAPOR)
     return pd.DataFrame(rows)
 
 
+# ---------------------------------------------------------------- (a) MSCI Standalone
+
+
+def masukan_msci(folder=EVENT) -> tuple[dict[str, float], tuple[float, float]]:
+    """(S per ukuran, selang 90% λ): CAR IHSG 15/10 (Dimson EEM) dan λ saham → rupiah (instrumen EIDO, H = 5)."""
+    e = pd.read_csv(folder / "event_msci.csv")
+    e = e[(e["aset"] == "IHSG") & (e["model"] == "Dimson EEM") & (e["peristiwa"] == "2026-10-15")].set_index("jendela")["CAR"]
+    p = pd.read_csv(folder / "event_passthrough.csv").set_index("varian").loc["H = 5"]
+    if not p["selang_utuh"]:
+        raise ValueError("selang λ terputus; ujungnya tidak bisa dipakai sebagai rentang")
+    return {k: float(e[j]) for k, j in JENDELA_S.items()}, (float(p["lo90"]), float(p["hi90"]))
+
+
+def guncangan_msci(S: dict[str, float], lam: tuple[float, float], c: pd.Series) -> pd.DataFrame:
+    """Sisa guncangan saham dan rentang rupiah (poin log ×100; negatif = melemah) per ukuran × π, serta akuntansi yang diskalakan dari (c)."""
+    rows = []
+    for k, s in S.items():
+        for pi in PI:
+            sisa = s * (1 - pi) / pi
+            lo, hi = sorted(l * sisa for l in lam)
+            row = {"ukuran": k, "S": s, "pi": pi, "S_sisa": sisa, "rupiah_min": lo, "rupiah_maks": hi}
+            for nama, x in (("lemah", lo), ("kuat", hi)):
+                kali = (np.exp(-x / 100) - 1) / DEPRESIASI
+                row |= {f"Δ utang/PDB (pp), {nama}": kali * c["Δ utang/PDB (pp)"], f"Δ bunga (T), {nama}": kali * c["Δ bunga (T)"]}
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def msci_svar(r: pd.DataFrame, g: pd.DataFrame, horizons: tuple[int, ...] = H_LAPOR) -> pd.DataFrame:
+    """Respons (c) × rupiah/(−10): rentang titik atas kedua ujung λ × empat awal sampel, `batas` = |respons| terbesar di dalam pita."""
+    r = r[(r["shock"] == "EXRATE") & (r["de_tren"] == svar.BASELINE_2026["trend"]) & r["h"].isin(horizons)]
+    rows = []
+    for _, x in g.iterrows():
+        kali = np.array([x["rupiah_min"], x["rupiah_maks"]]) / svar.START_SHOCKS["EXRATE"]
+        for (resp, h), b in r.groupby(["respons", "h"], sort=False):
+            titik = np.outer(kali, b["nilai"])
+            nol = np.abs(titik).max() < 1e-9
+            arah = "nol menurut urutan" if nol else "naik" if (titik > 0).all() else "turun" if (titik < 0).all() else "tidak teridentifikasi"
+            rows.append({"ukuran": x["ukuran"], "pi": x["pi"], "respons": resp, "h": h, "min": titik.min(), "maks": titik.max(), "arah": arah,
+                         "batas": 0.0 if nol else np.abs(np.outer(kali, np.r_[b["p05"], b["p95"]])).max()})
+    return pd.DataFrame(rows)
+
+
+def arus_msci() -> pd.DataFrame:
+    """Taksiran arus keluar pihak lain terhadap cadangan devisa. Tidak dikonversi menjadi rupiah atau yield (rancangan butir 6)."""
+    return pd.DataFrame([{"taksiran": k, "US$ mlr": v, "% cadangan devisa": 100 * v / CADEV} for k, v in ARUS.items()])
+
+
 def gambar(r: pd.DataFrame, path) -> None:
     from laut.plotstyle import INK, MUTED, SURFACE, plt, save, style
     warna = dict(zip(svar.START_DATES, ["#0d3b73", "#2a78d6", "#7fb0e8", "#eb6834"]))
@@ -158,7 +216,7 @@ def gambar(r: pd.DataFrame, path) -> None:
             ax.set_xticks(range(0, 9, 2))
         axes[i, 0].set_ylabel(nama, fontsize=8.5, color=INK)
     fig.legend(*axes[0, 0].get_legend_handles_labels(), frameon=False, fontsize=8, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.03))
-    save(fig, path, "Horizontal axis: quarters. 100·log points unless stated. Shaded: 90% bootstrap bands, one per sample start. Hamilton-filtered data.", (0, 0.08, 1, 1))
+    save(fig, path, "Horizontal axis: quarters. 100·log points unless stated. Shaded: 90% bias-corrected bands, one per sample start. Hamilton-filtered data.", (0, 0.08, 1, 1))
 
 
 def main() -> int:
@@ -174,6 +232,12 @@ def main() -> int:
     c = akuntansi_kurs(d)
     dyn = dinamis(dsa.titik_loncat(d))
     r = respons_svar(d["levels"])
+    S, lam = masukan_msci()
+    g = guncangan_msci(S, lam, c)
+    m = msci_svar(r, g)
+    arus = arus_msci()
+    for t, nama in ((g, "guncangan"), (m, "svar"), (arus, "arus")):
+        t.to_csv(out / f"skenario_msci_{nama}.csv", index=False, float_format="%.6g")
     r.to_csv(out / "skenario_svar_respons.csv", index=False, float_format="%.6g")
     b.to_csv(out / "skenario_birate_akuntansi.csv", index=False, float_format="%.4f")
     c.to_csv(out / "skenario_kurs_akuntansi.csv", header=["nilai"], index_label="besaran", float_format="%.4f")
@@ -186,6 +250,11 @@ def main() -> int:
         t = tabel_svar(r, shock)
         t.to_csv(out / f"skenario_{nama}_svar.csv", index=False, float_format="%.4f")
         print(f"\nSVAR, {nama}: titik [p05; p95] per awal sampel, Hamilton:\n" + t.round(2).to_string(index=False))
+    print(f"\n(a) MSCI Standalone, λ = [{lam[0]}; {lam[1]}], π = ASUMSI; rupiah dalam poin log ×100, negatif = melemah:\n" + g.round(3).to_string(index=False))
+    print("\nSVAR (a), semua S × π (rentang titik; batas = |respons| terbesar di dalam pita 90%):\n"
+          + m[m["h"].isin([1, 4, 8])].pivot_table(index=["respons", "h"], columns=["ukuran", "pi"], values="batas").round(2).to_string())
+    print("Arah selain 'tidak teridentifikasi' atau nol menurut urutan:", sorted(set(m["arah"]) - {"tidak teridentifikasi", "nol menurut urutan"}) or "tidak ada")
+    print("\nArus keluar taksiran pihak lain:\n" + arus.round(1).to_string(index=False))
     gambar(r, out / "skenario_svar.png")
     return 0
 

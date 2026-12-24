@@ -45,8 +45,8 @@ One feature of this specification search must be stated openly. We chose the Ham
 \subsection{Inference and reporting rules}
 \label{sec:inference}
 
-% src/laut/svar.py bootstrap_irf: 500 ulangan, persentil 5/95
-Confidence bands come from a residual bootstrap with 500 replications. Residuals of all equations are drawn together for each quarter, the data are rebuilt recursively, and the model is estimated again. The bands are the 5th and 95th percentiles. We also report the bias-corrected bands of \citet{kilian1998}, for a reason given in \cref{sec:rob_bands}.
+% src/laut/svar.py bootstrap_fits (koreksi=True): 500 ulangan, persentil 5/95; F465, F475
+Confidence bands come from a residual bootstrap with 500 replications. Residuals of all equations are drawn together for each quarter, the data are rebuilt recursively, and the model is estimated again. Least squares understates the persistence of a VAR in samples of this size, so we use the bias correction of \citet{kilian1998}. A first bootstrap estimates the bias of the coefficients. The data are then generated from the corrected model, and each new estimate is corrected in the same way. All bands for impulse responses in this paper are the 5th and 95th percentiles of these replications. The point estimates are not corrected. \Cref{sec:rob_bands} compares the bands with simple percentile bands.
 
 % docs/metode-fase3.md "Aturan skenario Fase 4 (b) dan (c)"
 The response of the real exchange rate to the policy rate changes with the first quarter of the sample. Scenarios are therefore computed for four starting quarters: 2003Q2, 2005Q3, 2006Q1 and 2007Q4. We report the range of the four estimates and the band for each. We state the direction of an effect only when all four estimates have the same sign at that horizon. These rules were fixed before the scenarios were computed.

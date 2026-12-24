@@ -17,6 +17,7 @@ Pemakaian: PYTHONPATH=src .venv/bin/python -m laut.svar  → output/YYYY-MM-DD/s
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field, replace
 from datetime import date
@@ -664,20 +665,24 @@ def bias_corrected(f: SVARFit, reps: int = 500, seed: int = 20261023) -> SVARFit
     return _shift_slopes(f, bootstrap_bias(f, reps, seed), *_sample_arrays(f))
 
 
-def bootstrap_irf(f: SVARFit, reps: int = 500, horizon: int = 24, seed: int = 20261023, koreksi: bool = False, y: np.ndarray | None = None) -> np.ndarray:
+def bootstrap_fits(f: SVARFit, reps: int = 500, seed: int = 20261023, koreksi: bool = False, y: np.ndarray | None = None) -> Iterator[SVARFit]:
     """Bootstrap residu: baris residu (semua persamaan) diundi bersama, data dibangkitkan ulang secara rekursif dari
-    p observasi sebelum sampel dengan koefisien struktural hasil estimasi, lalu diestimasi ulang. → (reps, h+1, n, n).
+    p observasi sebelum sampel dengan koefisien struktural hasil estimasi, lalu diestimasi ulang. Menghasilkan `reps` estimasi ulang.
     `koreksi=True`: bootstrap-after-bootstrap Kilian (1998). Bias ditaksir dari `reps` undian pertama; data dibangkitkan dari koefisien
-    terkoreksi, dan tiap estimasi ulang dikoreksi dengan bias yang sama. Bawaan tetap tanpa koreksi."""
+    terkoreksi, dan tiap estimasi ulang dikoreksi dengan bias yang sama."""
     y0, x_dum = _sample_arrays(f)
     y = y0 if y is None else y
     bias = bootstrap_bias(f, reps, seed, y) if koreksi else None
     g = _shift_slopes(f, bias, y, x_dum) if koreksi else f
-    out = np.empty((reps, horizon + 1, len(f.variables), len(f.variables)))
-    for b, z in enumerate(_bootstrap_paths(g, _residual_arrays(g, y, x_dum), y[:f.spec.p], x_dum, reps, seed + koreksi)):
+    for z in _bootstrap_paths(g, _residual_arrays(g, y, x_dum), y[:f.spec.p], x_dum, reps, seed + koreksi):
         r = _refit_arrays(f, z, x_dum)
-        out[b] = irf(_shift_slopes(r, bias, z, x_dum) if koreksi else r, horizon)
-    return out
+        yield _shift_slopes(r, bias, z, x_dum) if koreksi else r
+
+
+def bootstrap_irf(f: SVARFit, reps: int = 500, horizon: int = 24, seed: int = 20261023, koreksi: bool = False, y: np.ndarray | None = None) -> np.ndarray:
+    """IRF tiap ulangan `bootstrap_fits` → (reps, h+1, n, n). Bawaan tanpa koreksi; skenario dan paper memakai `koreksi=True` (keputusan
+    pengguna 2026-12-24)."""
+    return np.stack([irf(r, horizon) for r in bootstrap_fits(f, reps, seed, koreksi, y)])
 
 
 def irf_bands(f: SVARFit, reps: int = 500, horizon: int = 24) -> pd.DataFrame:

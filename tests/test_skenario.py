@@ -85,3 +85,40 @@ def test_responses_that_are_zero_by_ordering_are_labelled_as_such():
     r = pd.DataFrame([{"shock": "IRATE", "respons": "RGDPSA", "h": 0, "nilai": 1e-15 * (-1) ** i, "p05": -1e-15, "p95": 1e-15, "de_tren": t, "awal": s}
                       for t in svar.STAB_TRENDS for i, s in enumerate(svar.START_DATES)])
     assert sk.tabel_svar(r, "IRATE", (0,)).at[0, "arah"] == "nol menurut urutan"
+
+
+def test_msci_inputs_come_from_the_october_event_and_the_locked_interval():
+    S, lam = sk.masukan_msci()
+    assert S == pytest.approx({"tengah": -5.095, "berat": -14.728}, abs=0.001) and lam == (-0.035, 0.067)
+
+
+def test_msci_shock_scales_with_anticipation_and_spans_the_whole_interval(d):
+    c = sk.akuntansi_kurs(d)
+    g = sk.guncangan_msci({"x": -10.0}, (-0.035, 0.067), c).set_index("pi")
+    assert g["S_sisa"].tolist() == pytest.approx([-30, -10, -10 / 3])
+    assert (g.at[0.5, "rupiah_min"], g.at[0.5, "rupiah_maks"]) == pytest.approx((-0.67, 0.35))
+    # rupiah −0,67 poin log = depresiasi 0,672% → 6,72% dari dampak skenario (c)
+    assert g.at[0.5, "Δ utang/PDB (pp), lemah"] == pytest.approx((np.exp(0.0067) - 1) / 0.1 * c["Δ utang/PDB (pp)"])
+    assert g.at[0.5, "Δ bunga (T), kuat"] < 0 < g.at[0.5, "Δ bunga (T), lemah"]
+
+
+def test_msci_direction_is_never_claimed_when_the_interval_contains_zero():
+    r = pd.DataFrame([{"shock": "EXRATE", "respons": "IRATE", "h": h, "nilai": 0.0 if h == 0 else 0.5 + i / 10, "p05": 0.0 if h == 0 else -0.2,
+                       "p95": 0.0 if h == 0 else 1.0, "de_tren": "hamilton", "awal": s} for h in (0, 8) for i, s in enumerate(svar.START_DATES)])
+    g = pd.DataFrame([{"ukuran": "x", "pi": 0.5, "rupiah_min": -2.0, "rupiah_maks": 1.0}, {"ukuran": "y", "pi": 0.5, "rupiah_min": -2.0, "rupiah_maks": -1.0}])
+    t = sk.msci_svar(r, g, (0, 8)).set_index(["ukuran", "h"])
+    assert t.at[("x", 8), "arah"] == "tidak teridentifikasi" and t.at[("y", 8), "arah"] == "naik" and t.at[("x", 0), "arah"] == "nol menurut urutan"
+    assert (t.at[("x", 8), "min"], t.at[("x", 8), "maks"]) == pytest.approx((-0.08, 0.16)) and t.at[("x", 8), "batas"] == pytest.approx(0.2)
+
+
+def test_scenario_bands_are_bias_corrected(monkeypatch):
+    lihat = {}
+    monkeypatch.setattr(svar, "bootstrap_irf", lambda f, **k: lihat.update(k))
+    class Serial:
+        def __init__(self, n): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        map = staticmethod(lambda fn, xs: [fn(x) for x in xs])
+    monkeypatch.setattr(sk, "ProcessPoolExecutor", Serial)
+    sk.respons_svar(svar.load_levels(), 5)
+    assert lihat["koreksi"] is True

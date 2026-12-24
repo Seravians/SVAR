@@ -10,7 +10,30 @@ Indonesia: data tahap 2 + desain a priori 2026-11-01; estimasi 2026-11-02 (atura
 Premi ekuitas: desain a priori 2026-11-04, data 2026-11-09, estimasi 2026-12-23 (aturan a priori gagal, baseline tetap). Blok fiskal: tahap 1
 (data, dekomposisi utang, r − g) selesai 2026-12-23; kanal fiskal di SVAR (bagian A) diestimasi 2026-12-23 (persamaan fiskal tidak
 teridentifikasi, baseline tetap); bagian B (stochastic DSA) disimulasikan 2026-12-23, uji mundur gagal, fan chart hanya ilustrasi. Fase 4 (b) dan (c) selesai
-2026-12-23; (a) dan (d) menunggu persetujuan rancangan. Bab 5 direplikasi sebagian. Draf paper (Data, Methodology, Robustness) ada di `paper/`. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+2026-12-23; (a, versi sebelum keputusan MSCI) dan (d) selesai 2026-12-24. Pita paper = Kilian sejak 2026-12-24. Bab 5 direplikasi sebagian. Draf paper (Data, Methodology, Robustness) ada di `paper/`. FIRMS: S-NPP diganti NOAA-20 2026-11-05.
+
+## 2026-12-24 (Kamis malam): skenario Fase 4 (a) dan (d), pita Kilian di paper
+- **Keputusan pengguna:** rancangan (a) dan (d) disetujui (semua saran); pita Kilian menjadi bawaan paper; HIEEC (5/1) dan AEDC ADB (15/1) dilewati.
+- **Urutan kerja:** rincian mekanis ditulis di `metode-fase3.md` sebelum koefisien hotspot atau angka (a) dihitung, test ditulis sebelum hasil, dan daya uji dihitung sebelum koefisien dibaca. Rincian mekanis itu
+  **tidak di-commit terpisah** sebelum hasilnya, jadi urutannya hanya tercatat di sini; rancangannya sendiri sudah di-commit 23/12 (2e77afd).
+- **Hasil** (rincian: `metode-fase3.md`; ledger F475–F481):
+  1. **(a) MSCI Standalone, sebelum keputusan:** arah rupiah tidak teridentifikasi (selang λ memuat nol). Kasus tengah −0,34 s.d. +0,18 poin log; terberat −2,96 s.d. +1,55. Batas dampak langsung di kasus terberat: BI Rate 0,69 pp,
+     PDB 0,82%, utang/PDB +0,37 pp. Arus keluar bertahap dan premi risiko tidak tercakup, dan π adalah asumsi.
+  2. **(d) Karhutla:** hotspot **tidak terdeteksi** di SVAR (p 0,44 untuk PDB). Daya uji rendah: hanya dampak ≥0,73% PDB yang terdeteksi dengan peluang 80%. Kalibrasi yang dipakai: PDB −0,13% + Rp60 T = utang/PDB +0,28 pp (2027Q4), +0,19 pp (2031Q4).
+  3. **Pita Kilian:** dihitung ulang untuk (b) dan (c). BI Rate naik 0,50–0,81 pp di h = 8 sesudah depresiasi tetap kokoh (4 dari 4). Respons REER terhadap BI Rate hanya punya satu pita tanpa nol dari 36.
+- **Kode:** `laut.skenario` (+ skenario a, pita Kilian), `laut.skenario_karhutla` (baru), `svar.bootstrap_fits` (pemisahan dari `bootstrap_irf`, hasil sama), `laut.sources noaa_oni`. Paper: Tabel 4, §3.3, §5.2, §5.3.
+- **Perlu diketahui:**
+  - Tanda inflasi di (d) negatif (−0,56 s.d. −0,73 pp, tiga dari empat pita tanpa nol), berlawanan dengan dugaan. Bukan uji a priori dan uji F tidak signifikan, jadi tidak dilaporkan sebagai temuan.
+  - Ukuran HOT (simpangan log dari median kuartal) memberi bobot besar pada musim sepi. Terlihat setelah serinya dihitung; rancangan tidak diubah.
+- **Verifikasi:** test **287/287 lolos** (+16); PDF paper terkompilasi tanpa rujukan yang hilang.
+- **Keputusan pengguna (malam):** skenario **(d) ditulis di paper sekarang; (a) ditahan sampai keputusan MSCI**. Belum dikerjakan: sesi dihentikan karena biaya, dilanjutkan di sesi baru.
+- **Rutin:** `laut.djppr` ✅ (tidak ada rilis baru, s.d. 22/12), `laut.gdelt` ✅ (s.d. 23/12), `laut.firms` ✅ (s.d. 23/12), `laut.markets` ✅ lewat timer (s.d. 23/12). **Belum:** tinjauan berita 24/12 dan pindai kompetisi.
+
+**Tugas berikutnya (25/12 →):**
+1. **Lanjutan sesi ini:** tulis (d) di paper (Data, Methodology, Results; angka F478–F480, tabel lewat `laut.naskah`), tinjauan berita sejak 23/12 malam, pindai kompetisi (giliran nasional), lalu commit dan push.
+   Butir 3–15 di sesi keenam masih menunggu tinjauan pengguna.
+2. Usulan desain baru (perlu persetujuan): ukuran hotspot lain untuk (d); galat proyeksi pendapatan resmi sebagai sumber guncangan DSA.
+3. Awal Januari: inflasi dan cadangan devisa Desember, realisasi APBN 2026, cek PCPS 2026Q4; pantau nilai *debt switching* SBN Covid (F470). WYE Research Prize (≈2/2) masuk jendela ≤30 hari.
 
 ## 2026-12-23 (sesi keenam, tanpa pengguna): bagian B, Fase 4 (b)/(c), Bab 5, draf paper
 - **Lingkup:** sepuluh tugas berurutan dari pengguna. Semua dikerjakan; dua di antaranya hanya sebagian menurut lingkup aslinya: (a) dan (d) baru rancangan, dan pencarian CfP malam ini hanya internasional.

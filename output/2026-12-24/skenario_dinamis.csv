@@ -1,0 +1,17 @@
+titik_tengah,skenario,kuartal,Δ utang/PDB (pp),Δ bunga/pendapatan (pp),Δ bunga setahun (T)
+resmi,"BI Rate +50 bp, penerusan 0%",2027Q4,0.0000,0.0000,0.0000
+resmi,"BI Rate +50 bp, penerusan 0%",2031Q4,0.0000,0.0000,0.0000
+resmi,"BI Rate +50 bp, penerusan 50%",2027Q4,0.0073,0.0609,2.0917
+resmi,"BI Rate +50 bp, penerusan 50%",2031Q4,0.1487,0.3881,21.5702
+resmi,"BI Rate +50 bp, penerusan 100%",2027Q4,0.0146,0.1218,4.1846
+resmi,"BI Rate +50 bp, penerusan 100%",2031Q4,0.2982,0.7794,43.3154
+resmi,depresiasi 10%,2027Q4,1.1546,0.2800,9.6170
+resmi,depresiasi 10%,2031Q4,0.9206,0.2742,15.2391
+pasar,"BI Rate +50 bp, penerusan 0%",2027Q4,0.0000,0.0000,0.0000
+pasar,"BI Rate +50 bp, penerusan 0%",2031Q4,0.0000,0.0000,0.0000
+pasar,"BI Rate +50 bp, penerusan 50%",2027Q4,0.0073,0.0611,2.0999
+pasar,"BI Rate +50 bp, penerusan 50%",2031Q4,0.1546,0.4107,22.8251
+pasar,"BI Rate +50 bp, penerusan 100%",2027Q4,0.0146,0.1223,4.2009
+pasar,"BI Rate +50 bp, penerusan 100%",2031Q4,0.3101,0.8248,45.8374
+pasar,depresiasi 10%,2027Q4,1.2168,0.2957,10.1562
+pasar,depresiasi 10%,2031Q4,0.9938,0.3088,17.1595

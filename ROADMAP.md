@@ -10,7 +10,7 @@ perkiraan pola rilis biasa, belum dicek ke kalender resmi.*
 | 1 Pipeline data | 10 seri Bab 4 s.d. 2026Q2, input Bab 5, arsip harian (pasar, DJPPR, GDELT, hotspot FIRMS) | ✅ selesai; arsip harian terus berjalan. Hotspot FIRMS 2000-11 s.d. kemarin ditambahkan 22 Okt | — | — |
 | 2 Replikasi Bab 4 | `svar.py` vs Lampiran 4.1, dua varian PDB dunia, suite identifikasi | ✅ selesai 23 Okt: varian rupiah 91% koefisien dalam 2 SE (toleransi ≥85%), IRF + pita bootstrap, 5 identifikasi, dummy COMM terpecahkan, sampel 2026 dengan baseline Hamilton + `IRATE_ADJ`. Sisa: uji vintage absorpsi (menunggu data BPS, G) | — | akhir Okt 2026 |
 | 3 Ekstensi krisis | Sampel s.d. 2026, uji break, blok keuangan/fiskal/lingkungan, event study MSCI | ▶ **berjalan.** Jembatan ✅ (23 Okt): baseline `baseline_2026()` = PDB dunia volume + filter Hamilton + `IRATE_ADJ`, sampel 2003Q2–2026Q2. Uji break ✅ (24 Okt): tidak ada patahan kebijakan 2005Q3/2016Q3/2026Q1; rezim inflasi ±2015. Gap COVID ✅ (25 Okt): gema Hamilton hilang, baseline kini dengan `trend_gap` 2020Q1–Q4. Persamaan inflasi ✅ (26 Okt): pergeseran level 2015Q4 (tanggal QLR) masuk baseline; sasaran BI hanya menjelaskan sebagian. Premi risiko global ✅ (27 Okt): VIX tidak menjelaskan depresiasi riil 2024–26; baseline tetap. Kanal energi ✅ (28 Okt): baseline tetap. Event study MSCI tahap 1 ✅ (28 Okt), tahap 2 rupiah ✅ (29 Okt). Kanal premi Indonesia (spread SUN−UST) ✅ (2 Nov): aturan a priori gagal, baseline tetap. Kanal premi ekuitas ✅ (23 Des): aturan a priori gagal, baseline tetap. Langkah berikut: instrumen eksternal/arus portofolio (blok keuangan) atau blok fiskal. Data blok lingkungan siap | replikasi cocok ✅ (23 Okt) | Nov–Des 2026 |
-| 4 Skenario | MSCI Standalone, BI Rate +50 bp, depresiasi, karhutla + pita ketidakpastian | ▶ (b) dan (c) ✅ 23 Des; rancangan (a) dan (d) menunggu persetujuan pengguna | baseline 2026 + blok krisis | Jan–Feb 2027 |
+| 4 Skenario | MSCI Standalone, BI Rate +50 bp, depresiasi, karhutla + pita ketidakpastian | ✅ (b) dan (c) 23 Des; (a) versi sebelum keputusan MSCI dan (d) 24 Des. Sisa: ulangi (a) dengan CAR keputusan MSCI | baseline 2026 + blok krisis | Jan–Feb 2027 |
 | 5 Aplikasi | Dashboard IRF, skenario, indikator ledger | menunggu Fase 4 (dashboard indikator bisa lebih awal) | arsip harian; hasil Fase 4 | Mar 2027 |
 | 6 Paper | Draf LaTeX (EN), penulis tunggal | ▶ draf Data, Methodology, Robustness 23 Des (`paper/`); sisanya menunggu Fase 3–4 | hasil Fase 3–4; keputusan MSCI | draf lengkap ±**30 Jun 2027** (kecuali bagian keputusan); **kirim ≥ Agu 2027** |
 
@@ -62,7 +62,7 @@ ledger F353–F376, kompetisi/venue ✅, **data kanal premi ekuitas** ✅ (`laut
 
 *Status 23/12 (10/11–22/12 dikejar sekaligus):* tinjauan `2026-12-23-tinjauan-berita.md`, `laut.markets` ✅ (timer; valuasi PHEI hilang
 hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/12), `laut.gdelt` ✅ dan `laut.firms` ✅ (45 hari, s.d. 22/12),
-`laut.equity` ✅ (Nov), `laut.event` ✅, ledger F377–F425, kompetisi/venue ✅ (**HIEEC 5/1 perlu keputusan**).
+`laut.equity` ✅ (Nov), `laut.event` ✅, ledger F377–F425, kompetisi/venue ✅ (HIEEC 5/1 dan AEDC 15/1 dilewati, keputusan 24/12).
 
 ### B. Rutin berkala
 - [ ] `laut.djppr`: cek tiap beberapa hari. Rilis PDF tidak terjadwal (terakhir data s.d. 22/12, dicek 23/12). Setiap
@@ -252,8 +252,12 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
       Indeks ENSO/IOD (ONI, DMI kuartalan; F110) sebagai variabel eksogen atau instrumen bagi hotspot, agar shock
       karhutla terpisah dari respons kebijakan
 - [x] Fase 4 (b) dan (c): selesai 2026-12-23 (`laut.skenario`; F456, F457)
-- [ ] Fase 4 (a) dan (d): rancangan a priori ditulis 2026-12-23 (`metode-fase3.md`, tabel a1–a4 dan d1–d4), **menunggu persetujuan pengguna**, belum dijalankan
-- [ ] Pita bawaan paper: persentil sederhana atau Kilian (saran: Kilian; F465). Keputusan pengguna
+- [x] Fase 4 (a) dan (d): disetujui dan dijalankan 2026-12-24 (`laut.skenario`, `laut.skenario_karhutla`; F476–F480). (a) arah tidak teridentifikasi, hanya batas atas; (d) hotspot
+      tidak terdeteksi di SVAR (p 0,44, daya rendah), jadi kalibrasi yang dipakai
+- [ ] Fase 6: tulis skenario (d) karhutla di paper (keputusan pengguna 2026-12-24). Skenario (a) **ditahan** sampai keputusan MSCI
+- [ ] Fase 4 (a), pembaruan: CAR keputusan MSCI menggantikan sisa guncangan setelah [0,+20] (≤30 Jun 2027), aturan lain tetap
+- [ ] (Usulan, perlu desain a priori baru) ukuran hotspot dalam jumlah titik atau hanya kuartal III–IV; simpangan log memberi bobot besar pada musim sepi
+- [x] Pita bawaan paper: Kilian (keputusan pengguna 2026-12-24; F465, F475)
 - [ ] Aturan umum Fase 4: skenario dengan pita ketidakpastian. Besaran skenario MSCI diambil dari event study. Skenario (b) dan (c) dijalankan di keempat
       `svar.START_DATES`, aturan pelaporan di `metode-fase3.md` ("Kepekaan awal sampel baseline")
 - [x] Fase 6: paragraf dan tabel kepekaan awal sampel di bagian *Robustness*. Selesai 2026-12-23 (`paper/sections/robustness.tex`)
@@ -312,6 +316,6 @@ hanya 25/11), `laut.djppr` ✅ (s.d. 21/12), `laut.sbn_benchmark` ✅ (s.d. 18/1
 - [ ] Sumber primer daftar 19 perusahaan asing Kemenhut (25/9)
 - [ ] Dashboard indikator awal dari ledger + arsip harian (Fase 5 versi tanpa model)
 - [x] Pita bootstrap terkoreksi bias (Kilian 1998) untuk IRF. Selesai 2026-12-23 sebagai opsi (`koreksi=True`, `laut.svar pita`). Pita bawaan
-      (persentil sederhana) hanya mencakup 64–73% di h = 8; apakah Kilian jadi bawaan menunggu keputusan pengguna
+      (persentil sederhana) hanya mencakup 64–73% di h = 8; Kilian menjadi bawaan paper dan skenario sejak 2026-12-24
 - [ ] FFR *shadow rate* (Wu–Xia) untuk periode ZLB 2009–2015 dan 2020–2022 (persamaan FFR tidak stabil, uji 24/10)
 - [ ] Uji sup-F Andrews (tanggal patahan tak diketahui) dengan p bootstrap, pelengkap OLS-CUSUM

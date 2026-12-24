@@ -219,3 +219,12 @@ def test_load_raw_drops_periods_unfinished_at_download(tmp_path, monkeypatch):
 
     assert last("2026-12-22T13:30:00+00:00") == ["2026Q3", "2026-11", "2026"]   # tahunan tidak disaring
     assert last("2027-01-02T00:00:00+00:00") == ["2026Q4", "2026-12", "2026"]
+
+
+def test_oni_table_is_dated_by_the_middle_month_and_rejects_gaps():
+    from laut.sources import parse_oni
+    txt = " SEAS  YR   TOTAL   ANOM\n  NDJ 2025  26.0  -0.50\n  DJF 2026  26.1  -0.40\n  JFM 2026  26.2   0.10\n"
+    s = parse_oni(txt)
+    assert list(s.index.astype(str)) == ["2025-12", "2026-01", "2026-02"] and s.iloc[-1] == 0.10
+    with pytest.raises(ValueError):
+        parse_oni(txt.replace("  DJF 2026  26.1  -0.40\n", ""))

@@ -18,8 +18,8 @@ The adjustment of the policy rate for the change of instrument in 2016 is less i
 % F464; draf paragraf: docs/metode-fase3.md "Kepekaan awal sampel baseline"
 The response of the real exchange rate to a policy rate shock depends on the start of the sample. With Hamilton-filtered data, the largest response within eight quarters is an appreciation when estimation starts in 2003Q2 or 2005Q3, and a depreciation when it starts in 2006Q1 or 2007Q4. The shape of the response is more stable than its peak: across four starting quarters and three filters, the rupiah depreciates in real terms on impact and appreciates from the fifth to the eighth quarter. The timing of the reversal is not robust.
 
-% F464, F465 (tabel)
-\Cref{tab:start_dates} gives the response to an increase of 50 basis points. After four quarters the estimates range from 0.15 to 1.43 log points, and after eight quarters from 0.42 to 1.48.
+% F464, F475 (tabel)
+\Cref{tab:start_dates} gives the response to an increase of 50 basis points. After four quarters the estimates range from 0.15 to 1.43 log points, and after eight quarters from 0.42 to 1.48. The bands are wide. Only one of them excludes zero: the real depreciation on impact in the sample that starts in 2006Q1.
 
 \begin{table}[t]
 \centering
@@ -29,7 +29,7 @@ The response of the real exchange rate to a policy rate shock depends on the sta
 \small
 \input{tables/start_dates}
 \begin{tablenotes}\footnotesize
-\item Log points ($\times 100$); positive values are a real appreciation. Hamilton filter, samples ending in 2026Q3. Brackets are nominal 90 per cent bootstrap bands: simple percentiles and the bias-corrected bands of \citet{kilian1998}, which were computed for quarters one to eight.
+\item Log points ($\times 100$); positive values are a real appreciation. Hamilton filter, samples ending in 2026Q3. Brackets are nominal 90 per cent bands with the bias correction of \citet{kilian1998}.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -38,7 +38,7 @@ The response of the real exchange rate to a policy rate shock depends on the sta
 \label{sec:rob_bands}
 
 % F465
-Simple percentile bands are too narrow at longer horizons. We generated 120 artificial data sets from the baseline model and counted how often the nominal 90 per cent band contained the true response, averaged over eight combinations of shock and variable (\cref{tab:coverage}). Coverage is 87 per cent after one quarter but only 73 per cent after eight. If the artificial data come from the bias-corrected model, which is more persistent, it falls to 64 per cent. The bias-corrected bands stay between 84 and 87 per cent.
+Simple percentile bands are too narrow at longer horizons. We generated 120 artificial data sets from the baseline model and counted how often the nominal 90 per cent band contained the true response, averaged over eight combinations of shock and variable (\cref{tab:coverage}). Coverage is 87 per cent after one quarter but only 73 per cent after eight. If the artificial data come from the bias-corrected model, which is more persistent, it falls to 64 per cent. The bias-corrected bands stay between 84 and 87 per cent. This is still below 90, so the bands in this paper remain slightly too narrow.
 
 \begin{table}[t]
 \centering
@@ -53,8 +53,8 @@ Simple percentile bands are too narrow at longer horizons. We generated 120 arti
 \end{threeparttable}
 \end{table}
 
-% docs/metode-fase3.md "Pita bootstrap terkoreksi bias": F465, status 3 dari 4 menjadi 0 dari 4; suku bunga 4 dari 4
-The correction changes one conclusion. With simple percentile bands, the appreciation eight quarters after an increase in the policy rate is distinguishable from zero in three of the four samples. With bias-corrected bands it is not distinguishable from zero in any of them. The increase in the policy rate eight quarters after a real depreciation remains distinguishable from zero in all four samples under both methods.
+% docs/metode-fase3.md "Pita bootstrap terkoreksi bias": F465, status 3 dari 4 menjadi 0 dari 4; suku bunga 4 dari 4; keputusan 2026-12-24
+We adopted the correction because of this comparison, after we had computed the scenarios with percentile bands. It changes one conclusion. With simple percentile bands, the appreciation eight quarters after an increase in the policy rate is distinguishable from zero in three of the four samples. With bias-corrected bands it is not distinguishable from zero in any of them. The increase in the policy rate eight quarters after a real depreciation remains distinguishable from zero in all four samples under both methods.
 
 \subsection{Parameter stability}
 \label{sec:rob_stability}

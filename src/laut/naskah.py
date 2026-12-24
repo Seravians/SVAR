@@ -1,6 +1,6 @@
 """Tabel LaTeX untuk paper, langsung dari keluaran estimasi: PYTHONPATH=src .venv/bin/python -m laut.naskah → paper/tables/*.tex.
 
-Direktori keluaran dikunci (O22, O23), jadi tabel di paper hanya berubah bila sumbernya sengaja diganti. Baris pertama tiap berkas menyebut ID ledger dan
+Direktori keluaran dikunci (O22, O23, O24), jadi tabel di paper hanya berubah bila sumbernya sengaja diganti. Baris pertama tiap berkas menyebut ID ledger dan
 sumbernya; `tests/test_naskah.py` memastikan berkas yang di-commit sama dengan hasil fungsi ini."""
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import pandas as pd
 from laut import svar
 from laut.svar import ROOT
 
-O22, O23 = ROOT / "output" / "2026-12-22", ROOT / "output" / "2026-12-23"
+O22, O23, O24 = (ROOT / "output" / f"2026-12-{h}" for h in (22, 23, 24))
 TUJUAN = ROOT / "paper" / "tables"
 NAMA = {"WRGDPSA": "World GDP", "COMM": "Commodity prices", "FEDFUNDS": "Federal funds rate", "TT": "Terms of trade", "REXPORT": "Real exports",
         "RGNESA": "Absorption", "RGDPSA": "Real GDP", "CPIPI": "Inflation", "IRATE": "Policy rate", "EXRATE": "REER"}
@@ -69,18 +69,15 @@ def stabilitas() -> str:
 
 
 def awal_sampel() -> str:
-    r = pd.read_csv(O23 / "svar_awal_sampel_respons.csv")
+    """Pita Kilian (bawaan paper sejak 2026-12-24); perbandingan dengan persentil sederhana ada di `cakupan`."""
+    r = pd.read_csv(O24 / "skenario_svar_respons.csv")
     r = r[(r.shock == "IRATE") & (r.respons == "EXRATE") & (r.de_tren == "hamilton")].set_index(["h", "awal"])
-    k = pd.read_csv(O23 / "svar_pita_kilian.csv")
-    k = k[(k.shock == "IRATE") & (k.respons == "EXRATE")].set_index(["h", "awal"])
     b = []
     for h in (0, 1, 2, 4, 6, 8):
         b.append(_baris(h, "Estimate", *(angka(r.nilai[h, a]) for a in svar.START_DATES)))
-        b.append(_baris("", "Percentile", *(f"[{angka(r.p05[h, a])}, {angka(r.p95[h, a])}]" for a in svar.START_DATES)))
-        if h:
-            b.append(_baris("", "Bias-corrected", *(f"[{angka(k.k05[h, a])}, {angka(k.k95[h, a])}]" for a in svar.START_DATES)))
+        b.append(_baris("", "90\\% band", *(f"[{angka(r.p05[h, a])}, {angka(r.p95[h, a])}]" for a in svar.START_DATES)))
         b.append(r"\addlinespace")
-    return _tabel("F464, F465", "output/2026-12-23/svar_awal_sampel_respons.csv, svar_pita_kilian.csv", "rlrrrr",
+    return _tabel("F464, F475", "output/2026-12-24/skenario_svar_respons.csv", "rlrrrr",
                   [r" & & \multicolumn{4}{c}{First quarter of the estimation sample} \\", r"\cmidrule(l){3-6}", _baris("Quarter", "", *svar.START_DATES)], b[:-1])
 
 
